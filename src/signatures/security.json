@@ -1,0 +1,262 @@
+{
+  "categories": {
+    "waf": {
+      "name": "WAF",
+      "priority": 5
+    },
+    "captcha": {
+      "name": "Captcha",
+      "priority": 3
+    }
+  },
+  "technologies": [
+    {
+      "name": "Imperva",
+      "categories": [
+        "waf"
+      ],
+      "cookies": {
+        "visid_incap_": "",
+        "incap_ses_": ""
+      },
+      "headers": {
+        "x-iinfo": ""
+      }
+    },
+    {
+      "name": "Akamai Bot Manager",
+      "categories": [
+        "waf",
+        "security"
+      ],
+      "cookies": {
+        "_abck": "",
+        "bm_sz": "",
+        "bm_sv": "",
+        "bm_mi": "",
+        "ak_bmsc": ""
+      }
+    },
+    {
+      "name": "Cloudflare Bot Management",
+      "categories": [
+        "waf"
+      ],
+      "cookies": {
+        "__cf_bm": "",
+        "cf_clearance": ""
+      }
+    },
+    {
+      "name": "DataDome",
+      "categories": [
+        "waf"
+      ],
+      "cookies": {
+        "datadome": ""
+      }
+    },
+    {
+      "name": "HUMAN",
+      "categories": [
+        "waf"
+      ],
+      "cookies": {
+        "_px3": "",
+        "_pxhd": ""
+      }
+    },
+    {
+      "name": "Kasada",
+      "categories": [
+        "waf"
+      ],
+      "headers": {
+        "x-kpsdk-ct": ""
+      },
+      "js": {
+        "KPSDK": ""
+      },
+      "sources": [
+        "https://www.kasada.io/",
+        "https://github.com/Kasada/kasada-client-integrations"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "window.KPSDK on nike.com"
+        ],
+        "negatives": [
+          "a page that mentions the product name without its runtime signal"
+        ]
+      }
+    },
+    {
+      "name": "Sucuri",
+      "categories": [
+        "waf"
+      ],
+      "headers": {
+        "x-sucuri-id": ""
+      }
+    },
+    {
+      "name": "Alibaba Cloud WAF",
+      "categories": [
+        "waf"
+      ],
+      "cookies": {
+        "acw_tc": "",
+        "aliyungf_tc": ""
+      }
+    },
+    {
+      "name": "Geetest",
+      "categories": [
+        "captcha"
+      ],
+      "js": {
+        "initGeetest": ""
+      },
+      "scriptSrc": [
+        "geetest",
+        "gt\\.js"
+      ]
+    },
+    {
+      "name": "Dingxiang",
+      "categories": [
+        "captcha"
+      ],
+      "scriptSrc": [
+        "dingxiang-inc\\.com"
+      ]
+    },
+    {
+      "name": "Alibaba Cloud Captcha",
+      "categories": [
+        "captcha"
+      ],
+      "scriptSrc": [
+        "aliyun\\.com/captcha",
+        "o\\.alicdn\\.com/captcha"
+      ]
+    },
+    {
+      "name": "Tencent Captcha",
+      "categories": [
+        "captcha"
+      ],
+      "scriptSrc": [
+        "turing\\.captcha\\.qcloud\\.com"
+      ]
+    },
+    {
+      "name": "Shumei",
+      "categories": [
+        "captcha",
+        "security"
+      ],
+      "scriptSrc": [
+        "fengkongcloud\\.com"
+      ]
+    },
+    {
+      "name": "Keycloak",
+      "categories": [
+        "auth"
+      ],
+      "cookies": {
+        "KEYCLOAK_IDENTITY": "",
+        "KEYCLOAK_SESSION": ""
+      }
+    },
+    {
+      "name": "CAS",
+      "categories": [
+        "auth"
+      ],
+      "cookies": {
+        "CASTGC": ""
+      },
+      "url": [
+        "/cas/login"
+      ]
+    },
+    {
+      "name": "Authing",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "authing\\.cn",
+        "authing\\.com"
+      ]
+    },
+    {
+      "name": "Microsoft Entra ID",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "al\\.microsoft\\.com",
+        "msal(?:-browser)?(?:\\.min)?\\.js"
+      ]
+    },
+    {
+      "name": "Google Identity",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "accounts\\.google\\.com/gsi"
+      ],
+      "js": {
+        "google.accounts.id": ""
+      }
+    },
+    {
+      "name": "WeChat Open Login",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "res\\.wx\\.qq\\.com/connect"
+      ]
+    },
+    {
+      "name": "Weibo Login",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "t\\.sina\\.com\\.cn",
+        "login\\.sina\\.com\\.cn"
+      ]
+    },
+    {
+      "name": "QQ Connect",
+      "categories": [
+        "auth"
+      ],
+      "dom": [
+        "iframe[src*=\"graph.qq.com\"]"
+      ],
+      "scriptSrc": [
+        "qzone"
+      ]
+    },
+    {
+      "name": "DingTalk Login",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "login\\.dingtalk\\.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "categories": {
+    "server": { "name": "Web server", "priority": 6 },
+    "language": { "name": "Programming language", "priority": 6 },
+    "database": { "name": "Database", "priority": 5 },
+    "cdn": { "name": "CDN", "priority": 5 },
+    "hosting": { "name": "Hosting", "priority": 5 },
+    "paas": { "name": "PaaS", "priority": 4 },
+    "http": { "name": "HTTP protocol", "priority": 3 },
+    "cache": { "name": "Cache", "priority": 3 }
+  },
+  "technologies": [
+    {
+      "name": "Nginx",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^nginx(?:/([\\d.]+))?", "version": 1 } }
+    },
+    {
+      "name": "Apache HTTP Server",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^Apache(?:/([\\d.]+))?", "version": 1 } }
+    },
+    {
+      "name": "IIS",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^Microsoft-IIS/([\\d.]+)", "version": 1 } }
+    },
+    { "name": "LiteSpeed", "categories": ["server"], "headers": { "server": "^LiteSpeed" } },
+    { "name": "Caddy", "categories": ["server"], "headers": { "server": "^Caddy" } },
+    {
+      "name": "OpenResty",
+      "categories": ["server"],
+      "headers": { "server": "^openresty" },
+      "implies": ["Nginx"]
+    },
+    {
+      "name": "Tengine",
+      "categories": ["server"],
+      "headers": { "server": "^Tengine" },
+      "implies": ["Nginx"]
+    },
+    {
+      "name": "Varnish",
+      "categories": ["cache"],
+      "headers": { "x-varnish": "", "via": ["varnish", { "pattern": "varnish[\\s(\\-]+v?([\\d]+\\.[\\d.]+)", "version": 1 }] }
+    },
+    { "name": "HAProxy", "categories": ["server"], "headers": { "server": "^HAProxy" } },
+    {
+      "name": "Envoy",
+      "categories": ["server"],
+      "headers": {
+        "server": "envoy|istio-envoy",
+        "x-envoy-upstream-service-time": "",
+        "x-envoy-decorator-operation": ""
+      }
+    },
+    { "name": "Traefik", "categories": ["server"], "headers": { "server": "^Traefik" } },
+    {
+      "name": "Apache Tomcat",
+      "categories": ["server"],
+      "headers": { "server": "^Apache-Coyote", "x-powered-by": "^Servlet" },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Jetty",
+      "categories": ["server"],
+      "headers": { "server": "^Jetty" },
+      "implies": ["Java"]
+    },
+    {
+      "name": "WildFly",
+      "categories": ["server"],
+      "headers": { "x-powered-by": "^WildFly" },
+      "implies": ["Java"]
+    },
+    {
+      "name": "WebLogic",
+      "categories": ["server"],
+      "headers": { "server": "^WebLogic" },
+      "implies": ["Java"]
+    },
+    {
+      "name": "WebSphere",
+      "categories": ["server"],
+      "headers": { "server": "^WebSphere" },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Kestrel",
+      "categories": ["server"],
+      "headers": { "server": "^Kestrel" },
+      "implies": ["ASP.NET Core"]
+    },
+    {
+      "name": "Gunicorn",
+      "categories": ["server"],
+      "headers": { "server": "^gunicorn" },
+      "implies": ["Python"]
+    },
+    {
+      "name": "uWSGI",
+      "categories": ["server"],
+      "headers": { "server": "^uWSGI" },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Puma",
+      "categories": ["server"],
+      "headers": { "server": "^Puma" },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Phusion Passenger",
+      "categories": ["server"],
+      "headers": { "x-powered-by": "^Phusion Passenger" }
+    },
+    {
+      "name": "Werkzeug",
+      "categories": ["server"],
+      "headers": { "server": "^Werkzeug" },
+      "implies": ["Python"]
+    },
+    {
+      "name": "PHP",
+      "categories": ["language"],
+      "headers": { "x-powered-by": { "pattern": "^PHP/([\\d.]+)", "version": 1 } },
+      "cookies": { "PHPSESSID": "" }
+    },
+    {
+      "name": "ASP.NET",
+      "categories": ["language"],
+      "headers": {
+        "x-aspnet-version": { "pattern": "([\\d.]+)", "version": 1 },
+        "x-powered-by": "^ASP\\.NET"
+      },
+      "cookies": { "ASP.NET_SessionId": "" }
+    },
+    { "name": "ASP.NET Core", "categories": ["language"], "headers": { "server": "^Kestrel" } },
+    { "name": "Ruby", "categories": ["language"] },
+    {
+      "name": "Ruby on Rails",
+      "categories": ["framework"],
+      "sources": ["https://guides.rubyonrails.org/security.html", "https://api.rubyonrails.org/classes/ActionView/Helpers/CsrfHelper.html"],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": ["<meta name=\"csrf-param\" content=\"authenticity_token\"><meta name=\"csrf-token\" content=\"...\">", "/assets/application-8f3c.js"],
+        "negatives": ["a page that only mentions authenticity_token in visible text"]
+      },
+      "cookies": { "_session_id": "" },
+      "scriptSrc": ["/assets/application-"],
+      "meta": {
+        "csrf-param": [{ "pattern": "authenticity_token", "confidence": 60 }],
+        "csrf-token": [{ "pattern": "", "confidence": 40 }]
+      },
+      "implies": ["Ruby"]
+    },
+    {
+      "name": "Django",
+      "categories": ["framework"],
+      "cookies": { "csrftoken": "" },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Flask",
+      "categories": ["framework"],
+      "headers": { "server": "^Werkzeug" },
+      "implies": ["Python"]
+    },
+    {
+      "name": "FastAPI",
+      "categories": ["framework"],
+      "headers": { "server": "^uvicorn" },
+      "implies": ["Python"]
+    },
+    { "name": "Python", "categories": ["language"] },
+    {
+      "name": "Laravel",
+      "categories": ["framework"],
+      "cookies": { "laravel_session": "", "XSRF-TOKEN": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Symfony",
+      "categories": ["framework"],
+      "cookies": { "symfony": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "CodeIgniter",
+      "categories": ["framework"],
+      "cookies": { "ci_session": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "CakePHP",
+      "categories": ["framework"],
+      "cookies": { "cakephp": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Yii",
+      "categories": ["framework"],
+      "cookies": { "YII_CSRF_TOKEN": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Spring",
+      "categories": ["framework"],
+      "cookies": { "JSESSIONID": "" },
+      "headers": { "x-application-context": "" },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Express",
+      "categories": ["framework"],
+      "headers": { "x-powered-by": "^Express" },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Koa",
+      "categories": ["framework"],
+      "headers": { "x-powered-by": "^koa" },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Fastify",
+      "categories": ["framework"],
+      "headers": { "x-powered-by": "^fastify" },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "NestJS",
+      "categories": ["framework"],
+      "headers": { "x-powered-by": "^NestJS" },
+      "implies": ["Node.js"]
+    },
+    { "name": "Node.js", "categories": ["language"] },
+    { "name": "Java", "categories": ["language"], "cookies": { "JSESSIONID": "" } },
+    { "name": "Go", "categories": ["language"] },
+    { "name": "MySQL", "categories": ["database"] },
+    { "name": "MariaDB", "categories": ["database"] },
+    { "name": "PostgreSQL", "categories": ["database"] },
+    { "name": "Microsoft SQL Server", "categories": ["database"] },
+    { "name": "Oracle Database", "categories": ["database"] },
+    { "name": "MongoDB", "categories": ["database"] },
+    { "name": "Redis", "categories": ["database"] },
+    { "name": "Memcached", "categories": ["database"] },
+    { "name": "Elasticsearch", "categories": ["database"] },
+    { "name": "SQLite", "categories": ["database"] },
+    { "name": "Cassandra", "categories": ["database"] },
+    { "name": "ClickHouse", "categories": ["database"] },
+    {
+      "name": "Cloudflare",
+      "categories": ["cdn"],
+      "headers": { "server": "^cloudflare", "cf-ray": "" }
+    },
+    {
+      "name": "Fastly",
+      "categories": ["cdn"],
+      "headers": { "x-served-by": "cache-", "x-fastly-request-id": "" }
+    },
+    {
+      "name": "Akamai",
+      "categories": ["cdn"],
+      "headers": { "server": "^AkamaiGHost", "x-akamai-transformed": "" }
+    },
+    {
+      "name": "Amazon CloudFront",
+      "categories": ["cdn"],
+      "headers": { "via": "cloudfront", "x-amz-cf-id": "" },
+      "implies": ["Amazon Web Services"]
+    },
+    {
+      "name": "Amazon Web Services",
+      "categories": ["paas"],
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ResponseHeaders.html",
+        "https://aws.amazon.com/cloudfront/",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "Via: ...cloudfront.net (CloudFront)",
+          "X-Amz-Cf-Id",
+          "script served from a *.amazonaws.com S3 virtual-host URL"
+        ],
+        "negatives": ["a site hosted on AWS without any AWS edge header or S3 asset"]
+      },
+      "scriptSrc": ["[\\w.-]+\\.amazonaws\\.com"],
+      "scripts": ["\\.amazonaws\\.com"]
+    },
+    {
+      "name": "ServiceNow",
+      "categories": ["low-code"],
+      "sources": [
+        "https://docs.servicenow.com/",
+        "https://developer.servicenow.com/"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": ["window.GlideURL", "window.g_ck", "a *.service-now.com script"],
+        "negatives": ["a page that only mentions ServiceNow in text"]
+      },
+      "js": { "GlideURL": "", "g_ck": "" },
+      "scriptSrc": ["service-now\\.com"]
+    },
+    {
+      "name": "Amazon S3",
+      "categories": ["hosting"],
+      "headers": { "server": "^AmazonS3", "x-amz-request-id": "" }
+    },
+    {
+      "name": "Vercel",
+      "categories": ["hosting", "paas"],
+      "headers": { "server": "^Vercel", "x-vercel-id": "" }
+    },
+    {
+      "name": "Netlify",
+      "categories": ["hosting", "paas"],
+      "headers": { "server": "^Netlify", "x-nf-request-id": "" }
+    },
+    { "name": "GitHub Pages", "categories": ["hosting"], "headers": { "server": "^GitHub\\.com" } },
+    { "name": "Heroku", "categories": ["paas"], "headers": { "via": "vegur" } },
+    { "name": "Render", "categories": ["paas"], "headers": { "server": "^Render" } },
+    {
+      "name": "Firebase Hosting",
+      "categories": ["hosting"],
+      "scriptSrc": ["firebaseapp\\.com", "gstatic\\.com/firebasejs"]
+    },
+    { "name": "HTTP/2", "categories": ["http"], "protocol": ["h2"] },
+    { "name": "HTTP/3", "categories": ["http"], "protocol": ["h3"], "headers": { "alt-svc": "h3" } }
+  ]
+}

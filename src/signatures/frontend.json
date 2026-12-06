@@ -1,0 +1,2313 @@
+{
+  "categories": {
+    "framework": {
+      "name": "Framework",
+      "priority": 9
+    },
+    "ui": {
+      "name": "UI framework",
+      "priority": 8
+    },
+    "js-library": {
+      "name": "JavaScript library",
+      "priority": 7
+    },
+    "css": {
+      "name": "CSS framework",
+      "priority": 6
+    },
+    "build": {
+      "name": "Build tool",
+      "priority": 4
+    },
+    "icon": {
+      "name": "Icon library",
+      "priority": 2
+    },
+    "module": {
+      "name": "Module loader",
+      "priority": 3
+    }
+  },
+  "technologies": [
+    {
+      "name": "Vue.js",
+      "categories": [
+        "framework"
+      ],
+      "js": {
+        "Vue.version": "",
+        "__VUE__": ""
+      },
+      "runtime": {
+        "vue": ""
+      },
+      "dom": [
+        "[data-v-app]",
+        "#app[data-server-rendered]"
+      ],
+      "scriptSrc": [
+        "vue(?:\\.runtime)?(?:\\.global)?(?:\\.min)?\\.js",
+        {
+          "pattern": "vue@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "Vue\\.js v([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "React",
+      "categories": [
+        "framework"
+      ],
+      "js": {
+        "React.version": "",
+        "ReactDOM.version": ""
+      },
+      "dom": [
+        "[data-reactroot]",
+        "[data-reactid]"
+      ],
+      "scriptSrc": [
+        "react(?:-dom)?(?:\\.production|\\.development)?(?:\\.min)?\\.js",
+        {
+          "pattern": "react@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scripts": [
+        "react\\.dev/errors/",
+        "react-dom\\.(?:production|development)\\.[a-z0-9]+\\.js"
+      ],
+      "scriptText": [
+        "react\\.dev/(?:errors|links)/",
+        {
+          "pattern": "React v([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Preact",
+      "categories": [
+        "framework"
+      ],
+      "js": {
+        "preact": ""
+      },
+      "scriptSrc": [
+        "preact(?:\\.module)?(?:\\.min)?\\.js",
+        {
+          "pattern": "preact@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Angular",
+      "categories": [
+        "framework"
+      ],
+      "dom": [
+        {
+          "selector": "[ng-version]",
+          "attributes": {
+            "ng-version": {
+              "pattern": "([\\d]+\\.[\\d.]+)",
+              "version": 1
+            }
+          }
+        },
+        "app-root"
+      ],
+      "scriptSrc": [
+        "@angular/core",
+        "angular(?:2|\\d\\d)"
+      ]
+    },
+    {
+      "name": "Svelte",
+      "categories": [
+        "framework"
+      ],
+      "dom": [
+        "[class*=\"svelte-\"]"
+      ],
+      "scripts": [
+        "__svelte"
+      ]
+    },
+    {
+      "name": "SvelteKit",
+      "categories": [
+        "framework"
+      ],
+      "scripts": [
+        "__sveltekit"
+      ],
+      "implies": [
+        "Svelte"
+      ]
+    },
+    {
+      "name": "Next.js",
+      "categories": [
+        "framework"
+      ],
+      "js": {
+        "__NEXT_DATA__": "",
+        "next.version": ""
+      },
+      "dom": [
+        "#__next"
+      ],
+      "scriptSrc": [
+        "/_next/",
+        {
+          "pattern": "next@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scripts": [
+        "__NEXT_DATA__"
+      ],
+      "implies": [
+        "React"
+      ],
+      "sources": [
+        "https://nextjs.org/docs/pages/api-reference/functions/next-request",
+        "https://github.com/vercel/next.js"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "window.next.version = 14.2.33 on walmart.com",
+          "window.next.version = 15.5.11 on nike.com"
+        ],
+        "negatives": [
+          "a page that mentions the product name without its runtime signal"
+        ]
+      }
+    },
+    {
+      "name": "Nuxt",
+      "categories": [
+        "framework"
+      ],
+      "js": {
+        "__NUXT__": "",
+        "__NUXT_DATA__": ""
+      },
+      "dom": [
+        "#__nuxt"
+      ],
+      "scriptSrc": [
+        "/_nuxt/",
+        {
+          "pattern": "nuxt@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "Astro",
+      "categories": [
+        "framework"
+      ],
+      "dom": [
+        "[class*=\"astro-\"]",
+        "astro-island"
+      ],
+      "meta": {
+        "generator": "Astro v?([\\d]+\\.[\\d.]+)\\;version:\\1"
+      }
+    },
+    {
+      "name": "Remix",
+      "categories": [
+        "framework"
+      ],
+      "scripts": [
+        "__remixContext"
+      ]
+    },
+    {
+      "name": "Gatsby",
+      "categories": [
+        "framework"
+      ],
+      "js": {
+        "___gatsby": ""
+      },
+      "dom": [
+        "#___gatsby"
+      ],
+      "scriptSrc": [
+        "gatsby-",
+        {
+          "pattern": "gatsby@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Ember.js",
+      "categories": [
+        "framework"
+      ],
+      "js": {
+        "Ember": ""
+      },
+      "dom": [
+        "#ember-application"
+      ]
+    },
+    {
+      "name": "Backbone.js",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Backbone.VERSION": ""
+      },
+      "scriptSrc": [
+        "backbone(?:\\.min)?\\.js",
+        {
+          "pattern": "backbone@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Knockout",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "ko.version": ""
+      },
+      "dom": [
+        "[data-bind]"
+      ]
+    },
+    {
+      "name": "Polymer",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Polymer": ""
+      }
+    },
+    {
+      "name": "Aurelia",
+      "categories": [
+        "framework"
+      ],
+      "js": {
+        "aurelia": ""
+      }
+    },
+    {
+      "name": "Riot",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        "[riot-tag]"
+      ]
+    },
+    {
+      "name": "Alpine.js",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Alpine.version": ""
+      },
+      "dom": [
+        "[x-data]"
+      ],
+      "scriptSrc": [
+        "alpinejs",
+        {
+          "pattern": "alpinejs@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "htmx",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "htmx": ""
+      },
+      "dom": [
+        "[hx-get]",
+        "[hx-post]",
+        "[hx-swap]"
+      ],
+      "scriptSrc": [
+        "htmx(?:\\.min)?\\.js",
+        {
+          "pattern": "htmx\\.org@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Stimulus",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Stimulus": ""
+      },
+      "dom": [
+        "[data-action*=\"->\"]"
+      ]
+    },
+    {
+      "name": "Turbo",
+      "categories": [
+        "js-library"
+      ],
+      "sources": [
+        "https://turbo.hotwired.dev/",
+        "https://github.com/hotwired/turbo"
+      ],
+      "js": {
+        "Turbo": ""
+      },
+      "meta": {
+        "turbo-visit-control": ""
+      },
+      "scriptSrc": [
+        "@hotwired/turbo"
+      ]
+    },
+    {
+      "name": "Qwik",
+      "categories": [
+        "framework"
+      ],
+      "scripts": [
+        "qwikloader",
+        "qwik-city"
+      ],
+      "dom": [
+        "[q\\:container]"
+      ]
+    },
+    {
+      "name": "SolidJS",
+      "categories": [
+        "framework"
+      ],
+      "scriptSrc": [
+        "solid-js",
+        {
+          "pattern": "solid-js@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "dom": [
+        "[data-hk]"
+      ]
+    },
+    {
+      "name": "Lit",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "litElementVersions": "",
+        "litHtmlVersions": ""
+      },
+      "scriptSrc": [
+        "lit(?:-element|-html)?(?:\\.min)?\\.js",
+        {
+          "pattern": "lit@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "lit-element",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "litElementVersions": ""
+      },
+      "implies": [
+        "Lit"
+      ]
+    },
+    {
+      "name": "lit-html",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "litHtmlVersions": ""
+      },
+      "implies": [
+        "Lit"
+      ]
+    },
+    {
+      "name": "Stencil",
+      "categories": [
+        "js-library"
+      ],
+      "scriptSrc": [
+        "@stencil/core"
+      ]
+    },
+    {
+      "name": "jQuery",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "jQuery.fn.jquery": "",
+        "jQuery.version": ""
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jquery[.-]?(\\d+(?:\\.\\d+)*)(?:\\.slim)?(?:\\.min)?\\.js",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "jQuery (?:JavaScript Library )?v([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "jQuery UI",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "jQuery.ui.version": ""
+      },
+      "scriptSrc": [
+        "jquery-ui(?:\\.min)?\\.js"
+      ],
+      "implies": [
+        "jQuery"
+      ],
+      "scriptText": [
+        {
+          "pattern": "jQuery UI (?:- )?v([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "jQuery Migrate",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "jQuery.migrateVersion": ""
+      },
+      "scriptSrc": [
+        "jquery-migrate",
+        {
+          "pattern": "jquery-migrate(?:\\.min)?\\.js\\?ver=([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "jQuery"
+      ]
+    },
+    {
+      "name": "Zepto",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Zepto": ""
+      },
+      "scriptSrc": [
+        "zepto(?:\\.min)?\\.js"
+      ]
+    },
+    {
+      "name": "Lodash",
+      "categories": [
+        "js-library"
+      ],
+      "scriptSrc": [
+        "lodash(?:\\.min)?\\.js",
+        {
+          "pattern": "lodash@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "js": {
+        "_.VERSION": ""
+      }
+    },
+    {
+      "name": "Underscore.js",
+      "categories": [
+        "js-library"
+      ],
+      "scriptSrc": [
+        "underscore-umd(?:\\.min)?\\.js",
+        "underscore(?:\\.min)?\\.js",
+        {
+          "pattern": "underscore@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Moment.js",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "moment.version": ""
+      },
+      "scriptSrc": [
+        "moment(?:\\.min)?\\.js",
+        {
+          "pattern": "moment@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "moment\\.js[\\s]{0,6}//![\\s]{0,4}version[\\s:]{0,4}([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Day.js",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "dayjs": ""
+      },
+      "scriptSrc": [
+        "dayjs(?:\\.min)?\\.js",
+        {
+          "pattern": "dayjs@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "date-fns",
+      "categories": [
+        "js-library"
+      ],
+      "scriptSrc": [
+        "date-fns"
+      ]
+    },
+    {
+      "name": "Axios",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "axios.VERSION": ""
+      },
+      "scriptSrc": [
+        "axios(?:\\.min)?\\.js",
+        {
+          "pattern": "axios@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "axios v([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "D3.js",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "d3.version": ""
+      },
+      "scriptSrc": [
+        "d3(?:\\.v\\d+)?(?:\\.min)?\\.js",
+        {
+          "pattern": "d3@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "d3js\\.org v([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Three.js",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "THREE.REVISION": ""
+      },
+      "scriptSrc": [
+        "three(?:\\.module)?(?:\\.min)?\\.js"
+      ]
+    },
+    {
+      "name": "Chart.js",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Chart.version": ""
+      },
+      "scriptSrc": [
+        "chart(?:\\.min)?\\.js",
+        "chart\\.umd",
+        {
+          "pattern": "chart\\.js@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "Chart\\.js v?([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Apache ECharts",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "echarts.version": ""
+      },
+      "scriptSrc": [
+        "echarts(?:\\.min)?\\.js",
+        {
+          "pattern": "echarts@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Highcharts",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Highcharts.version": ""
+      },
+      "scriptSrc": [
+        "highcharts(?:\\.min)?\\.js",
+        {
+          "pattern": "highcharts@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "ApexCharts",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "ApexCharts": ""
+      },
+      "scriptSrc": [
+        "apexcharts",
+        {
+          "pattern": "apexcharts@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "GSAP",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "gsap.version": "",
+        "TweenMax": "",
+        "gsapVersions": ""
+      },
+      "scriptSrc": [
+        "gsap(?:\\.min)?\\.js",
+        "TweenMax(?:\\.min)?\\.js",
+        {
+          "pattern": "gsap@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "GSAP ([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "anime.js",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "anime": ""
+      },
+      "scriptSrc": [
+        "anime(?:\\.min)?\\.js",
+        {
+          "pattern": "animejs@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Velocity.js",
+      "categories": [
+        "js-library"
+      ],
+      "scriptSrc": [
+        "velocity(?:\\.min)?\\.js"
+      ]
+    },
+    {
+      "name": "ScrollReveal",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "ScrollReveal": ""
+      },
+      "dom": [
+        "[data-sr]"
+      ]
+    },
+    {
+      "name": "AOS",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        "[data-aos]"
+      ],
+      "scriptSrc": [
+        "aos(?:\\.min)?\\.js"
+      ],
+      "js": {
+        "AOS": ""
+      }
+    },
+    {
+      "name": "Swiper",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Swiper": ""
+      },
+      "dom": [
+        ".swiper",
+        ".swiper-container",
+        "[class*=\"swiper-slide\"]"
+      ],
+      "scriptSrc": [
+        "swiper(?:\\.bundle)?(?:\\.min)?\\.(?:js|css)",
+        {
+          "pattern": "swiper@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "Swiper ([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Slick",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".slick-initialized"
+      ],
+      "scriptSrc": [
+        "slick(?:\\.min)?\\.js",
+        {
+          "pattern": "slick-carousel@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "Slick ([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Owl Carousel",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".owl-carousel"
+      ],
+      "scriptSrc": [
+        "owl\\.carousel",
+        {
+          "pattern": "owl\\.carousel@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "Owl Carousel v([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Splide",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".splide"
+      ],
+      "scriptSrc": [
+        "splide",
+        {
+          "pattern": "@splidejs/splide@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Flickity",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".flickity-enabled"
+      ],
+      "scriptSrc": [
+        "flickity",
+        {
+          "pattern": "flickity@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Popper",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Popper": ""
+      },
+      "scriptSrc": [
+        "popper(?:\\.min)?\\.js",
+        {
+          "pattern": "@popperjs/core@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "Popper(?:\\.js)? v([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Floating UI",
+      "categories": [
+        "js-library"
+      ],
+      "scriptSrc": [
+        "@floating-ui",
+        {
+          "pattern": "@floating-ui/dom@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Socket.IO",
+      "categories": [
+        "js-library"
+      ],
+      "scriptSrc": [
+        "socket\\.io(?:\\.min)?\\.js",
+        {
+          "pattern": "socket\\.io@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "SignalR",
+      "categories": [
+        "js-library"
+      ],
+      "scriptSrc": [
+        "signalr(?:\\.min)?\\.js",
+        {
+          "pattern": "@microsoft/signalr@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Modernizr",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Modernizr": ""
+      },
+      "scriptSrc": [
+        "modernizr(?:\\.min)?\\.js",
+        {
+          "pattern": "modernizr@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "Modernizr ([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Lottie",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "lottie": "",
+        "bodymovin": ""
+      },
+      "scriptSrc": [
+        "lottie(?:\\.min)?\\.js",
+        {
+          "pattern": "lottie-web@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Video.js",
+      "categories": [
+        "video"
+      ],
+      "js": {
+        "videojs": "",
+        "videojs.VERSION": ""
+      },
+      "dom": [
+        ".video-js"
+      ],
+      "css": [
+        ".video-js"
+      ]
+    },
+    {
+      "name": "Plyr",
+      "categories": [
+        "video"
+      ],
+      "dom": [
+        ".plyr"
+      ],
+      "scriptSrc": [
+        "plyr",
+        {
+          "pattern": "plyr@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "hls.js",
+      "categories": [
+        "video"
+      ],
+      "js": {
+        "Hls": ""
+      },
+      "scriptSrc": [
+        "hls(?:\\.min)?\\.js",
+        {
+          "pattern": "hls\\.js@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "dash.js",
+      "categories": [
+        "video"
+      ],
+      "scriptSrc": [
+        "dash\\.all(?:\\.min)?\\.js",
+        {
+          "pattern": "dashjs@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Leaflet",
+      "categories": [
+        "maps"
+      ],
+      "js": {
+        "L.version": ""
+      },
+      "dom": [
+        ".leaflet-container"
+      ],
+      "scriptSrc": [
+        "leaflet(?:\\.min)?\\.js",
+        {
+          "pattern": "leaflet@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptText": [
+        {
+          "pattern": "Leaflet ([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Mapbox GL",
+      "categories": [
+        "maps"
+      ],
+      "js": {
+        "mapboxgl.version": ""
+      },
+      "scriptSrc": [
+        "mapbox-gl",
+        {
+          "pattern": "mapbox-gl@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Google Maps",
+      "categories": [
+        "maps"
+      ],
+      "scriptSrc": [
+        "maps\\.google(?:apis)?\\.com/maps"
+      ]
+    },
+    {
+      "name": "Marked",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "marked": ""
+      }
+    },
+    {
+      "name": "DOMPurify",
+      "categories": [
+        "security"
+      ],
+      "js": {
+        "DOMPurify.version": ""
+      },
+      "scriptSrc": [
+        "purify(?:\\.min)?\\.js",
+        {
+          "pattern": "dompurify@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "highlight.js",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".hljs"
+      ],
+      "scriptSrc": [
+        "highlight(?:\\.min)?\\.js",
+        {
+          "pattern": "highlight\\.js/([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Prism",
+      "categories": [
+        "js-library"
+      ],
+      "scriptSrc": [
+        "prism(?:\\.min)?\\.js",
+        {
+          "pattern": "prismjs@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "KaTeX",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".katex"
+      ],
+      "scriptSrc": [
+        "katex",
+        {
+          "pattern": "katex@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "MathJax",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "MathJax": ""
+      },
+      "scriptSrc": [
+        "mathjax",
+        {
+          "pattern": "mathjax/([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Quill",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".ql-editor"
+      ],
+      "scriptSrc": [
+        "quill(?:\\.min)?\\.js",
+        {
+          "pattern": "quill@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "TinyMCE",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "tinymce": ""
+      },
+      "scriptSrc": [
+        "tinymce",
+        {
+          "pattern": "tinymce@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "CKEditor",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "CKEDITOR.version": ""
+      },
+      "dom": [
+        ".ck-editor"
+      ]
+    },
+    {
+      "name": "ProseMirror",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".ProseMirror"
+      ]
+    },
+    {
+      "name": "CodeMirror",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".CodeMirror"
+      ],
+      "scriptSrc": [
+        "codemirror",
+        {
+          "pattern": "codemirror@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Monaco Editor",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".monaco-editor"
+      ],
+      "scriptSrc": [
+        "monaco-editor",
+        {
+          "pattern": "monaco-editor@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "NProgress",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        "#nprogress"
+      ],
+      "scriptSrc": [
+        "nprogress",
+        {
+          "pattern": "nprogress@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "SweetAlert2",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Swal.version": ""
+      },
+      "dom": [
+        ".swal2-container"
+      ]
+    },
+    {
+      "name": "Toastify",
+      "categories": [
+        "js-library"
+      ],
+      "scriptSrc": [
+        "toastify",
+        {
+          "pattern": "toastify-js@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Clipboard.js",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "ClipboardJS": ""
+      },
+      "scriptSrc": [
+        "clipboard(?:\\.min)?\\.js",
+        {
+          "pattern": "clipboard@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "SortableJS",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Sortable": ""
+      },
+      "scriptSrc": [
+        "sortable(?:\\.min)?\\.js",
+        {
+          "pattern": "sortablejs@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Dropzone",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".dropzone"
+      ],
+      "scriptSrc": [
+        "dropzone",
+        {
+          "pattern": "dropzone@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Cropper.js",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".cropper-container"
+      ],
+      "scriptSrc": [
+        "cropper",
+        {
+          "pattern": "cropperjs@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Flatpickr",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".flatpickr-calendar"
+      ],
+      "scriptSrc": [
+        "flatpickr",
+        {
+          "pattern": "flatpickr@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Select2",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".select2-container"
+      ],
+      "scriptSrc": [
+        "select2",
+        {
+          "pattern": "select2@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "js": {
+        "jQuery.fn.select2": ""
+      }
+    },
+    {
+      "name": "noUiSlider",
+      "categories": [
+        "js-library"
+      ],
+      "dom": [
+        ".noUi-target"
+      ],
+      "scriptSrc": [
+        "nouislider",
+        {
+          "pattern": "nouislider@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "i18next",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "i18next.version": ""
+      },
+      "scriptSrc": [
+        "i18next",
+        {
+          "pattern": "i18next@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Bootstrap",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        "bootstrap(?:\\.min)?\\.css",
+        {
+          "pattern": "bootstrap@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "bootstrap/([\\d]+\\.[\\d.]+)/css",
+          "version": 1
+        }
+      ],
+      "scriptSrc": [
+        "bootstrap(?:\\.bundle)?(?:\\.min)?\\.js",
+        {
+          "pattern": "bootstrap@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "js": {
+        "bootstrap.Tooltip.VERSION": "",
+        "bootstrap.Modal.VERSION": ""
+      },
+      "scriptText": [
+        {
+          "pattern": "Bootstrap v([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "styleText": [
+        {
+          "pattern": "Bootstrap v([\\d]+\\.[\\d.]+)",
+          "version": 1,
+          "confidence": 80
+        }
+      ]
+    },
+    {
+      "name": "Bootstrap Icons",
+      "categories": [
+        "icon"
+      ],
+      "styleSrc": [
+        "bootstrap-icons(?:\\.min)?\\.css",
+        {
+          "pattern": "bootstrap-icons@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "dom": [
+        ".bi"
+      ]
+    },
+    {
+      "name": "Tailwind CSS",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        "tailwind",
+        {
+          "pattern": "tailwindcss@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "css": [
+        "--tw-"
+      ]
+    },
+    {
+      "name": "Bulma",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        "bulma(?:\\.min)?\\.css",
+        {
+          "pattern": "bulma@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "dom": [
+        ".hero.is-primary",
+        ".navbar-burger"
+      ],
+      "styleText": [
+        {
+          "pattern": "bulma v?([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Foundation",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        "foundation(?:\\.min)?\\.css",
+        {
+          "pattern": "foundation-sites@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Materialize CSS",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        "materialize(?:\\.min)?\\.css",
+        {
+          "pattern": "materialize-css@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "dom": [
+        ".waves-effect"
+      ]
+    },
+    {
+      "name": "Semantic UI",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        "semantic(?:\\.min)?\\.css",
+        {
+          "pattern": "semantic-ui@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "UIkit",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        "uikit(?:\\.min)?\\.css",
+        {
+          "pattern": "uikit@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "dom": [
+        "[uk-grid]",
+        ".uk-container"
+      ]
+    },
+    {
+      "name": "Pure.css",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        "pure(?:\\.min)?\\.css"
+      ],
+      "dom": [
+        ".pure-g",
+        ".pure-button"
+      ]
+    },
+    {
+      "name": "Spectre.css",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        "spectre(?:\\.min)?\\.css",
+        {
+          "pattern": "spectre.css@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Tachyons",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        {
+          "pattern": "tachyons@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "daisyUI",
+      "categories": [
+        "css"
+      ],
+      "styleSrc": [
+        "daisyui"
+      ]
+    },
+    {
+      "name": "MUI",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        "[class*=\"MuiButton\"]",
+        "[class*=\"MuiPaper\"]"
+      ],
+      "styleSrc": [
+        "@mui",
+        {
+          "pattern": "@mui/material@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Ant Design",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        "[class*=\"ant-btn\"]",
+        "[class*=\"ant-layout\"]"
+      ],
+      "styleSrc": [
+        "antd",
+        {
+          "pattern": "antd@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Ant Design Vue",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        "[class*=\"ant-btn\"]",
+        "[class*=\"ant-select-selector\"]"
+      ],
+      "requires": [
+        "Vue.js"
+      ],
+      "styleSrc": [
+        "ant-design-vue",
+        {
+          "pattern": "ant-design-vue@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "scriptSrc": [
+        "ant-design-vue",
+        {
+          "pattern": "ant-design-vue@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Element UI",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        ".el-form-item",
+        ".el-table__body",
+        ".el-menu-item"
+      ],
+      "styleSrc": [
+        "element-ui",
+        "element\\.css",
+        {
+          "pattern": "element-ui@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "Element Plus",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        ".el-form-item",
+        ".el-overlay",
+        ".el-table__body"
+      ],
+      "css": [
+        "--el-color-primary",
+        "--el-text-color-primary"
+      ],
+      "styleSrc": [
+        "element-plus",
+        {
+          "pattern": "element-plus@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "Vuetify",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        ".v-application",
+        ".v-application--wrap"
+      ],
+      "scriptSrc": [
+        "vuetify",
+        {
+          "pattern": "vuetify@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "Quasar",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        "[class*=\"q-btn\"]",
+        ".q-layout"
+      ],
+      "scriptSrc": [
+        "quasar",
+        {
+          "pattern": "quasar@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "Chakra UI",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        "[class*=\"chakra-\"]"
+      ]
+    },
+    {
+      "name": "Naive UI",
+      "categories": [
+        "ui"
+      ],
+      "scriptSrc": [
+        "naive-ui"
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "Arco Design",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        "[class*=\"arco-btn\"]"
+      ],
+      "styleSrc": [
+        "arco",
+        {
+          "pattern": "@arco-design/web-vue@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "Semi UI",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        "[class*=\"semi-button\"]"
+      ],
+      "styleSrc": [
+        "semi-ui",
+        "@douyinfe/semi-ui"
+      ]
+    },
+    {
+      "name": "TDesign",
+      "categories": [
+        "ui"
+      ],
+      "styleSrc": [
+        "tdesign",
+        {
+          "pattern": "tdesign-vue-next@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "Vant",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        "[class*=\"van-button\"]"
+      ],
+      "styleSrc": [
+        "vant",
+        {
+          "pattern": "vant@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "NutUI",
+      "categories": [
+        "ui"
+      ],
+      "dom": [
+        "[class*=\"nut-button\"]"
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "BootstrapVue",
+      "categories": [
+        "ui"
+      ],
+      "scriptSrc": [
+        "bootstrap-vue",
+        {
+          "pattern": "bootstrap-vue@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "Bootstrap",
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "PrimeVue",
+      "categories": [
+        "ui"
+      ],
+      "scriptSrc": [
+        "primevue",
+        {
+          "pattern": "primevue@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "Vue.js"
+      ]
+    },
+    {
+      "name": "PrimeReact",
+      "categories": [
+        "ui"
+      ],
+      "scriptSrc": [
+        "primereact",
+        {
+          "pattern": "primereact@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "implies": [
+        "React"
+      ]
+    },
+    {
+      "name": "Radix UI",
+      "categories": [
+        "ui"
+      ],
+      "scriptSrc": [
+        "@radix-ui",
+        {
+          "pattern": "@radix-ui/react@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "dom": [
+        "[style*=\"--radix-\"]",
+        "[data-radix-popper-content-wrapper]",
+        "[data-state][data-radix-collection-item]"
+      ],
+      "css": ["--radix-"]
+    },
+    {
+      "name": "Headless UI",
+      "categories": [
+        "ui"
+      ],
+      "scriptSrc": [
+        "@headlessui",
+        {
+          "pattern": "@headlessui/react@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "styled-components",
+      "categories": [
+        "css"
+      ],
+      "scripts": [
+        "styled-components"
+      ],
+      "dom": [
+        {
+          "selector": "style[data-styled-version]",
+          "attributes": {
+            "data-styled-version": {
+              "pattern": "^v?([\\d.]+)$",
+              "version": 1
+            }
+          }
+        }
+      ],
+      "sources": [
+        "https://styled-components.com/docs",
+        "https://github.com/styled-components/styled-components"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "<style data-styled-version=\"6.1.14\"> on target.com"
+        ],
+        "negatives": [
+          "a page that mentions the product name without its runtime signal"
+        ]
+      }
+    },
+    {
+      "name": "Emotion",
+      "categories": [
+        "css"
+      ],
+      "dom": [
+        "[data-emotion]"
+      ],
+      "scripts": [
+        "@emotion"
+      ]
+    },
+    {
+      "name": "UnoCSS",
+      "categories": [
+        "css"
+      ],
+      "scripts": [
+        "unocss"
+      ],
+      "scriptSrc": [
+        "unocss"
+      ]
+    },
+    {
+      "name": "Font Awesome",
+      "categories": [
+        "icon"
+      ],
+      "styleSrc": [
+        "font-?awesome",
+        {
+          "pattern": "font-awesome/([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "dom": [
+        ".fa",
+        ".fas",
+        ".fa-solid"
+      ],
+      "styleText": [
+        {
+          "pattern": "Font Awesome (?:Free )?([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Material Icons",
+      "categories": [
+        "icon"
+      ],
+      "styleSrc": [
+        "material[_-]icons",
+        "fonts\\.googleapis\\.com/icon"
+      ],
+      "dom": [
+        ".material-icons",
+        ".material-symbols-outlined"
+      ]
+    },
+    {
+      "name": "Iconify",
+      "categories": [
+        "icon"
+      ],
+      "scriptSrc": [
+        "iconify",
+        {
+          "pattern": "@iconify/iconify@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Vite",
+      "categories": [
+        "build"
+      ],
+      "scripts": [
+        "__vite__mapDeps",
+        "vite/modulepreload"
+      ],
+      "scriptSrc": [
+        "/@vite/client",
+        {
+          "pattern": "vite@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "webpack",
+      "categories": [
+        "build",
+        "module"
+      ],
+      "scripts": [
+        "webpackJsonp",
+        "webpackChunk",
+        "__webpack_require__"
+      ],
+      "scriptSrc": [
+        "webpack(?:\\.runtime)?",
+        {
+          "pattern": "webpack@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Core-js",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "__core-js_shared__": "",
+        "__core-js_shared__.version": ""
+      },
+      "scriptSrc": [
+        "core-js(?:@[\\d.]+)?/(?:client|index)",
+        {
+          "pattern": "core-js@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Rollup",
+      "categories": [
+        "build"
+      ],
+      "scripts": [
+        "rollupPlugin"
+      ]
+    },
+    {
+      "name": "Parcel",
+      "categories": [
+        "build"
+      ],
+      "scripts": [
+        "parcelRequire"
+      ],
+      "js": {
+        "parcelRequire": ""
+      }
+    },
+    {
+      "name": "esbuild",
+      "categories": [
+        "build"
+      ],
+      "scripts": [
+        "__esbuild"
+      ]
+    },
+    {
+      "name": "Rspack",
+      "categories": [
+        "build"
+      ],
+      "scripts": [
+        "__webpack_require__.rs"
+      ]
+    },
+    {
+      "name": "RequireJS",
+      "categories": [
+        "module"
+      ],
+      "js": {
+        "requirejs.version": ""
+      },
+      "scriptSrc": [
+        "require(?:\\.min)?\\.js",
+        {
+          "pattern": "requirejs@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "dom": [
+        "script[data-main]"
+      ]
+    },
+    {
+      "name": "SystemJS",
+      "categories": [
+        "module"
+      ],
+      "js": {
+        "System": ""
+      },
+      "scriptSrc": [
+        "system(?:\\.min)?\\.js",
+        {
+          "pattern": "systemjs@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Babel",
+      "categories": [
+        "build"
+      ],
+      "scripts": [
+        "__babel"
+      ]
+    },
+    {
+      "name": "AngularJS",
+      "categories": [
+        "framework"
+      ],
+      "js": {
+        "angular.version.full": ""
+      },
+      "scriptSrc": [
+        "angular(?:\\.min)?\\.js"
+      ],
+      "scriptText": [
+        {
+          "pattern": "AngularJS v([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "dom": [
+        "[ng-app]",
+        "[ng-controller]",
+        "[ng-model]"
+      ]
+    },
+    {
+      "name": "Fork Awesome",
+      "categories": [
+        "icon"
+      ],
+      "styleSrc": [
+        "fork-awesome"
+      ],
+      "styleText": [
+        {
+          "pattern": "Fork Awesome ([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "excludes": [
+        "Font Awesome"
+      ]
+    }
+  ]
+}

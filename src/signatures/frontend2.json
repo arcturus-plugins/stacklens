@@ -1,0 +1,262 @@
+{
+  "categories": {
+    "router": { "name": "Router", "priority": 5 },
+    "state": { "name": "State management", "priority": 4 },
+    "data-fetching": { "name": "Data fetching", "priority": 4 },
+    "micro-frontend": { "name": "Micro frontend", "priority": 4 },
+    "pwa": { "name": "PWA", "priority": 2 },
+    "rich-text": { "name": "Rich text editor", "priority": 3 }
+  },
+  "technologies": [
+    {
+      "name": "Vue Router",
+      "categories": ["router"],
+      "scriptSrc": [{ "pattern": "vue-router@([\\d.]+)", "version": 1 }, "vue-router(?:\\.esm)?(?:\\.min)?\\.js"],
+      "implies": ["Vue.js"]
+    },
+    {
+      "name": "React Router",
+      "categories": ["router"],
+      "scriptSrc": [{ "pattern": "react-router(?:-dom)?@([\\d.]+)", "version": 1 }, "react-router(?:-dom)?(?:\\.production)?(?:\\.min)?\\.js"],
+      "js": { "__reactRouterVersion": "" },
+      "implies": ["React"]
+    },
+    {
+      "name": "TanStack Router",
+      "categories": ["router"],
+      "scriptSrc": ["@tanstack/(?:react|solid|vue)-router"]
+    },
+    {
+      "name": "Pinia",
+      "categories": ["state"],
+      "scriptSrc": [{ "pattern": "pinia@([\\d.]+)", "version": 1 }, "pinia(?:\\.iife)?(?:\\.prod)?(?:\\.min)?\\.js"],
+      "js": { "Pinia": "", "Pinia.version": "" },
+      "implies": ["Vue.js"]
+    },
+    {
+      "name": "Vuex",
+      "categories": ["state"],
+      "js": { "Vuex.version": "" },
+      "scriptSrc": [{ "pattern": "vuex@([\\d.]+)", "version": 1 }, "vuex(?:\\.min)?\\.js"],
+      "implies": ["Vue.js"]
+    },
+    {
+      "name": "Redux",
+      "categories": ["state"],
+      "scriptSrc": [{ "pattern": "redux@([\\d.]+)", "version": 1 }, "redux(?:\\.min)?\\.js"],
+      "js": { "Redux": "", "Redux.__DO_NOT_USE__ActionTypes": "", "Redux.version": "" }
+    },
+    {
+      "name": "React Redux",
+      "categories": ["state"],
+      "scriptSrc": ["react-redux@"],
+      "implies": ["React", "Redux"]
+    },
+    {
+      "name": "MobX",
+      "categories": ["state"],
+      "scriptSrc": [{ "pattern": "mobx@([\\d.]+)", "version": 1 }, "mobx(?:\\.umd)?(?:\\.min)?\\.js"]
+    },
+    { "name": "Zustand", "categories": ["state"], "scriptSrc": ["zustand@"] },
+    { "name": "Jotai", "categories": ["state"], "scriptSrc": ["jotai@"] },
+    { "name": "Recoil", "categories": ["state"], "scriptSrc": ["recoil@"] },
+    {
+      "name": "RxJS",
+      "categories": ["js-library"],
+      "scriptSrc": [{ "pattern": "rxjs@([\\d.]+)", "version": 1 }, "rxjs(?:\\.umd)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "TanStack Query",
+      "categories": ["data-fetching"],
+      "scriptSrc": ["@tanstack/(?:react|vue|solid|svelte)-query", "react-query", "vue-query"]
+    },
+    { "name": "SWR", "categories": ["data-fetching"], "scriptSrc": ["swr@", "swr/dist"] },
+    {
+      "name": "Apollo Client",
+      "categories": ["data-fetching", "graphql"],
+      "js": { "__APOLLO_CLIENT__": "" },
+      "scriptSrc": ["@apollo/client", "apollo-client"]
+    },
+    {
+      "name": "urql",
+      "categories": ["data-fetching", "graphql"],
+      "scriptSrc": ["urql@", "@urql/"]
+    },
+    { "name": "Relay", "categories": ["data-fetching", "graphql"], "scriptSrc": ["relay-runtime"] },
+    {
+      "name": "qiankun",
+      "categories": ["micro-frontend"],
+      "js": { "__POWERED_BY_QIANKUN__": "" },
+      "scriptSrc": ["qiankun"]
+    },
+    {
+      "name": "single-spa",
+      "categories": ["micro-frontend"],
+      "js": { "singleSpa": "" },
+      "scriptSrc": ["single-spa"]
+    },
+    { "name": "wujie", "categories": ["micro-frontend"], "js": { "__POWERED_BY_WUJIE__": "" } },
+    {
+      "name": "micro-app",
+      "categories": ["micro-frontend"],
+      "js": { "__MICRO_APP_ENVIRONMENT__": "" }
+    },
+    {
+      "name": "Module Federation",
+      "categories": ["micro-frontend"],
+      "scriptSrc": ["remoteEntry\\.js"],
+      "scripts": ["__federation_"]
+    },
+    { "name": "icestark", "categories": ["micro-frontend"], "scriptSrc": ["icestark"] },
+    { "name": "Garfish", "categories": ["micro-frontend"], "scriptSrc": ["garfish"] },
+    {
+      "name": "Layui",
+      "categories": ["ui"],
+      "dom": ["[class^=\"layui-\"]"],
+      "scriptSrc": [{ "pattern": "layui(?:@([\\d.]+))?", "version": 1 }, "layui\\.js"],
+      "styleSrc": ["layui\\.css"]
+    },
+    {
+      "name": "Layer",
+      "categories": ["ui"],
+      "js": { "layer.v": "" },
+      "scriptSrc": ["layui/layer(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "AntV G2",
+      "categories": ["js-library"],
+      "js": { "G2.version": "" },
+      "scriptSrc": ["@antv/g2", "g2(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "AntV G6",
+      "categories": ["js-library"],
+      "js": { "G6.version": "" },
+      "scriptSrc": ["@antv/g6"]
+    },
+    {
+      "name": "Kendo UI",
+      "categories": ["ui"],
+      "js": { "kendo.version": "" },
+      "scriptSrc": ["kendo(?:\\.ui)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "DevExpress",
+      "categories": ["ui"],
+      "js": { "DevExpress": "" },
+      "scriptSrc": ["devexpress"]
+    },
+    {
+      "name": "ExtJS",
+      "categories": ["ui"],
+      "js": { "Ext.version.version": "" },
+      "scriptSrc": ["ext-all(?:-debug|-debug-w-comments)?\\.js", "/extjs/(?:build|src)/"]
+    },
+    {
+      "name": "Dojo",
+      "categories": ["js-library"],
+      "js": { "dojo.version": "" },
+      "scriptSrc": ["dojo\\.js"]
+    },
+    {
+      "name": "jQuery EasyUI",
+      "categories": ["ui"],
+      "scriptSrc": ["jquery\\.easyui(?:\\.min)?\\.js", "easyui"],
+      "dom": [".easyui-panel"]
+    },
+    {
+      "name": "zTree",
+      "categories": ["js-library"],
+      "js": { "jQuery.fn.zTree": "" },
+      "scriptSrc": ["ztree"]
+    },
+    {
+      "name": "DataTables",
+      "categories": ["js-library"],
+      "js": { "jQuery.fn.dataTable.version": "" },
+      "scriptSrc": ["jquery\\.dataTables(?:\\.min)?\\.js", "datatables"],
+      "dom": [".dataTables_wrapper"]
+    },
+    {
+      "name": "PhotoSwipe",
+      "categories": ["js-library"],
+      "dom": [".pswp"],
+      "scriptSrc": ["photoswipe"]
+    },
+    { "name": "lightGallery", "categories": ["js-library"], "scriptSrc": ["lightgallery"] },
+    {
+      "name": "Fancybox",
+      "categories": ["js-library"],
+      "dom": [".fancybox__container"],
+      "scriptSrc": ["fancybox"]
+    },
+    {
+      "name": "toastr",
+      "categories": ["js-library"],
+      "js": { "toastr.version": "" },
+      "scriptSrc": ["toastr(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Choices.js",
+      "categories": ["js-library"],
+      "dom": [".choices"],
+      "scriptSrc": ["choices(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Tippy.js",
+      "categories": ["js-library"],
+      "scriptSrc": ["tippy(?:-bundle)?(?:\\.umd)?(?:\\.min)?\\.js", { "pattern": "tippy\\.js@([\\d]+\\.[\\d.]+)", "version": 1 }]
+    },
+    { "name": "Chartist", "categories": ["js-library"], "scriptSrc": ["chartist"] },
+    {
+      "name": "Less.js",
+      "categories": ["css"],
+      "js": { "less.version": "" },
+      "dom": ["link[rel=\"stylesheet/less\"]"],
+      "scriptSrc": ["less(?:\\.min)?\\.js"]
+    },
+    { "name": "Windi CSS", "categories": ["css"], "scriptSrc": ["windicss", "windi\\.css"] },
+    {
+      "name": "Gridsome",
+      "categories": ["ssg"],
+      "meta": { "generator": "^Gridsome" },
+      "scriptSrc": ["/gridsome"]
+    },
+    { "name": "Marko", "categories": ["framework"], "scriptSrc": ["marko"] },
+    { "name": "Mithril", "categories": ["framework"], "scriptSrc": ["mithril(?:\\.min)?\\.js"] },
+    { "name": "Elm", "categories": ["framework"], "scriptSrc": ["elm\\.js"] },
+    {
+      "name": "Phoenix LiveView",
+      "categories": ["framework"],
+      "dom": ["[data-phx-main]", "[data-phx-session]"],
+      "scriptSrc": ["phoenix_live_view", "phoenix(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Inertia.js",
+      "categories": ["framework"],
+      "dom": ["#app[data-page]"],
+      "scriptSrc": ["@inertiajs"]
+    },
+    {
+      "name": "Livewire",
+      "categories": ["framework"],
+      "dom": ["[wire\\:id]"],
+      "scriptSrc": ["livewire"],
+      "implies": ["Laravel"]
+    },
+    { "name": "Web App Manifest", "categories": ["pwa"], "dom": ["link[rel=\"manifest\"]"] },
+    {
+      "name": "AMP",
+      "categories": ["framework"],
+      "dom": ["html[amp]"],
+      "scriptSrc": ["cdn\\.ampproject\\.org"]
+    },
+    { "name": "RSS", "categories": ["pwa"], "dom": ["link[type=\"application/rss+xml\"]"] },
+    { "name": "Atom", "categories": ["pwa"], "dom": ["link[type=\"application/atom+xml\"]"] },
+    {
+      "name": "OpenSearch",
+      "categories": ["search"],
+      "dom": ["link[type=\"application/opensearchdescription+xml\"]"]
+    }
+  ]
+}

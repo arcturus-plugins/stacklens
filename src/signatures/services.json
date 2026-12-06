@@ -1,0 +1,1801 @@
+{
+  "categories": {
+    "analytics": {
+      "name": "Analytics",
+      "priority": 5
+    },
+    "tag-manager": {
+      "name": "Tag manager",
+      "priority": 5
+    },
+    "marketing": {
+      "name": "Marketing",
+      "priority": 4
+    },
+    "ads": {
+      "name": "Advertising",
+      "priority": 3
+    },
+    "consent": {
+      "name": "Consent manager",
+      "priority": 3
+    },
+    "chat": {
+      "name": "Live chat",
+      "priority": 3
+    },
+    "payment": {
+      "name": "Payment",
+      "priority": 4
+    },
+    "auth": {
+      "name": "Authentication",
+      "priority": 4
+    },
+    "security": {
+      "name": "Security",
+      "priority": 4
+    },
+    "monitoring": {
+      "name": "Monitoring",
+      "priority": 4
+    },
+    "ab-testing": {
+      "name": "A/B testing",
+      "priority": 3
+    },
+    "search": {
+      "name": "Search",
+      "priority": 4
+    },
+    "font": {
+      "name": "Font",
+      "priority": 2
+    },
+    "video": {
+      "name": "Video",
+      "priority": 3
+    },
+    "email": {
+      "name": "Email",
+      "priority": 3
+    },
+    "crm": {
+      "name": "CRM",
+      "priority": 3
+    },
+    "support": {
+      "name": "Support",
+      "priority": 3
+    },
+    "maps": {
+      "name": "Maps",
+      "priority": 3
+    },
+    "comments": {
+      "name": "Comments",
+      "priority": 2
+    },
+    "social": {
+      "name": "Social",
+      "priority": 2
+    },
+    "cdn": {
+      "name": "CDN",
+      "priority": 5
+    }
+  },
+  "technologies": [
+    {
+      "name": "Google Analytics",
+      "categories": [
+        "analytics"
+      ],
+      "sources": [
+        "https://developers.google.com/analytics/devguides/collection/ga4",
+        "https://developers.google.com/tag-platform/gtagjs"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://www.googletagmanager.com/gtag/js?id=G-XXXX",
+          "window.gtag",
+          "cookie _ga"
+        ],
+        "negatives": [
+          "a page that only loads Google Tag Manager without a GA tag"
+        ]
+      },
+      "scriptSrc": [
+        "googletagmanager\\.com/gtag/js",
+        "google-analytics\\.com/ga\\.js"
+      ],
+      "js": {
+        "gtag": "",
+        "ga": ""
+      },
+      "cookies": {
+        "_ga": "",
+        "_ga_*": ""
+      }
+    },
+    {
+      "name": "Boomerang",
+      "categories": [
+        "monitoring"
+      ],
+      "sources": [
+        "https://github.com/akamai/boomerang",
+        "https://developer.akamai.com/boomerang"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "window.BOOMR",
+          "boomerang.min.js"
+        ],
+        "negatives": [
+          "a page that only mentions real user monitoring in text"
+        ]
+      },
+      "js": {
+        "BOOMR": ""
+      },
+      "scriptSrc": [
+        "boomerang(?:\\.min)?\\.js"
+      ]
+    },
+    {
+      "name": "Adobe Client Data Layer",
+      "categories": [
+        "analytics"
+      ],
+      "sources": [
+        "https://github.com/adobe/adobe-client-data-layer",
+        "https://experienceleague.adobe.com/docs/experience-manager-core-components/using/developing/data-layer/overview.html"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "window.adobeDataLayer.version = 3.0.1 on target.com"
+        ],
+        "negatives": [
+          "a page that only loads Adobe Analytics"
+        ]
+      },
+      "js": {
+        "adobeDataLayer": "",
+        "adobeDataLayer.version": ""
+      }
+    },
+    {
+      "name": "Adobe Experience Platform Identity Service",
+      "categories": [
+        "analytics"
+      ],
+      "sources": [
+        "https://experienceleague.adobe.com/docs/id-service/using/intro/overview.html",
+        "https://www.adobe.com/experience-platform/identity-service.html"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://dpm.demdex.net/id",
+          "window.Visitor"
+        ],
+        "negatives": [
+          "a page with only Adobe Analytics loaded"
+        ]
+      },
+      "scriptSrc": [
+        "demdex\\.net"
+      ],
+      "js": {
+        "Visitor": ""
+      }
+    },
+    {
+      "name": "Akamai mPulse",
+      "categories": [
+        "monitoring"
+      ],
+      "sources": [
+        "https://techdocs.akamai.com/mpulse/docs/welcome",
+        "https://github.com/akamai/boomerang"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://c.go-mpulse.net/boomerang/..."
+        ],
+        "negatives": [
+          "a page that self-hosts boomerang without mPulse"
+        ]
+      },
+      "scriptSrc": [
+        "go-mpulse\\.net"
+      ],
+      "scripts": [
+        "go-mpulse\\.net"
+      ]
+    },
+    {
+      "name": "Universal Analytics",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "google-analytics\\.com/analytics\\.js"
+      ],
+      "js": {
+        "ga": ""
+      }
+    },
+    {
+      "name": "Google Tag Manager",
+      "categories": [
+        "tag-manager"
+      ],
+      "scriptSrc": [
+        "googletagmanager\\.com/gtm\\.js",
+        "googletagmanager\\.com/ns\\.html"
+      ],
+      "js": {
+        "google_tag_manager": ""
+      }
+    },
+    {
+      "name": "Google AdSense",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "pagead2\\.googlesyndication\\.com"
+      ],
+      "scripts": [
+        "adsbygoogle"
+      ]
+    },
+    {
+      "name": "Google Ads",
+      "categories": [
+        "ads",
+        "marketing"
+      ],
+      "scriptSrc": [
+        "googleads\\.g\\.doubleclick\\.net",
+        "gtag/js\\?id=AW-"
+      ],
+      "js": {
+        "google_conversion_id": ""
+      }
+    },
+    {
+      "name": "Google Ad Manager",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "securepubads\\.g\\.doubleclick\\.net"
+      ]
+    },
+    {
+      "name": "Meta Pixel",
+      "categories": [
+        "ads",
+        "marketing"
+      ],
+      "scriptSrc": [
+        "connect\\.facebook\\.net",
+        "facebook\\.com/tr"
+      ],
+      "js": {
+        "fbq": ""
+      }
+    },
+    {
+      "name": "Facebook SDK",
+      "categories": [
+        "social"
+      ],
+      "js": {
+        "FB": ""
+      },
+      "scriptSrc": [
+        "connect\\.facebook\\.net/.*/sdk\\.js"
+      ]
+    },
+    {
+      "name": "TikTok Pixel",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "analytics\\.tiktok\\.com"
+      ],
+      "js": {
+        "ttq": ""
+      }
+    },
+    {
+      "name": "LinkedIn Insight Tag",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "snap\\.licdn\\.com",
+        "linkedin\\.com/li/track"
+      ],
+      "scripts": [
+        "_linkedin_partner_id",
+        "snap\\.licdn\\.com"
+      ],
+      "js": {
+        "lintrk": ""
+      }
+    },
+    {
+      "name": "Pinterest Tag",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "ct\\.pinterest\\.com"
+      ],
+      "js": {
+        "pintrk": ""
+      }
+    },
+    {
+      "name": "X Pixel",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "static\\.ads-twitter\\.com",
+        "analytics\\.twitter\\.com"
+      ],
+      "js": {
+        "twq": ""
+      }
+    },
+    {
+      "name": "DoubleClick Floodlight",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "fls\\.doubleclick\\.net",
+        "doubleclick\\.net/activity[;?]"
+      ],
+      "js": {
+        "__tdc_load": ""
+      }
+    },
+    {
+      "name": "Amazon Advertising",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "amazon-adsystem\\.com"
+      ],
+      "xhr": [
+        "amazon-adsystem\\.com"
+      ]
+    },
+    {
+      "name": "Snap Pixel",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "sc-static\\.net"
+      ],
+      "js": {
+        "snaptr": ""
+      }
+    },
+    {
+      "name": "Reddit Pixel",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "redditstatic\\.com/ads"
+      ],
+      "js": {
+        "rdt": ""
+      }
+    },
+    {
+      "name": "Criteo",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "static\\.criteo\\.net",
+        "criteo\\.com/js"
+      ]
+    },
+    {
+      "name": "Taboola",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "cdn\\.taboola\\.com"
+      ]
+    },
+    {
+      "name": "Outbrain",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "outbrain\\.com/outbrain\\.js"
+      ]
+    },
+    {
+      "name": "Hotjar",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "static\\.hotjar\\.com",
+        "hotjar\\.com/c/hotjar"
+      ],
+      "js": {
+        "hj": ""
+      }
+    },
+    {
+      "name": "Microsoft Clarity",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "clarity\\.ms/tag"
+      ],
+      "js": {
+        "clarity": ""
+      }
+    },
+    {
+      "name": "Mixpanel",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "cdn\\.mxpanel\\.com",
+        "mixpanel\\.com"
+      ],
+      "js": {
+        "mixpanel": ""
+      }
+    },
+    {
+      "name": "Amplitude",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "cdn\\.amplitude\\.com"
+      ],
+      "js": {
+        "amplitude": ""
+      }
+    },
+    {
+      "name": "Segment",
+      "categories": [
+        "analytics",
+        "tag-manager"
+      ],
+      "scriptSrc": [
+        "cdn\\.segment\\.com",
+        "segment\\.io"
+      ],
+      "js": {
+        "analytics.identify": "",
+        "analytics.track": ""
+      }
+    },
+    {
+      "name": "Heap",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "heapanalytics\\.com"
+      ],
+      "js": {
+        "heap": ""
+      }
+    },
+    {
+      "name": "FullStory",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "fullstory\\.com/s/fs\\.js"
+      ],
+      "js": {
+        "FS": ""
+      }
+    },
+    {
+      "name": "LogRocket",
+      "categories": [
+        "analytics",
+        "monitoring"
+      ],
+      "scriptSrc": [
+        "logrocket\\.com",
+        "logrocket\\.io"
+      ],
+      "js": {
+        "LogRocket": ""
+      }
+    },
+    {
+      "name": "Smartlook",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "smartlook\\.com"
+      ]
+    },
+    {
+      "name": "Yandex Metrica",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "mc\\.yandex\\.ru/metrika"
+      ],
+      "js": {
+        "ym": ""
+      }
+    },
+    {
+      "name": "Matomo",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "matomo\\.js",
+        "piwik\\.js"
+      ],
+      "js": {
+        "Matomo": "",
+        "Piwik": ""
+      }
+    },
+    {
+      "name": "Plausible",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "plausible\\.io/js"
+      ],
+      "js": {
+        "plausible": ""
+      }
+    },
+    {
+      "name": "Fathom",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "usefathom\\.com",
+        "cdn\\.usefathom\\.com"
+      ]
+    },
+    {
+      "name": "Umami",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "umami",
+        "umami\\.is"
+      ]
+    },
+    {
+      "name": "Simple Analytics",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "simpleanalyticscdn\\.com",
+        "simpleanalytics\\.com"
+      ]
+    },
+    {
+      "name": "Baidu Analytics",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "hm\\.baidu\\.com/hm\\.js"
+      ],
+      "js": {
+        "_hmt": ""
+      }
+    },
+    {
+      "name": "CNZZ",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "cnzz\\.com",
+        "s\\.cnzz\\.com"
+      ]
+    },
+    {
+      "name": "Umeng",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "cnzz\\.com/z_stat",
+        "umeng\\.com"
+      ]
+    },
+    {
+      "name": "Tencent Analytics",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "ta\\.qq\\.com",
+        "pingjs\\.qq\\.com"
+      ]
+    },
+    {
+      "name": "GrowingIO",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "growingio\\.com",
+        "vds\\.growingio"
+      ]
+    },
+    {
+      "name": "Sensors Analytics",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "sensorsdata",
+        "sensors\\.data"
+      ]
+    },
+    {
+      "name": "Datadog RUM",
+      "categories": [
+        "monitoring"
+      ],
+      "sources": [
+        "https://docs.datadoghq.com/real_user_monitoring/application_monitoring/browser/setup/client/",
+        "https://www.npmjs.com/package/@datadog/browser-rum"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://www.datadoghq-browser-agent.com/us1/v7/datadog-rum.js",
+          "window.DD_RUM"
+        ],
+        "negatives": [
+          "https://docs.datadoghq.com/"
+        ]
+      },
+      "scriptSrc": [
+        "www\\.datadoghq-browser-agent\\.com"
+      ],
+      "js": {
+        "DD_RUM": ""
+      }
+    },
+    {
+      "name": "New Relic",
+      "categories": [
+        "monitoring"
+      ],
+      "scriptSrc": [
+        "nr-data\\.net",
+        "js-agent\\.newrelic\\.com"
+      ],
+      "js": {
+        "NREUM": ""
+      }
+    },
+    {
+      "name": "Sentry",
+      "categories": [
+        "monitoring"
+      ],
+      "scriptSrc": [
+        "[\\w.-]*sentry-cdn\\.com",
+        "sentry\\.io"
+      ],
+      "js": {
+        "__SENTRY__": "",
+        "Sentry": ""
+      },
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/",
+        "https://github.com/getsentry/sentry-javascript"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "window.__SENTRY__ present on notion.so and theverge.com",
+          "browser.sentry-cdn.com script"
+        ],
+        "negatives": [
+          "a page that mentions the product name without its runtime signal"
+        ]
+      }
+    },
+    {
+      "name": "Bugsnag",
+      "categories": [
+        "monitoring"
+      ],
+      "scriptSrc": [
+        "bugsnag",
+        "d2wy8f7a9ursnm\\.cloudfront\\.net"
+      ],
+      "js": {
+        "Bugsnag": ""
+      }
+    },
+    {
+      "name": "Rollbar",
+      "categories": [
+        "monitoring"
+      ],
+      "scriptSrc": [
+        "rollbar\\.com",
+        "cdn\\.rollbar\\.com"
+      ],
+      "js": {
+        "Rollbar": ""
+      }
+    },
+    {
+      "name": "Raygun",
+      "categories": [
+        "monitoring"
+      ],
+      "scriptSrc": [
+        "raygun\\.io"
+      ],
+      "js": {
+        "Raygun": ""
+      }
+    },
+    {
+      "name": "Cloudflare Web Analytics",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "cloudflareinsights\\.com"
+      ]
+    },
+    {
+      "name": "OneTrust",
+      "categories": [
+        "consent"
+      ],
+      "scriptSrc": [
+        "cdn\\.cookielaw\\.org",
+        "onetrust\\.com"
+      ],
+      "js": {
+        "OneTrust": ""
+      }
+    },
+    {
+      "name": "Cookiebot",
+      "categories": [
+        "consent"
+      ],
+      "scriptSrc": [
+        "consent\\.cookiebot\\.com",
+        "cookiebot\\.com"
+      ],
+      "js": {
+        "Cookiebot": ""
+      }
+    },
+    {
+      "name": "Osano",
+      "categories": [
+        "consent"
+      ],
+      "scriptSrc": [
+        "cmp\\.osano\\.com"
+      ]
+    },
+    {
+      "name": "CookieYes",
+      "categories": [
+        "consent"
+      ],
+      "scriptSrc": [
+        "cdn-cookieyes\\.com",
+        "cookieyes\\.com"
+      ]
+    },
+    {
+      "name": "iubenda",
+      "categories": [
+        "consent"
+      ],
+      "scriptSrc": [
+        "iubenda\\.com"
+      ]
+    },
+    {
+      "name": "Usercentrics",
+      "categories": [
+        "consent"
+      ],
+      "scriptSrc": [
+        "usercentrics\\.eu",
+        "app\\.usercentrics"
+      ]
+    },
+    {
+      "name": "Complianz",
+      "categories": [
+        "consent"
+      ],
+      "scriptSrc": [
+        "complianz"
+      ]
+    },
+    {
+      "name": "TrustArc",
+      "categories": [
+        "consent"
+      ],
+      "scriptSrc": [
+        "trustarc\\.com",
+        "consent\\.trustarc"
+      ]
+    },
+    {
+      "name": "Quantcast",
+      "categories": [
+        "consent"
+      ],
+      "scriptSrc": [
+        "quantcast\\.mgr",
+        "quantcast\\.com"
+      ]
+    },
+    {
+      "name": "Intercom",
+      "categories": [
+        "chat",
+        "support"
+      ],
+      "scriptSrc": [
+        "widget\\.intercom\\.io",
+        "intercomcdn\\.com"
+      ],
+      "js": {
+        "Intercom": ""
+      }
+    },
+    {
+      "name": "Drift",
+      "categories": [
+        "chat"
+      ],
+      "scriptSrc": [
+        "js\\.driftt\\.com"
+      ],
+      "js": {
+        "drift": ""
+      }
+    },
+    {
+      "name": "Crisp",
+      "categories": [
+        "chat"
+      ],
+      "scriptSrc": [
+        "client\\.crisp\\.chat"
+      ],
+      "js": {
+        "CRISP_WEBSITE_ID": ""
+      }
+    },
+    {
+      "name": "Tidio",
+      "categories": [
+        "chat"
+      ],
+      "scriptSrc": [
+        "code\\.tidio\\.co",
+        "tidio\\.co"
+      ]
+    },
+    {
+      "name": "Tawk.to",
+      "categories": [
+        "chat"
+      ],
+      "scriptSrc": [
+        "embed\\.tawk\\.to"
+      ],
+      "js": {
+        "Tawk_API": ""
+      }
+    },
+    {
+      "name": "Zendesk",
+      "categories": [
+        "chat",
+        "support"
+      ],
+      "scriptSrc": [
+        "zdassets\\.com",
+        "zopim\\.com",
+        "zendesk\\.com"
+      ],
+      "js": {
+        "zE": ""
+      }
+    },
+    {
+      "name": "LiveChat",
+      "categories": [
+        "chat"
+      ],
+      "scriptSrc": [
+        "cdn\\.livechatinc\\.com"
+      ],
+      "js": {
+        "LiveChatWidget": ""
+      }
+    },
+    {
+      "name": "Freshchat",
+      "categories": [
+        "chat"
+      ],
+      "scriptSrc": [
+        "wchat\\.freshchat\\.com",
+        "freshchat\\.com"
+      ]
+    },
+    {
+      "name": "Olark",
+      "categories": [
+        "chat"
+      ],
+      "scriptSrc": [
+        "static\\.olark\\.com"
+      ]
+    },
+    {
+      "name": "HubSpot",
+      "categories": [
+        "crm",
+        "marketing"
+      ],
+      "scriptSrc": [
+        "js\\.hs-scripts\\.com",
+        "hsforms\\.net",
+        "hubspot\\.com"
+      ],
+      "js": {
+        "hbspt": ""
+      }
+    },
+    {
+      "name": "Salesforce",
+      "categories": [
+        "crm"
+      ],
+      "scriptSrc": [
+        "salesforce\\.com",
+        "force\\.com"
+      ],
+      "js": {
+        "sforce": ""
+      }
+    },
+    {
+      "name": "Marketo",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "munchkin\\.marketo\\.net",
+        "marketo\\.com",
+        {
+          "pattern": "munchkin\\.marketo\\.net/([\\d]+)/munchkin\\.js",
+          "version": 1
+        }
+      ],
+      "js": {
+        "Munchkin": ""
+      }
+    },
+    {
+      "name": "Pardot",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "pi\\.pardot\\.com",
+        "pardot\\.com"
+      ]
+    },
+    {
+      "name": "Mailchimp",
+      "categories": [
+        "email",
+        "marketing"
+      ],
+      "scriptSrc": [
+        "chimpstatic\\.com",
+        "list-manage\\.com",
+        "mailchimp\\.com"
+      ],
+      "js": {
+        "mc": ""
+      }
+    },
+    {
+      "name": "Klaviyo",
+      "categories": [
+        "email",
+        "marketing"
+      ],
+      "scriptSrc": [
+        "klaviyo\\.com",
+        "static\\.klaviyo"
+      ],
+      "js": {
+        "_learnq": ""
+      }
+    },
+    {
+      "name": "SendGrid",
+      "categories": [
+        "email"
+      ],
+      "scriptSrc": [
+        "sendgrid\\.net",
+        "sendgrid\\.com"
+      ]
+    },
+    {
+      "name": "Mailgun",
+      "categories": [
+        "email"
+      ],
+      "scriptSrc": [
+        "mailgun\\.org",
+        "mailgun\\.net"
+      ]
+    },
+    {
+      "name": "Brevo",
+      "categories": [
+        "email"
+      ],
+      "scriptSrc": [
+        "sibautomation\\.com",
+        "sendinblue\\.com",
+        "brevo\\.com"
+      ]
+    },
+    {
+      "name": "ActiveCampaign",
+      "categories": [
+        "email",
+        "marketing"
+      ],
+      "scriptSrc": [
+        "trackcmp\\.net",
+        "activehosted\\.com",
+        "activecampaign\\.com"
+      ]
+    },
+    {
+      "name": "ConvertKit",
+      "categories": [
+        "email"
+      ],
+      "scriptSrc": [
+        "convertkit\\.com",
+        "ck\\.page"
+      ]
+    },
+    {
+      "name": "Braze",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "braze\\.com",
+        "appboy\\.com"
+      ]
+    },
+    {
+      "name": "Iterable",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "iterable\\.com"
+      ]
+    },
+    {
+      "name": "Customer.io",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "customerio\\.com",
+        "track\\.customer\\.io"
+      ]
+    },
+    {
+      "name": "Stripe",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "js\\.stripe\\.com"
+      ],
+      "js": {
+        "Stripe": ""
+      }
+    },
+    {
+      "name": "PayPal",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "paypal\\.com/sdk",
+        "paypalobjects\\.com"
+      ],
+      "js": {
+        "paypal": ""
+      }
+    },
+    {
+      "name": "Adyen",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "checkoutshopper-live\\.adyen\\.com",
+        "adyen\\.com"
+      ]
+    },
+    {
+      "name": "Braintree",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "js\\.braintreegateway\\.com",
+        "braintree"
+      ]
+    },
+    {
+      "name": "Square",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "js\\.squareup\\.com",
+        "squareup\\.com"
+      ]
+    },
+    {
+      "name": "Klarna",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "klarna\\.com",
+        "klarnacdn\\.net"
+      ]
+    },
+    {
+      "name": "Afterpay",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "afterpay\\.com",
+        "afterpaycdn"
+      ]
+    },
+    {
+      "name": "Mollie",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "mollie\\.com",
+        "js\\.mollie"
+      ]
+    },
+    {
+      "name": "Razorpay",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "checkout\\.razorpay\\.com",
+        "razorpay\\.com"
+      ]
+    },
+    {
+      "name": "Alipay",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "alipay\\.com",
+        "alipayobjects\\.com"
+      ]
+    },
+    {
+      "name": "WeChat Pay",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "wx\\.tenpay\\.com",
+        "payapp\\.weixin\\.qq\\.com"
+      ]
+    },
+    {
+      "name": "Auth0",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "cdn\\.auth0\\.com",
+        "auth0\\.com"
+      ],
+      "js": {
+        "auth0": ""
+      }
+    },
+    {
+      "name": "Okta",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "okta\\.com",
+        "oktacdn\\.com"
+      ]
+    },
+    {
+      "name": "Amazon Cognito",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "cognito-idp"
+      ],
+      "js": {
+        "AWSCognito": ""
+      }
+    },
+    {
+      "name": "Firebase",
+      "categories": [
+        "auth",
+        "hosting"
+      ],
+      "scriptSrc": [
+        "gstatic\\.com/firebasejs",
+        "firebaseapp\\.com"
+      ],
+      "js": {
+        "firebase": ""
+      }
+    },
+    {
+      "name": "Supabase",
+      "categories": [
+        "auth",
+        "database"
+      ],
+      "scriptSrc": [
+        "supabase\\.co",
+        "supabase\\.in"
+      ],
+      "js": {
+        "supabase": ""
+      }
+    },
+    {
+      "name": "Clerk",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "clerk\\.dev",
+        "clerk\\.com"
+      ],
+      "js": {
+        "Clerk": ""
+      }
+    },
+    {
+      "name": "reCAPTCHA",
+      "categories": [
+        "security"
+      ],
+      "scriptSrc": [
+        "google\\.com/recaptcha",
+        "gstatic\\.com/recaptcha"
+      ],
+      "js": {
+        "grecaptcha": ""
+      }
+    },
+    {
+      "name": "hCaptcha",
+      "categories": [
+        "security"
+      ],
+      "scriptSrc": [
+        "hcaptcha\\.com",
+        "js\\.hcaptcha"
+      ],
+      "js": {
+        "hcaptcha": ""
+      }
+    },
+    {
+      "name": "Cloudflare Turnstile",
+      "categories": [
+        "security"
+      ],
+      "scriptSrc": [
+        "challenges\\.cloudflare\\.com/turnstile"
+      ],
+      "dom": [
+        ".cf-turnstile"
+      ]
+    },
+    {
+      "name": "Algolia",
+      "categories": [
+        "search"
+      ],
+      "scriptSrc": [
+        "algolia\\.net",
+        "algoliasearch"
+      ],
+      "js": {
+        "algoliasearch": ""
+      }
+    },
+    {
+      "name": "Coveo",
+      "categories": [
+        "search"
+      ],
+      "scriptSrc": [
+        "coveo\\.com",
+        "static\\.cloud\\.coveo"
+      ]
+    },
+    {
+      "name": "Typesense",
+      "categories": [
+        "search"
+      ],
+      "scriptSrc": [
+        "typesense"
+      ]
+    },
+    {
+      "name": "Meilisearch",
+      "categories": [
+        "search"
+      ],
+      "scriptSrc": [
+        "meilisearch",
+        "meili\\."
+      ]
+    },
+    {
+      "name": "Swiftype",
+      "categories": [
+        "search"
+      ],
+      "scriptSrc": [
+        "swiftype\\.com"
+      ]
+    },
+    {
+      "name": "Google Custom Search",
+      "categories": [
+        "search"
+      ],
+      "scriptSrc": [
+        "cse\\.google\\.com",
+        "google\\.com/cse"
+      ]
+    },
+    {
+      "name": "Google Fonts",
+      "categories": [
+        "font"
+      ],
+      "styleSrc": [
+        "fonts\\.googleapis\\.com"
+      ],
+      "dom": [
+        "link[href*=\"fonts.googleapis.com\"]",
+        "link[href*=\"fonts.gstatic.com\"]"
+      ]
+    },
+    {
+      "name": "Adobe Fonts",
+      "categories": [
+        "font"
+      ],
+      "styleSrc": [
+        "use\\.typekit\\.net",
+        "p\\.typekit\\.net"
+      ]
+    },
+    {
+      "name": "Bunny Fonts",
+      "categories": [
+        "font"
+      ],
+      "styleSrc": [
+        "fonts\\.bunny\\.net"
+      ]
+    },
+    {
+      "name": "YouTube",
+      "categories": [
+        "video"
+      ],
+      "dom": [
+        "iframe[src*=\"youtube\\.com/embed\"]",
+        "iframe[src*=\"youtube-nocookie\\.com\"]",
+        ".youtube-player"
+      ],
+      "scriptSrc": [
+        "youtube\\.com/iframe_api"
+      ]
+    },
+    {
+      "name": "Vimeo",
+      "categories": [
+        "video"
+      ],
+      "dom": [
+        "iframe[src*=\"player\\.vimeo\\.com\"]"
+      ],
+      "scriptSrc": [
+        "player\\.vimeo\\.com/api"
+      ]
+    },
+    {
+      "name": "JW Player",
+      "categories": [
+        "video"
+      ],
+      "scriptSrc": [
+        "jwplayer\\.com",
+        "jwpcdn\\.com",
+        {
+          "pattern": "jwplayer@([\\d]+\\.[\\d.]+)",
+          "version": 1
+        }
+      ],
+      "js": {
+        "jwplayer": ""
+      }
+    },
+    {
+      "name": "Wistia",
+      "categories": [
+        "video"
+      ],
+      "scriptSrc": [
+        "fast\\.wistia\\.com",
+        "wistia\\.com"
+      ],
+      "js": {
+        "Wistia": ""
+      }
+    },
+    {
+      "name": "Mux",
+      "categories": [
+        "video"
+      ],
+      "scriptSrc": [
+        "stream\\.mux\\.com",
+        "mux\\.com"
+      ]
+    },
+    {
+      "name": "Cloudflare Stream",
+      "categories": [
+        "video"
+      ],
+      "scriptSrc": [
+        "videodelivery\\.net",
+        "cloudflarestream\\.com"
+      ]
+    },
+    {
+      "name": "Optimizely",
+      "categories": [
+        "ab-testing"
+      ],
+      "scriptSrc": [
+        "optimizely\\.com",
+        "cdn\\.optimizely"
+      ],
+      "js": {
+        "optimizely": ""
+      }
+    },
+    {
+      "name": "VWO",
+      "categories": [
+        "ab-testing"
+      ],
+      "scriptSrc": [
+        "visualwebsiteoptimizer\\.com",
+        "vwo\\.com"
+      ],
+      "js": {
+        "VWO": ""
+      }
+    },
+    {
+      "name": "Google Optimize",
+      "categories": [
+        "ab-testing"
+      ],
+      "scriptSrc": [
+        "optimize\\.google\\.com",
+        "googleoptimize\\.com"
+      ],
+      "js": {
+        "dataLayer": ""
+      }
+    },
+    {
+      "name": "AB Tasty",
+      "categories": [
+        "ab-testing"
+      ],
+      "scriptSrc": [
+        "abtasty\\.com",
+        "abtasty\\.net"
+      ]
+    },
+    {
+      "name": "LaunchDarkly",
+      "categories": [
+        "ab-testing"
+      ],
+      "sources": [
+        "https://docs.launchdarkly.com/sdk/client-side/javascript",
+        "https://www.npmjs.com/package/launchdarkly-js-client-sdk"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://app.launchdarkly.com/snippet/ldclient.js",
+          "window.ldclient"
+        ],
+        "negatives": [
+          "a page that only mentions feature flags in text"
+        ]
+      },
+      "scriptSrc": [
+        "launchdarkly\\.com"
+      ],
+      "js": {
+        "ldclient": "",
+        "LD": ""
+      }
+    },
+    {
+      "name": "Statsig",
+      "categories": [
+        "ab-testing"
+      ],
+      "scriptSrc": [
+        "statsig\\.com",
+        "featuregates\\.org"
+      ],
+      "js": {
+        "Statsig": ""
+      }
+    },
+    {
+      "name": "Split",
+      "categories": [
+        "ab-testing"
+      ],
+      "scriptSrc": [
+        "split\\.io",
+        "sdk\\.split\\.io"
+      ]
+    },
+    {
+      "name": "Disqus",
+      "categories": [
+        "comments"
+      ],
+      "scriptSrc": [
+        "disqus\\.com",
+        "disquscdn\\.com"
+      ],
+      "dom": [
+        "#disqus_thread"
+      ]
+    },
+    {
+      "name": "Giscus",
+      "categories": [
+        "comments"
+      ],
+      "dom": [
+        "iframe[src*=\"giscus\\.app\"]",
+        ".giscus"
+      ]
+    },
+    {
+      "name": "Utterances",
+      "categories": [
+        "comments"
+      ],
+      "dom": [
+        "iframe[src*=\"utteranc\\.es\"]",
+        ".utterances"
+      ]
+    },
+    {
+      "name": "Commento",
+      "categories": [
+        "comments"
+      ],
+      "scriptSrc": [
+        "commento\\.io",
+        "commento"
+      ]
+    },
+    {
+      "name": "ShareThis",
+      "categories": [
+        "social"
+      ],
+      "scriptSrc": [
+        "platform-api\\.sharethis\\.com",
+        "sharethis\\.com"
+      ]
+    },
+    {
+      "name": "AddThis",
+      "categories": [
+        "social"
+      ],
+      "scriptSrc": [
+        "addthis\\.com",
+        "addthisedge\\.com"
+      ],
+      "js": {
+        "addthis": ""
+      }
+    },
+    {
+      "name": "jsDelivr",
+      "categories": [
+        "cdn"
+      ],
+      "scriptSrc": [
+        "cdn\\.jsdelivr\\.net"
+      ],
+      "styleSrc": [
+        "cdn\\.jsdelivr\\.net"
+      ]
+    },
+    {
+      "name": "unpkg",
+      "categories": [
+        "cdn"
+      ],
+      "scriptSrc": [
+        "unpkg\\.com"
+      ],
+      "styleSrc": [
+        "unpkg\\.com"
+      ]
+    },
+    {
+      "name": "cdnjs",
+      "categories": [
+        "cdn"
+      ],
+      "scriptSrc": [
+        "cdnjs\\.cloudflare\\.com"
+      ],
+      "styleSrc": [
+        "cdnjs\\.cloudflare\\.com"
+      ],
+      "scripts": [
+        "cdnjs\\.cloudflare\\.com"
+      ]
+    },
+    {
+      "name": "Bunny CDN",
+      "categories": [
+        "cdn"
+      ],
+      "scriptSrc": [
+        "bunnycdn\\.com",
+        "b-cdn\\.net"
+      ],
+      "styleSrc": [
+        "bunnycdn\\.com",
+        "b-cdn\\.net"
+      ]
+    }
+  ]
+}

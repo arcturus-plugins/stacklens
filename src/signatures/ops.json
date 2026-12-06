@@ -1,0 +1,42 @@
+{
+  "technologies": [
+    {
+      "name": "Jenkins",
+      "categories": ["devtools"],
+      "headers": { "x-jenkins": { "pattern": "^([\\d.]+)", "version": 1 } }
+    },
+    {
+      "name": "GitLab",
+      "categories": ["devtools"],
+      "cookies": { "_gitlab_session": "" },
+      "headers": { "x-gitlab-meta": "" }
+    },
+    { "name": "Gitea", "categories": ["devtools"], "cookies": { "i_like_gitea": "" } },
+    { "name": "Grafana", "categories": ["monitoring"], "cookies": { "grafana_session": "" } },
+    {
+      "name": "Kibana",
+      "categories": ["monitoring"],
+      "headers": { "kbn-name": "", "kbn-version": { "pattern": "^([\\d.]+)", "version": 1 } }
+    },
+    { "name": "Zabbix", "categories": ["monitoring"], "cookies": { "zbx_session": "" } },
+    {
+      "name": "phpMyAdmin",
+      "categories": ["database"],
+      "cookies": { "pma_lang": "", "pmaUser-1": "" },
+      "scriptSrc": ["/phpmyadmin/"]
+    },
+    { "name": "Adminer", "categories": ["database"], "cookies": { "adminer_sid": "" } },
+    {
+      "name": "Nextcloud",
+      "categories": ["collab"],
+      "cookies": { "nc_sameSiteCookielax": "", "nc_sameSiteCookiestrict": "" }
+    },
+    { "name": "ownCloud", "categories": ["collab"], "cookies": { "oc_sessionPassphrase": "" } },
+    {
+      "name": "Nexus Repository",
+      "categories": ["devtools"],
+      "headers": { "server": { "pattern": "^Nexus(?:/([\\d.]+))?", "version": 1 } }
+    },
+    { "name": "Harbor", "categories": ["devtools"], "cookies": { "harbor-lang": "" } }
+  ]
+}

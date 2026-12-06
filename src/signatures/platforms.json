@@ -1,0 +1,337 @@
+{
+  "categories": {
+    "cms": { "name": "CMS", "priority": 6 },
+    "ecommerce": { "name": "E-commerce", "priority": 6 },
+    "ssg": { "name": "Static site generator", "priority": 5 },
+    "docs": { "name": "Documentation", "priority": 4 },
+    "forum": { "name": "Forum", "priority": 4 },
+    "blog": { "name": "Blog", "priority": 3 }
+  },
+  "technologies": [
+    {
+      "name": "WordPress",
+      "categories": ["cms"],
+      "meta": { "generator": { "pattern": "^WordPress ?([\\d.]+)?", "version": 1 } },
+      "scriptSrc": ["/wp-(?:content|includes)/"],
+      "headers": { "x-pingback": "/xmlrpc\\.php$", "link": "/wp-json/" },
+      "implies": ["PHP", "MySQL"]
+    },
+    {
+      "name": "WooCommerce",
+      "categories": ["ecommerce"],
+      "scriptSrc": ["woocommerce", "wc-ajax"],
+      "cookies": { "woocommerce_cart_hash": "", "woocommerce_items_in_cart": "" },
+      "dom": [".woocommerce"],
+      "implies": ["WordPress", "PHP"]
+    },
+    {
+      "name": "Drupal",
+      "categories": ["cms"],
+      "meta": { "generator": { "pattern": "^Drupal ?([\\d.]+)?", "version": 1 } },
+      "headers": { "x-drupal-cache": "", "x-generator": "^Drupal" },
+      "scriptSrc": ["/sites/(?:all|default)/", "/core/misc/drupal"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Joomla",
+      "categories": ["cms"],
+      "meta": { "generator": { "pattern": "^Joomla!? ?([\\d.]+)?", "version": 1 } },
+      "scriptSrc": ["/media/system/js/", "/media/jui/"],
+      "cookies": { "joomla_user_state": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Ghost",
+      "categories": ["cms", "blog"],
+      "meta": { "generator": { "pattern": "^Ghost ?([\\d.]+)?", "version": 1 } },
+      "scriptSrc": ["/ghost/", "ghost-sdk"],
+      "dom": ["#ghost"]
+    },
+    {
+      "name": "TYPO3",
+      "categories": ["cms"],
+      "meta": { "generator": { "pattern": "^TYPO3 CMS ?([\\d.]+)?", "version": 1 } },
+      "scriptSrc": ["typo3temp", "typo3conf"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Craft CMS",
+      "categories": ["cms"],
+      "meta": { "generator": "^Craft CMS" },
+      "cookies": { "CraftSessionId": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Contao",
+      "categories": ["cms"],
+      "meta": { "generator": "^Contao Open Source CMS" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Umbraco",
+      "categories": ["cms"],
+      "scriptSrc": ["/umbraco/"],
+      "cookies": { "UMB-XSRF-TOKEN": "" },
+      "implies": ["ASP.NET"]
+    },
+    {
+      "name": "Sitecore",
+      "categories": ["cms"],
+      "cookies": { "SC_ANALYTICS_GLOBAL_COOKIE": "" },
+      "scriptSrc": ["/-/media/", "sitecore"]
+    },
+    {
+      "name": "Adobe Experience Manager",
+      "categories": ["cms"],
+      "scriptSrc": ["/etc\\.clientlibs/", "/etc/designs/", "/libs/granite/"]
+    },
+    { "name": "Magnolia", "categories": ["cms"], "scriptSrc": ["/.resources/"] },
+    {
+      "name": "Contentful",
+      "categories": ["cms"],
+      "scriptSrc": ["ctfassets\\.net", "contentful"],
+      "scripts": ["ctfassets\\.net", "contentful\\.com"],
+      "js": { "contentful": "" }
+    },
+    {
+      "name": "Strapi",
+      "categories": ["cms"],
+      "scriptSrc": ["strapi"],
+      "headers": { "x-powered-by": "^Strapi" }
+    },
+    { "name": "Sanity", "categories": ["cms"], "scriptSrc": ["cdn\\.sanity\\.io", "sanity\\.io"] },
+    { "name": "Prismic", "categories": ["cms"], "scriptSrc": ["prismic\\.io", "prismicio"] },
+    { "name": "Directus", "categories": ["cms"], "scriptSrc": ["directus"] },
+    { "name": "Payload CMS", "categories": ["cms"], "scriptSrc": ["payloadcms", "/api/payload"] },
+    {
+      "name": "Webflow",
+      "categories": ["cms"],
+      "meta": { "generator": "^Webflow" },
+      "scriptSrc": ["webflow"],
+      "dom": ["html.w-mod-js"]
+    },
+    {
+      "name": "Wix",
+      "categories": ["cms"],
+      "js": { "wixBiSession": "" },
+      "scriptSrc": ["static\\.parastorage\\.com", "wixstatic\\.com"]
+    },
+    {
+      "name": "Squarespace",
+      "categories": ["cms"],
+      "js": { "Static.SQUARESPACE_CONTEXT": "" },
+      "scriptSrc": ["squarespace"]
+    },
+    { "name": "Weebly", "categories": ["cms"], "scriptSrc": ["weebly"] },
+    { "name": "Jimdo", "categories": ["cms"], "scriptSrc": ["jimdo"] },
+    {
+      "name": "Framer",
+      "categories": ["cms"],
+      "scriptSrc": ["framerusercontent\\.com", "framer\\.com"]
+    },
+    { "name": "Carrd", "categories": ["cms"], "scriptSrc": ["carrd\\.co"] },
+    { "name": "Tilda", "categories": ["cms"], "scriptSrc": ["tildacdn\\.com", "tilda\\.ws"] },
+    {
+      "name": "Shopify",
+      "categories": ["ecommerce"],
+      "js": { "Shopify.shop": "" },
+      "scriptSrc": ["cdn\\.shopify\\.com", "shopifycloud"],
+      "scripts": ["cdn\\.shopify\\.com"],
+      "dom": [".shopify-section"]
+    },
+    {
+      "name": "Magento",
+      "categories": ["ecommerce"],
+      "scriptSrc": ["mage/cookies", "mage/translate"],
+      "cookies": { "form_key": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "PrestaShop",
+      "categories": ["ecommerce"],
+      "meta": { "generator": { "pattern": "^PrestaShop" } },
+      "scriptSrc": ["prestashop"],
+      "cookies": { "PrestaShop-": "" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "BigCommerce",
+      "categories": ["ecommerce"],
+      "scriptSrc": ["bigcommerce"],
+      "dom": [".bc-sf-filter"]
+    },
+    {
+      "name": "OpenCart",
+      "categories": ["ecommerce"],
+      "scriptSrc": ["catalog/view/"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Shopware",
+      "categories": ["ecommerce"],
+      "scriptSrc": ["shopware", "webpack-shopware"],
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Salesforce Commerce Cloud",
+      "categories": ["ecommerce"],
+      "scriptSrc": ["demandware\\.static"]
+    },
+    { "name": "VTEX", "categories": ["ecommerce"], "scriptSrc": ["vtex"] },
+    { "name": "Ecwid", "categories": ["ecommerce"], "scriptSrc": ["ecwid"] },
+    { "name": "Youzan", "categories": ["ecommerce"], "scriptSrc": ["youzan", "yzcdn"] },
+    {
+      "name": "Hugo",
+      "categories": ["ssg"],
+      "meta": { "generator": { "pattern": "^Hugo ?([\\d.]+)?", "version": 1 } }
+    },
+    {
+      "name": "Jekyll",
+      "categories": ["ssg"],
+      "meta": { "generator": { "pattern": "^Jekyll v?([\\d.]+)?", "version": 1 } }
+    },
+    {
+      "name": "Hexo",
+      "categories": ["ssg"],
+      "meta": { "generator": { "pattern": "^Hexo ?([\\d.]+)?", "version": 1 } }
+    },
+    { "name": "Eleventy", "categories": ["ssg"], "meta": { "generator": "^Eleventy" } },
+    {
+      "name": "VuePress",
+      "categories": ["ssg", "docs"],
+      "meta": { "generator": { "pattern": "^VuePress v?([\\d.]+)?", "version": 1 } }
+    },
+    {
+      "name": "VitePress",
+      "categories": ["ssg", "docs"],
+      "meta": { "generator": "^VitePress" },
+      "dom": [".VPNav"]
+    },
+    {
+      "name": "Docusaurus",
+      "categories": ["ssg", "docs"],
+      "meta": { "generator": "^Docusaurus" },
+      "dom": [".navbar__brand", ".theme-doc-sidebar-container"]
+    },
+    {
+      "name": "MkDocs",
+      "categories": ["docs"],
+      "meta": { "generator": "^mkdocs" },
+      "dom": [".md-header"]
+    },
+    {
+      "name": "Docsify",
+      "categories": ["docs"],
+      "js": { "$docsify": "" },
+      "dom": [".markdown-section"]
+    },
+    { "name": "GitBook", "categories": ["docs"], "scriptSrc": ["gitbook"] },
+    { "name": "Nextra", "categories": ["docs"], "meta": { "generator": "^Nextra" } },
+    { "name": "Publii", "categories": ["ssg"], "meta": { "generator": "^Publii" } },
+    { "name": "Grav", "categories": ["cms"], "meta": { "generator": "^Grav" }, "implies": ["PHP"] },
+    {
+      "name": "Kirby",
+      "categories": ["cms"],
+      "meta": { "generator": "^Kirby" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Statamic",
+      "categories": ["cms"],
+      "meta": { "generator": "^Statamic" },
+      "implies": ["PHP"]
+    },
+    { "name": "Bolt", "categories": ["cms"], "meta": { "generator": "^Bolt" } },
+    { "name": "ProcessWire", "categories": ["cms"], "meta": { "generator": "^ProcessWire" } },
+    { "name": "Plone", "categories": ["cms"], "meta": { "generator": "^Plone" } },
+    { "name": "Wagtail", "categories": ["cms"], "meta": { "generator": "^Wagtail" } },
+    {
+      "name": "Blogger",
+      "categories": ["blog"],
+      "meta": { "generator": "^Blogger" },
+      "scriptSrc": ["blogger\\.com", "blogspot\\.com"]
+    },
+    { "name": "Tumblr", "categories": ["blog"], "scriptSrc": ["tumblr\\.com"] },
+    {
+      "name": "Substack",
+      "categories": ["blog"],
+      "scriptSrc": ["substackcdn\\.com", "substack\\.com"]
+    },
+    { "name": "Medium", "categories": ["blog"], "scriptSrc": ["medium\\.com"] },
+    { "name": "Hashnode", "categories": ["blog"], "scriptSrc": ["hashnode"] },
+    {
+      "name": "Discourse",
+      "categories": ["forum"],
+      "meta": { "generator": "^Discourse" },
+      "scriptSrc": ["/assets/discourse"],
+      "dom": ["#django-discourse"]
+    },
+    { "name": "Flarum", "categories": ["forum"], "meta": { "generator": "^Flarum" } },
+    {
+      "name": "XenForo",
+      "categories": ["forum"],
+      "js": { "XF": "" },
+      "cookies": { "xf_session": "" }
+    },
+    {
+      "name": "vBulletin",
+      "categories": ["forum"],
+      "meta": { "generator": "^vBulletin" },
+      "scriptSrc": ["vbulletin"]
+    },
+    { "name": "phpBB", "categories": ["forum"], "meta": { "generator": "^phpBB" } },
+    { "name": "NodeBB", "categories": ["forum"], "scriptSrc": ["nodebb"] },
+    { "name": "MyBB", "categories": ["forum"], "meta": { "generator": "^MyBB" } },
+    { "name": "Simple Machines", "categories": ["forum"], "meta": { "generator": "^SMF" } },
+    {
+      "name": "Moodle",
+      "categories": ["cms"],
+      "meta": { "generator": "^Moodle" },
+      "js": { "M.cfg": "" }
+    },
+    {
+      "name": "Discuz",
+      "categories": ["forum"],
+      "meta": { "generator": "^Discuz!" },
+      "scriptSrc": ["discuz"],
+      "implies": ["PHP"]
+    },
+    { "name": "PHPWind", "categories": ["forum"], "scriptSrc": ["phpwind"], "implies": ["PHP"] },
+    {
+      "name": "DedeCMS",
+      "categories": ["cms"],
+      "meta": { "generator": "^DedeCMS" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "EmpireCMS",
+      "categories": ["cms"],
+      "meta": { "generator": "^EmpireCMS" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "PHPCMS",
+      "categories": ["cms"],
+      "meta": { "generator": "^PHPCMS" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Z-Blog",
+      "categories": ["blog"],
+      "meta": { "generator": "^Z-Blog" },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "Typecho",
+      "categories": ["blog"],
+      "meta": { "generator": ["^Typecho", { "pattern": "Typecho v?([\\d]+\\.[\\d.]+)", "version": 1 }] },
+      "implies": ["PHP"]
+    },
+    {
+      "name": "EyouCMS",
+      "categories": ["cms"],
+      "meta": { "generator": "^eyoucms" },
+      "implies": ["PHP"]
+    }
+  ]
+}

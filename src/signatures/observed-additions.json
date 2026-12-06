@@ -1,0 +1,531 @@
+{
+  "technologies": [
+    {
+      "name": "gRPC-Web",
+      "categories": [
+        "websocket"
+      ],
+      "sources": [
+        "https://github.com/grpc/grpc-web",
+        "https://www.npmjs.com/package/grpc-web"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "echo_grpc_web_pb.js",
+          "import * as grpcWeb from 'grpc-web'"
+        ],
+        "negatives": [
+          "a script named grpc.js without generated stubs"
+        ]
+      },
+      "scriptSrc": [
+        "_grpc_web_pb\\.js",
+        "grpc-web"
+      ],
+      "scripts": [
+        "grpc\\.web|grpcWeb"
+      ]
+    },
+    {
+      "name": "October CMS",
+      "categories": [
+        "cms"
+      ],
+      "sources": [
+        "https://octobercms.com/docs/",
+        "https://github.com/octobercms/october"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "<meta name=\"generator\" content=\"OctoberCMS\">"
+        ],
+        "negatives": [
+          "<meta name=\"generator\" content=\"WordPress 6.5\">"
+        ]
+      },
+      "meta": {
+        "generator": [
+          "OctoberCMS"
+        ]
+      }
+    },
+    {
+      "name": "Pendo",
+      "categories": [
+        "analytics"
+      ],
+      "sources": [
+        "https://developers.pendo.io/",
+        "https://www.npmjs.com/package/pendo"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://cdn.pendo.io/agent/static/.../pendo.js",
+          "window.pendo"
+        ],
+        "negatives": [
+          "an unrelated script containing the word guide"
+        ]
+      },
+      "scriptSrc": [
+        "cdn\\.pendo\\.io",
+        "pendo\\.io/agent"
+      ],
+      "js": {
+        "pendo": ""
+      }
+    },
+    {
+      "name": "Statuspage",
+      "categories": [
+        "support"
+      ],
+      "sources": [
+        "https://support.atlassian.com/statuspage/docs/",
+        "https://www.statuspage.io/"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://statuspage.io/embed/...",
+          "statuspage.io status page"
+        ],
+        "negatives": [
+          "a generic status message without the vendor host"
+        ]
+      },
+      "scriptSrc": [
+        "statuspage\\.io"
+      ],
+      "xhr": [
+        "statuspage\\.io"
+      ]
+    },
+    {
+      "name": "OpenStreetMap",
+      "categories": [
+        "maps"
+      ],
+      "sources": [
+        "https://operations.osmfoundation.org/policies/tiles/",
+        "https://www.openstreetmap.org/"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://tile.openstreetmap.org/12/2048/1360.png"
+        ],
+        "negatives": [
+          "a map widget using a different tile provider"
+        ]
+      },
+      "scriptSrc": [
+        "openstreetmap\\.org"
+      ],
+      "xhr": [
+        "tile\\.openstreetmap\\.org"
+      ]
+    },
+    {
+      "name": "Elastic APM",
+      "categories": [
+        "monitoring"
+      ],
+      "sources": [
+        "https://www.elastic.co/docs/reference/apm/agents/browser-agent/",
+        "https://www.npmjs.com/package/@elastic/apm-rum"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "elastic-apm-rum.umd.js",
+          "window.elasticApm"
+        ],
+        "negatives": [
+          "an Elasticsearch endpoint with no browser agent"
+        ]
+      },
+      "scriptSrc": [
+        "elastic-apm",
+        "elastic\\.co"
+      ],
+      "js": {
+        "elasticApm": ""
+      }
+    },
+    {
+      "name": "Instana",
+      "categories": [
+        "monitoring"
+      ],
+      "sources": [
+        "https://www.ibm.com/docs/en/instana-observability/current",
+        "https://www.npmjs.com/package/@instana/browser"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://agent.instana.io/browser/...",
+          "window.instana"
+        ],
+        "negatives": [
+          "an unrelated monitoring script"
+        ]
+      },
+      "scriptSrc": [
+        "instana\\.io"
+      ],
+      "js": {
+        "instana": ""
+      }
+    },
+    {
+      "name": "PagerDuty",
+      "categories": [
+        "monitoring"
+      ],
+      "sources": [
+        "https://developer.pagerduty.com/",
+        "https://www.pagerduty.com/"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://app.pagerduty.com/...",
+          "pagerduty.com status widget"
+        ],
+        "negatives": [
+          "the word incident without a PagerDuty host"
+        ]
+      },
+      "scriptSrc": [
+        "pagerduty\\.com"
+      ],
+      "xhr": [
+        "pagerduty\\.com"
+      ]
+    },
+    {
+      "name": "Adobe Target",
+      "categories": [
+        "analytics"
+      ],
+      "sources": [
+        "https://experienceleague.adobe.com/docs/target/using/implement-target/client-side/at-js-implementation/at-js/how-atjs-works.html",
+        "https://github.com/adobe/target-atjs"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://<client>.tt.omtrdc.net/... at.js",
+          "window.adobe.target"
+        ],
+        "negatives": [
+          "a page that only loads Adobe Analytics from 2o7.net"
+        ]
+      },
+      "scriptSrc": [
+        "\\.tt\\.omtrdc\\.net"
+      ],
+      "js": {
+        "adobe.target": "",
+        "mboxV2": ""
+      }
+    },
+    {
+      "name": "Hammer.js",
+      "categories": [
+        "js-library"
+      ],
+      "sources": [
+        "https://hammerjs.github.io/getting-started/",
+        "https://www.npmjs.com/package/hammerjs"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "hammer.min.js",
+          "window.Hammer.VERSION"
+        ],
+        "negatives": [
+          "a DOM element named hammer"
+        ]
+      },
+      "scriptSrc": [
+        "hammer(?:\\.min)?\\.js",
+        "hammerjs@([\\d.]+)"
+      ],
+      "js": {
+        "Hammer": "",
+        "Hammer.VERSION": ""
+      }
+    },
+    {
+      "name": "crypto-js",
+      "categories": [
+        "js-library"
+      ],
+      "sources": [
+        "https://github.com/brix/crypto-js",
+        "https://www.npmjs.com/package/crypto-js"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "window.CryptoJS.AES",
+          "crypto-js.js"
+        ],
+        "negatives": [
+          "the WebCrypto API"
+        ]
+      },
+      "scriptSrc": [
+        "crypto-js(?:\\.min)?\\.js",
+        "crypto-js@([\\d.]+)"
+      ],
+      "js": {
+        "CryptoJS": "",
+        "CryptoJS.AES": ""
+      }
+    },
+    {
+      "name": "comScore",
+      "categories": [
+        "analytics"
+      ],
+      "sources": [
+        "https://www.comscore.com/Products/Audience-Analytics/Page-views-and-visitor-data",
+        "https://direct.comscore.com/"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://sb.scorecardresearch.com/beacon.js"
+        ],
+        "negatives": [
+          "scorecardresearch.com used as a plain image URL"
+        ]
+      },
+      "scriptSrc": [
+        "sb\\.scorecardresearch\\.com/beacon\\.js"
+      ],
+      "js": {
+        "COMSCORE": "",
+        "_comscore": ""
+      }
+    },
+    {
+      "name": "Parse.ly",
+      "categories": [
+        "analytics"
+      ],
+      "sources": [
+        "https://www.parse.ly/help/integration/javascript/",
+        "https://www.npmjs.com/package/parse-ly"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "PARSELY = { autotrack: ... }",
+          "cdn.parse.ly"
+        ],
+        "negatives": [
+          "a generic JSON parser helper"
+        ]
+      },
+      "scriptSrc": [
+        "cdn\\.parse\\.ly",
+        "p\\.parsely\\.com"
+      ],
+      "js": {
+        "PARSELY": ""
+      }
+    },
+    {
+      "name": "Prebid",
+      "categories": [
+        "ads"
+      ],
+      "sources": [
+        "https://docs.prebid.org/dev-docs/getting-started.html",
+        "https://github.com/prebid/Prebid.js"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "pbjs.setConfig",
+          "pbjs.requestBids"
+        ],
+        "negatives": [
+          "an ad slot without the Prebid library"
+        ]
+      },
+      "scriptSrc": [
+        "prebid(?:\\.min)?\\.js",
+        "prebid@([\\d.]+)"
+      ],
+      "js": {
+        "pbjs": ""
+      }
+    },
+    {
+      "name": "Quora Pixel",
+      "categories": [
+        "ads",
+        "analytics"
+      ],
+      "sources": [
+        "https://quoraadsupport.zendesk.com/hc/en-us/articles/360043642611-Quora-Pixel-Guide",
+        "https://www.quora.com/qmarketing"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "https://static.quora.com/... qp init call",
+          "window.qp"
+        ],
+        "negatives": [
+          "a link to quora.com"
+        ]
+      },
+      "scriptSrc": [
+        "static\\.quora\\.com"
+      ],
+      "js": {
+        "qp": ""
+      }
+    },
+    {
+      "name": "Partytown",
+      "categories": [
+        "build"
+      ],
+      "sources": [
+        "https://partytown.qwik.dev/",
+        "https://github.com/QwikDev/partytown"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "partytown/partytown.js",
+          "window.partytown"
+        ],
+        "negatives": [
+          "the words party town in body copy"
+        ]
+      },
+      "scriptSrc": [
+        "partytown"
+      ],
+      "js": {
+        "partytown": "",
+        "partytown.lib": "",
+        "partytown.forward": ""
+      }
+    },
+    {
+      "name": "Lucide",
+      "categories": [
+        "ui"
+      ],
+      "sources": [
+        "https://lucide.dev/guide/packages/lucide",
+        "https://github.com/lucide-icons/lucide"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "<svg class=\"lucide lucide-camera\">"
+        ],
+        "negatives": [
+          "any inline svg icon"
+        ]
+      },
+      "dom": [
+        "svg.lucide",
+        "[class*=\"lucide-\"]"
+      ]
+    },
+    {
+      "name": "React Aria",
+      "categories": [
+        "ui"
+      ],
+      "sources": [
+        "https://react-spectrum.adobe.com/react-aria/",
+        "https://github.com/adobe/react-spectrum"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "documented",
+        "positives": [
+          "data-react-aria-pressable",
+          "data-react-aria-top-layer"
+        ],
+        "negatives": [
+          "generic data-* attributes"
+        ]
+      },
+      "dom": [
+        "[data-react-aria-pressable]",
+        "[data-react-aria-top-layer]"
+      ]
+    }
+  ]
+}

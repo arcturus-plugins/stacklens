@@ -1,0 +1,249 @@
+{
+  "technologies": [
+    {
+      "name": "Contentsquare",
+      "categories": ["analytics"],
+      "scriptSrc": ["cdn\\.contentsquare\\.net", "cs\\.contentsquare\\.net"],
+      "js": {
+        "_cs": ""
+      }
+    },
+    {
+      "name": "Crazy Egg",
+      "categories": ["analytics"],
+      "scriptSrc": ["script\\.crazyegg\\.com"],
+      "js": {
+        "cee": ""
+      }
+    },
+    {
+      "name": "Mouseflow",
+      "categories": ["analytics"],
+      "scriptSrc": ["cdn\\.mouseflow\\.com"],
+      "js": {
+        "mouseflow": ""
+      }
+    },
+    {
+      "name": "Inspectlet",
+      "categories": ["analytics"],
+      "scriptSrc": ["cdn\\.inspectlet\\.com"],
+      "js": {
+        "inspectlet": ""
+      }
+    },
+    {
+      "name": "Convert",
+      "categories": ["ab-testing"],
+      "scriptSrc": ["cdn\\.convert\\.com", "convert\\.com/script"],
+      "cookies": {
+        "_conv_v": ""
+      }
+    },
+    {
+      "name": "OneSignal",
+      "categories": ["marketing"],
+      "scriptSrc": ["onesignal\\.com/sdk", "cdn\\.onesignal\\.com"],
+      "js": {
+        "OneSignal": ""
+      }
+    },
+    {
+      "name": "Pushwoosh",
+      "categories": ["marketing"],
+      "scriptSrc": ["cdn\\.pushwoosh\\.com"],
+      "js": {
+        "Pushwoosh": ""
+      }
+    },
+    {
+      "name": "Freshdesk",
+      "categories": ["support"],
+      "scriptSrc": ["freshdesk\\.com/widget", "static\\.freshdesk\\.com"],
+      "js": {
+        "FreshworksWidget": ""
+      }
+    },
+    {
+      "name": "Ada",
+      "categories": ["chat"],
+      "scriptSrc": ["cdn\\.ada\\.support"],
+      "js": {
+        "adaEmbed": ""
+      }
+    },
+    {
+      "name": "Intercom Articles",
+      "categories": ["support"],
+      "scriptSrc": ["widget\\.intercom\\.io"],
+      "requires": "Intercom"
+    },
+    {
+      "name": "AdRoll",
+      "categories": ["ads"],
+      "scriptSrc": ["s\\.adroll\\.com"],
+      "scripts": ["adroll\\.com"],
+      "js": {
+        "adRoll": ""
+      }
+    },
+    {
+      "name": "Snapchat Pixel",
+      "categories": ["analytics", "ads"],
+      "scriptSrc": ["snap\\.licdn\\.com", "static\\.snapchat\\.com"],
+      "js": {
+        "snaptr": ""
+      }
+    },
+    {
+      "name": "LinkedIn Insight",
+      "categories": ["analytics", "ads"],
+      "scriptSrc": ["snap\\.licdn\\.com"],
+      "js": {
+        "_linkedin_partner_id": ""
+      }
+    },
+    {
+      "name": "Quantcast Choice",
+      "categories": ["consent"],
+      "scriptSrc": ["cdn\\.quantcast\\.com"],
+      "js": {
+        "__qcCmp": ""
+      }
+    },
+    {
+      "name": "Ketch",
+      "categories": ["consent"],
+      "scriptSrc": ["cdn\\.ketch\\.io", "global\\.ketch\\.io"],
+      "js": {
+        "ketch": ""
+      }
+    },
+    {
+      "name": "Sourcepoint",
+      "categories": ["consent"],
+      "scriptSrc": ["cdn\\.sourcepoint\\.com", "sp\\.sourcepoint\\.com"],
+      "js": {
+        "sp": ""
+      }
+    },
+    {
+      "name": "Matomo Tag Manager",
+      "categories": ["tag-manager"],
+      "scriptSrc": ["matomo\\.js", "piwik\\.js"],
+      "requires": "Matomo"
+    },
+    {
+      "name": "Adobe Experience Platform",
+      "categories": ["tag-manager"],
+      "scriptSrc": ["assets\\.adobedc\\.net", "adobedc\\.net"],
+      "xhr": ["adobedc\\.net"]
+    },
+    {
+      "name": "Commanders Act",
+      "categories": ["tag-manager"],
+      "scriptSrc": ["cdn\\.commandersact\\.com", "tagcommander\\.com"],
+      "js": {
+        "tc": ""
+      }
+    },
+    {
+      "name": "Sirdata",
+      "categories": ["ads", "consent"],
+      "scriptSrc": ["cdn\\.sirdata\\.com"],
+      "js": {
+        "sirdata": ""
+      }
+    },
+    {
+      "name": "Webtrekk",
+      "categories": ["analytics"],
+      "scriptSrc": ["wt\\.webtrekk\\.net", "cdn\\.webtrekk\\.com"],
+      "js": {
+        "webtrekk": ""
+      }
+    },
+    {
+      "name": "Mapp Intelligence",
+      "categories": ["analytics"],
+      "scriptSrc": ["cdn\\.mapp\\.com", "webtrekk\\.net"],
+      "js": {
+        "mapp": ""
+      }
+    },
+    {
+      "name": "Sewn",
+      "categories": ["analytics"],
+      "scriptSrc": ["cdn\\.sewn\\.io"],
+      "xhr": ["api\\.sewn\\.io"]
+    },
+    {
+      "name": "New Relic Browser",
+      "categories": ["monitoring"],
+      "scriptSrc": ["js-agent\\.newrelic\\.com"],
+      "js": {
+        "newrelic": ""
+      }
+    },
+    {
+      "name": "Dynatrace",
+      "categories": ["monitoring"],
+      "scriptSrc": ["js-cdn\\.dynatrace\\.com"],
+      "js": {
+        "dtrum": ""
+      }
+    },
+    {
+      "name": "SpeedCurve",
+      "categories": ["monitoring"],
+      "scriptSrc": ["cdn\\.speedcurve\\.com"],
+      "xhr": ["api\\.speedcurve\\.com"]
+    },
+    {
+      "name": "Pingdom",
+      "categories": ["monitoring"],
+      "scriptSrc": ["rum\\.pingdom\\.com"],
+      "js": {
+        "PRUM": ""
+      }
+    },
+    {
+      "name": "Google Ads Conversion",
+      "categories": ["ads"],
+      "scriptSrc": ["googleads\\.gstatic\\.com/conversion", "www\\.googleadservices\\.com"],
+      "requires": "Google Tag Manager"
+    },
+    {
+      "name": "Baidu Tongji",
+      "categories": ["analytics"],
+      "scriptSrc": ["hm\\.baidu\\.com/hm\\.js"],
+      "js": {
+        "_hmt": ""
+      }
+    },
+    {
+      "name": "Zhuge.io",
+      "categories": ["analytics"],
+      "scriptSrc": ["cdn\\.zhuge\\.io"],
+      "js": {
+        "zhuge": ""
+      }
+    },
+    {
+      "name": "Sensors Data",
+      "categories": ["analytics"],
+      "scriptSrc": ["cdn\\.sensorsdata\\.cn"],
+      "js": {
+        "sensors": ""
+      }
+    },
+    {
+      "name": "TalkingData",
+      "categories": ["analytics"],
+      "scriptSrc": ["cdn\\.talkingdata\\.net"],
+      "js": {
+        "TDAPP": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "categories": {
+    "chart": { "name": "Charting", "priority": 3 },
+    "animation": { "name": "Animation", "priority": 2 },
+
+    "design-system": { "name": "Design system", "priority": 3 }
+  },
+  "technologies": [
+    { "name": "Ramda", "categories": ["js-library"], "scriptSrc": ["ramda(?:\\.min)?\\.js"] },
+    {
+      "name": "Immutable.js",
+      "categories": ["js-library"],
+      "js": { "Immutable": "" },
+      "scriptSrc": ["immutable(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Immer",
+      "categories": ["js-library"],
+      "scriptSrc": ["immer(?:\\.umd)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Luxon",
+      "categories": ["js-library"],
+      "js": { "luxon": "" },
+      "scriptSrc": ["luxon(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Numeral.js",
+      "categories": ["js-library"],
+      "js": { "numeral.version": "" },
+      "scriptSrc": ["numeral(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "accounting.js",
+      "categories": ["js-library"],
+      "js": { "accounting.version": "" },
+      "scriptSrc": ["accounting(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "validator.js",
+      "categories": ["js-library"],
+      "js": { "validator.version": "" },
+      "scriptSrc": ["validator(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "markdown-it",
+      "categories": ["js-library"],
+      "js": { "markdownit": "" },
+      "scriptSrc": ["markdown-it(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Mermaid",
+      "categories": ["js-library"],
+      "js": { "mermaid": "" },
+      "scriptSrc": ["mermaid(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "p5.js",
+      "categories": ["js-library"],
+      "js": { "p5": "" },
+      "scriptSrc": ["p5(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Fabric.js",
+      "categories": ["js-library"],
+      "js": { "fabric.version": "" },
+      "scriptSrc": ["fabric(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Konva",
+      "categories": ["js-library"],
+      "js": { "Konva.version": "" },
+      "scriptSrc": ["konva(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "PixiJS",
+      "categories": ["js-library"],
+      "js": { "PIXI.VERSION": "" },
+      "scriptSrc": ["pixi(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Babylon.js",
+      "categories": ["js-library"],
+      "js": { "BABYLON.Engine.Version": "" },
+      "scriptSrc": ["babylon(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Matter.js",
+      "categories": ["js-library"],
+      "js": { "Matter": "" },
+      "scriptSrc": ["matter(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Howler.js",
+      "categories": ["js-library"],
+      "js": { "Howler": "" },
+      "scriptSrc": ["howler(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Tone.js",
+      "categories": ["js-library"],
+      "js": { "Tone.version": "" },
+      "scriptSrc": ["tone(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "PDF.js",
+      "categories": ["js-library"],
+      "js": { "pdfjsLib.version": "" },
+      "scriptSrc": ["pdfjs", "pdf\\.worker(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "jsPDF",
+      "categories": ["js-library"],
+      "js": { "jspdf.version": "" },
+      "scriptSrc": ["jspdf(?:\\.umd)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "SheetJS",
+      "categories": ["js-library"],
+      "js": { "XLSX.version": "" },
+      "scriptSrc": ["xlsx(?:\\.full)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "PapaParse",
+      "categories": ["js-library"],
+      "js": { "Papa": "" },
+      "scriptSrc": ["papaparse(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "JSZip",
+      "categories": ["js-library"],
+      "js": { "JSZip.version": "" },
+      "scriptSrc": ["jszip(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "FileSaver",
+      "categories": ["js-library"],
+      "js": { "saveAs": "" },
+      "scriptSrc": ["filesaver(?:\\.min)?\\.js"]
+    },
+    { "name": "Uppy", "categories": ["js-library"], "js": { "Uppy": "" }, "scriptSrc": ["uppy"] },
+    {
+      "name": "Inputmask",
+      "categories": ["js-library"],
+      "js": { "Inputmask": "" },
+      "scriptSrc": ["inputmask(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Cleave.js",
+      "categories": ["js-library"],
+      "js": { "Cleave": "" },
+      "scriptSrc": ["cleave(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "AutoNumeric",
+      "categories": ["js-library"],
+      "js": { "AutoNumeric.version": "" },
+      "scriptSrc": ["autonumeric(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Glide.js",
+      "categories": ["js-library"],
+      "js": { "Glide": "" },
+      "scriptSrc": ["glide(?:\\.min)?\\.js"]
+    },
+    { "name": "Embla Carousel", "categories": ["js-library"], "scriptSrc": ["embla-carousel"] },
+    {
+      "name": "Keen Slider",
+      "categories": ["js-library"],
+      "js": { "KeenSlider": "" },
+      "scriptSrc": ["keen-slider"]
+    },
+    {
+      "name": "WOW.js",
+      "categories": ["animation"],
+      "js": { "WOW": "" },
+      "scriptSrc": ["wow(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Locomotive Scroll",
+      "categories": ["animation"],
+      "js": { "LocomotiveScroll": "" },
+      "scriptSrc": ["locomotive-scroll"]
+    },
+    { "name": "Lenis", "categories": ["animation"], "js": { "Lenis": "" }, "scriptSrc": ["lenis"] },
+    {
+      "name": "ScrollMagic",
+      "categories": ["animation"],
+      "js": { "ScrollMagic": "" },
+      "scriptSrc": ["scrollmagic"]
+    },
+    {
+      "name": "Ace Editor",
+      "categories": ["rich-text"],
+      "js": { "ace.version": "" },
+      "scriptSrc": ["ace\\.js", "ace-builds"]
+    },
+    {
+      "name": "Plotly",
+      "categories": ["chart"],
+      "js": { "Plotly.version": "" },
+      "scriptSrc": ["plotly(?:-|\\.)?v?([\\d.]+)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Bokeh",
+      "categories": ["chart"],
+      "js": { "Bokeh.version": "" },
+      "scriptSrc": ["bokeh(?:-|\\.)?([\\d.]+)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "C3.js",
+      "categories": ["chart"],
+      "js": { "c3.version": "" },
+      "scriptSrc": ["/c3(?:\\.min)?\\.js"]
+    },
+    { "name": "amCharts", "categories": ["chart"], "scriptSrc": ["amcharts"] },
+    {
+      "name": "FusionCharts",
+      "categories": ["chart"],
+      "js": { "FusionCharts.version": "" },
+      "scriptSrc": ["fusioncharts"]
+    },
+    {
+      "name": "AnyChart",
+      "categories": ["chart"],
+      "js": { "anychart.version": "" },
+      "scriptSrc": ["anychart"]
+    },
+    {
+      "name": "ZingChart",
+      "categories": ["chart"],
+      "js": { "zingchart.version": "" },
+      "scriptSrc": ["zingchart"]
+    },
+    {
+      "name": "Billboard.js",
+      "categories": ["chart"],
+      "js": { "billboard.version": "" },
+      "scriptSrc": ["billboard(?:\\.min)?\\.js"]
+    },
+    { "name": "Recharts", "categories": ["chart"], "scriptSrc": ["recharts"] },
+    { "name": "Victory", "categories": ["chart"], "scriptSrc": ["victory"] },
+    { "name": "Nivo", "categories": ["chart"], "scriptSrc": ["@nivo/"] },
+    { "name": "Visx", "categories": ["chart"], "scriptSrc": ["@visx"] },
+    {
+      "name": "Mantine",
+      "categories": ["ui"],
+      "dom": ["[data-mantine-color-scheme]", "[class*=\"mantine-\"]"]
+    },
+    {
+      "name": "Carbon Design System",
+      "categories": ["ui", "design-system"],
+      "dom": ["[class^=\"cds--\"]"]
+    },
+    {
+      "name": "Blueprint",
+      "categories": ["ui"],
+      "dom": ["[class*=\"bp4-\"]", "[class*=\"bp3-\"]"]
+    },
+    {
+      "name": "Ionic",
+      "categories": ["ui", "framework"],
+      "dom": ["ion-app", "ion-router-outlet"],
+      "scriptSrc": ["@ionic/", "ionic(?:\\.bundle)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Framework7",
+      "categories": ["ui", "framework"],
+      "dom": ["[class^=\"f7-\"]"],
+      "scriptSrc": ["framework7"]
+    },
+    {
+      "name": "Onsen UI",
+      "categories": ["ui"],
+      "dom": ["ons-page", "ons-navigator"],
+      "scriptSrc": ["onsenui"]
+    },
+    {
+      "name": "Shoelace",
+      "categories": ["ui"],
+      "dom": ["sl-button", "sl-icon"],
+      "scriptSrc": ["@shoelace-style", "shoelace"]
+    },
+    {
+      "name": "AdminLTE",
+      "categories": ["ui"],
+      "dom": ["body.hold-transition"],
+      "scriptSrc": ["adminlte"]
+    },
+    {
+      "name": "CoreUI",
+      "categories": ["ui"],
+      "dom": ["[class^=\"c-sidebar\"]"],
+      "scriptSrc": ["coreui"]
+    },
+    { "name": "Nebular", "categories": ["ui"], "dom": ["[class*=\"nb-theme-\"]"] },
+    { "name": "Clarity", "categories": ["ui", "design-system"], "dom": ["[class^=\"clr-\"]"] },
+    {
+      "name": "Vaadin",
+      "categories": ["ui"],
+      "dom": ["vaadin-app-layout", "vaadin-button"],
+      "scriptSrc": ["vaadin"]
+    },
+    {
+      "name": "GWT",
+      "categories": ["framework"],
+      "scriptSrc": ["[^/]+\\.nocache\\.js"],
+      "implies": ["Java"]
+    },
+    { "name": "PrimeFaces", "categories": ["ui"], "scriptSrc": ["primefaces"], "implies": ["JSF"] },
+    {
+      "name": "JSF",
+      "categories": ["framework"],
+      "dom": ["input[name=\"javax.faces.ViewState\"]", "input[name=\"jakarta.faces.ViewState\"]"],
+      "implies": ["Java"]
+    },
+    {
+      "name": "ZK Framework",
+      "categories": ["framework"],
+      "scriptSrc": ["/zkau/", "zk\\.js"],
+      "implies": ["Java"]
+    },
+    {
+      "name": "OpenUI5",
+      "categories": ["framework"],
+      "scriptSrc": ["sap-ui-core\\.js", "sap-ui-bootstrap"]
+    },
+    { "name": "Syncfusion", "categories": ["ui"], "scriptSrc": ["syncfusion"] },
+    { "name": "Wijmo", "categories": ["ui"], "scriptSrc": ["wijmo"] },
+    { "name": "Pico CSS", "categories": ["css"], "dom": ["link[href*=\"pico\"]"] }
+  ]
+}

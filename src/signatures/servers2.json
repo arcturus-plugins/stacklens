@@ -1,0 +1,168 @@
+{
+  "categories": {
+    "erp": { "name": "ERP", "priority": 5 },
+    "oa": { "name": "Office suite", "priority": 4 },
+    "devtools": { "name": "Developer tooling", "priority": 3 },
+    "low-code": { "name": "Low-code", "priority": 3 },
+    "bi": { "name": "Business intelligence", "priority": 3 }
+  },
+  "technologies": [
+    {
+      "name": "TongWeb",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^TongWeb(?:/([\\d.]+))?", "version": 1 } },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Apusic",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^Apusic(?:/([\\d.]+))?", "version": 1 } },
+      "implies": ["Java"]
+    },
+    {
+      "name": "BES",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^BES(?:/([\\d.]+))?", "version": 1 } },
+      "implies": ["Java"]
+    },
+    {
+      "name": "InforSuite",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^InforSuite(?:/([\\d.]+))?", "version": 1 } },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Undertow",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^undertow(?:/([\\d.]+))?", "version": 1 } },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Resin",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^Resin(?:/([\\d.]+))?", "version": 1 } },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Cowboy",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^Cowboy(?:/([\\d.]+))?", "version": 1 } }
+    },
+    {
+      "name": "Deno",
+      "categories": ["server", "language"],
+      "headers": { "server": { "pattern": "^deno(?:/([\\d.]+))?", "version": 1 } }
+    },
+    { "name": "MinIO", "categories": ["hosting"], "headers": { "server": "^MinIO" } },
+    { "name": "CouchDB", "categories": ["database"], "headers": { "server": "^CouchDB" } },
+    {
+      "name": "Spring Boot",
+      "categories": ["framework"],
+      "headers": { "x-application-context": "^application" },
+      "implies": ["Spring"]
+    },
+    {
+      "name": "Apache Shiro",
+      "categories": ["security"],
+      "cookies": { "rememberMe": "" },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Sa-Token",
+      "categories": ["security"],
+      "cookies": { "satoken": "" },
+      "implies": ["Java"]
+    },
+    {
+      "name": "ThinkPHP",
+      "categories": ["framework"],
+      "headers": { "x-powered-by": { "pattern": "^ThinkPHP/?([\\d.]+)?", "version": 1 } },
+      "implies": ["PHP"]
+    },
+    { "name": "Nacos", "categories": ["devtools"], "url": ["/nacos/"] },
+    {
+      "name": "JeecgBoot",
+      "categories": ["framework"],
+      "scriptSrc": ["jeecg"],
+      "url": ["/jeecg-boot/"],
+      "implies": ["Spring Boot", "Vue.js"]
+    },
+    {
+      "name": "Weaver E-cology",
+      "categories": ["oa"],
+      "scriptSrc": ["/wui/", "/ecology/"],
+      "cookies": { "ecology_JSessionid": "" }
+    },
+    { "name": "Weaver E-office", "categories": ["oa"], "url": ["/eoffice"] },
+    { "name": "Seeyon A8", "categories": ["oa"], "scriptSrc": ["/seeyon/", "/yyoa/"] },
+    { "name": "Landray EKP", "categories": ["oa"], "scriptSrc": ["/ekp/", "/sys/ui/"] },
+    { "name": "Tongda OA", "categories": ["oa"], "scriptSrc": ["/static/templates/"] },
+    { "name": "Wanhu OA", "categories": ["oa"], "scriptSrc": ["/defaultroot/"] },
+    { "name": "Kingdee EAS", "categories": ["erp"], "url": ["/eas/"], "scriptSrc": ["/eas/"] },
+    { "name": "Kingdee K3 Cloud", "categories": ["erp"], "url": ["/k3cloud/"] },
+    {
+      "name": "Yonyou NC",
+      "categories": ["erp"],
+      "scriptSrc": ["/nccloud/"],
+      "url": ["/nccloud/"]
+    },
+    { "name": "Yonyou U8 Cloud", "categories": ["erp"], "url": ["/u8cloud/"] },
+    { "name": "FineReport", "categories": ["bi"], "scriptSrc": ["/WebReport/", "finereport"] },
+    { "name": "FineBI", "categories": ["bi"], "url": ["/webroot/decision"] },
+    { "name": "Smartbi", "categories": ["bi"], "scriptSrc": ["smartbi"] },
+    { "name": "Forguncy", "categories": ["low-code"], "scriptSrc": ["forguncy"] },
+    { "name": "Jiandaoyun", "categories": ["low-code"], "scriptSrc": ["jiandaoyun"] },
+    { "name": "Mingdao Cloud", "categories": ["low-code"], "scriptSrc": ["mingdao"] },
+    { "name": "H3Yun", "categories": ["low-code"], "scriptSrc": ["h3yun"] },
+    { "name": "Aliwork Yida", "categories": ["low-code"], "scriptSrc": ["aliwork\\.com"] },
+    {
+      "name": "WeCom JS-SDK",
+      "categories": ["social"],
+      "scriptSrc": ["wwcdn\\.weixin\\.qq\\.com", "open\\.work\\.weixin\\.qq\\.com"]
+    },
+    {
+      "name": "DingTalk JSAPI",
+      "categories": ["social"],
+      "scriptSrc": ["g\\.alicdn\\.com/dingding", "dingtalk\\.com/connect"]
+    },
+    {
+      "name": "Feishu SDK",
+      "categories": ["social"],
+      "scriptSrc": ["lf-scm-cn\\.feishucdn\\.com", "feishu\\.cn/open-apis"]
+    },
+    {
+      "name": "Alibaba Cloud OSS",
+      "categories": ["hosting"],
+      "scriptSrc": ["gosspublic\\.alicdn\\.com", "oss-[a-z]+\\.aliyuncs\\.com"]
+    },
+    {
+      "name": "Tencent Cloud COS",
+      "categories": ["hosting"],
+      "scriptSrc": ["cos\\.ap-[a-z]+\\.myqcloud\\.com"]
+    },
+    {
+      "name": "Huawei Cloud OBS",
+      "categories": ["hosting"],
+      "scriptSrc": ["obs\\.[a-z-]+\\.myhuaweicloud\\.com"]
+    },
+    {
+      "name": "Qiniu Cloud",
+      "categories": ["hosting", "cdn"],
+      "scriptSrc": ["qiniucdn\\.com", "qbox\\.me", "qiniu\\.com"]
+    },
+    {
+      "name": "Upyun",
+      "categories": ["hosting", "cdn"],
+      "scriptSrc": ["upaiyun\\.com", "upyun\\.com"]
+    },
+    { "name": "Baidu Cloud BOS", "categories": ["hosting"], "scriptSrc": ["bcebos\\.com"] },
+    {
+      "name": "Volcengine",
+      "categories": ["hosting", "cdn"],
+      "scriptSrc": ["volces\\.com", "byteimg\\.com"]
+    },
+    { "name": "RabbitMQ", "categories": ["database"], "url": ["/rabbitmq/"] },
+    { "name": "Perl", "categories": ["language"], "headers": { "x-powered-by": "^Perl" } },
+    { "name": "ColdFusion", "categories": ["language"], "cookies": { "CFID": "", "CFTOKEN": "" } }
+  ]
+}

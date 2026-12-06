@@ -1,0 +1,253 @@
+{
+  "categories": {
+    "live": { "name": "Live streaming", "priority": 3 },
+    "gis": { "name": "GIS", "priority": 3 },
+    "collab": { "name": "Collaboration", "priority": 3 },
+    "graphql": { "name": "GraphQL", "priority": 3 },
+    "api-gateway": { "name": "API gateway", "priority": 4 },
+    "websocket": { "name": "WebSocket", "priority": 3 }
+  },
+  "technologies": [
+    {
+      "name": "Aliplayer",
+      "categories": ["video"],
+      "scriptSrc": [{ "pattern": "prismplayer/([\\d.]+)", "version": 1 }, "aliplayer"],
+      "dom": [".prism-player"]
+    },
+    {
+      "name": "TCPlayer",
+      "categories": ["video"],
+      "scriptSrc": ["imgcache\\.qq\\.com/open/qcloud/video", "tcplayer"],
+      "dom": [".tcp-player"]
+    },
+    {
+      "name": "XGPlayer",
+      "categories": ["video"],
+      "scriptSrc": ["xgplayer", "h5player\\.qq\\.com"]
+    },
+    {
+      "name": "flv.js",
+      "categories": ["video"],
+      "js": { "flvjs": "" },
+      "scriptSrc": ["flv(?:\\.min)?\\.js", { "pattern": "flv\\.js@([\\d]+\\.[\\d.]+)", "version": 1 }]
+    },
+    { "name": "DPlayer", "categories": ["video"], "dom": [".dplayer"], "scriptSrc": ["dplayer\\.min\\.js", "dplayer\\.org"] },
+    { "name": "ArtPlayer", "categories": ["video"], "scriptSrc": ["artplayer"] },
+    {
+      "name": "Qiniu Player",
+      "categories": ["video"],
+      "scriptSrc": ["static\\.qiniu\\.com/.*player"]
+    },
+    {
+      "name": "Vidyard",
+      "categories": ["video"],
+      "scriptSrc": ["play\\.vidyard\\.com", "vidyard"]
+    },
+    {
+      "name": "Brightcove",
+      "categories": ["video"],
+      "scriptSrc": ["players\\.brightcove\\.net", "brightcove"],
+      "scripts": ["players\\.brightcove\\.net"],
+      "js": { "bcPlayer": "" }
+    },
+    {
+      "name": "Kaltura",
+      "categories": ["video"],
+      "scriptSrc": ["kaltura"],
+      "scripts": ["KalturaPlayer", "kWidget"],
+      "js": { "KalturaPlayer": "", "kWidget": "" }
+    },
+    {
+      "name": "Bilibili Player",
+      "categories": ["video"],
+      "dom": ["iframe[src*=\"player.bilibili.com\"]"]
+    },
+    {
+      "name": "Tencent Video",
+      "categories": ["video"],
+      "dom": ["iframe[src*=\"v.qq.com/iframe\"]", "iframe[src*=\"v.qq.com/txp\"]"]
+    },
+    { "name": "Youku", "categories": ["video"], "dom": ["iframe[src*=\"player.youku.com\"]"] },
+    { "name": "iQIYI", "categories": ["video"], "dom": ["iframe[src*=\"player.iqiyi.com\"]"] },
+    {
+      "name": "Agora",
+      "categories": ["live"],
+      "js": { "AgoraRTC": "" },
+      "scriptSrc": ["agora-rtc", "download\\.agora\\.io"]
+    },
+    {
+      "name": "TRTC",
+      "categories": ["live"],
+      "js": { "TRTC": "" },
+      "scriptSrc": ["trtc(?:-js-sdk)?(?:\\.min)?\\.js", "trtc-sdk"]
+    },
+    {
+      "name": "Aliyun RTS",
+      "categories": ["live"],
+      "scriptSrc": ["aliyun-rts", "aliyun\\.com/live"]
+    },
+    {
+      "name": "NetEase NIM",
+      "categories": ["live", "chat"],
+      "scriptSrc": ["nim-web-sdk", "nos\\.netease"]
+    },
+    {
+      "name": "Easemob",
+      "categories": ["live", "chat"],
+      "scriptSrc": ["easemob", "sdk\\.easemob"]
+    },
+    {
+      "name": "RongCloud",
+      "categories": ["live", "chat"],
+      "scriptSrc": ["rongcloud", "cdn\\.ronghub"]
+    },
+    { "name": "ZEGO", "categories": ["live"], "scriptSrc": ["zegocloud", "zego-express"] },
+    { "name": "Janus", "categories": ["live"], "scriptSrc": ["janus"] },
+    {
+      "name": "AMap",
+      "categories": ["maps", "gis"],
+      "js": { "AMap.version": "" },
+      "scriptSrc": ["webapi\\.amap\\.com"]
+    },
+    {
+      "name": "Baidu Map",
+      "categories": ["maps", "gis"],
+      "js": { "BMap": "" },
+      "scriptSrc": ["api\\.map\\.baidu\\.com"]
+    },
+    {
+      "name": "Tencent Map",
+      "categories": ["maps", "gis"],
+      "js": { "qq.maps": "" },
+      "scriptSrc": ["map\\.qq\\.com/api"]
+    },
+    {
+      "name": "Tianditu",
+      "categories": ["maps", "gis"],
+      "scriptSrc": ["api\\.tianditu\\.gov\\.cn"]
+    },
+    {
+      "name": "Cesium",
+      "categories": ["gis"],
+      "js": { "Cesium.VERSION": "" },
+      "scriptSrc": ["cesium", { "pattern": "cesium@([\\d]+\\.[\\d.]+)", "version": 1 }]
+    },
+    {
+      "name": "OpenLayers",
+      "categories": ["gis"],
+      "js": { "ol": "" },
+      "scriptSrc": ["ol\\.js", "openlayers"]
+    },
+    { "name": "ArcGIS", "categories": ["gis"], "scriptSrc": ["js\\.arcgis\\.com", "arcgis"] },
+    { "name": "SuperMap", "categories": ["gis"], "scriptSrc": ["supermap", "iclient"] },
+    {
+      "name": "wangEditor",
+      "categories": ["rich-text"],
+      "scriptSrc": ["wangeditor"],
+      "dom": [".w-e-text-container"]
+    },
+    {
+      "name": "UEditor",
+      "categories": ["rich-text"],
+      "js": { "UE.version": "" },
+      "scriptSrc": ["ueditor"]
+    },
+    {
+      "name": "KindEditor",
+      "categories": ["rich-text"],
+      "js": { "KindEditor.version": "" },
+      "scriptSrc": ["kindeditor"]
+    },
+    {
+      "name": "Simditor",
+      "categories": ["rich-text"],
+      "dom": [".simditor"],
+      "scriptSrc": ["simditor"]
+    },
+    {
+      "name": "Froala",
+      "categories": ["rich-text"],
+      "js": { "FroalaEditor.VERSION": "" },
+      "scriptSrc": ["froala"]
+    },
+    { "name": "Tiptap", "categories": ["rich-text"], "scriptSrc": ["@tiptap"] },
+    { "name": "Slate", "categories": ["rich-text"], "scriptSrc": ["slate-react", "slate@"] },
+    { "name": "Lexical", "categories": ["rich-text"], "scriptSrc": ["lexical"] },
+    {
+      "name": "Editor.js",
+      "categories": ["rich-text"],
+      "dom": [".codex-editor"],
+      "scriptSrc": ["editorjs", "@editorjs"]
+    },
+    { "name": "Summernote", "categories": ["rich-text"], "scriptSrc": ["summernote"] },
+    {
+      "name": "Confluence",
+      "categories": ["collab", "docs"],
+      "meta": { "ajs-version-number": { "pattern": "([\\d.]+)", "version": 1 } },
+      "scriptSrc": ["confluence"]
+    },
+    { "name": "SharePoint", "categories": ["collab"], "scriptSrc": ["_layouts/"] },
+    { "name": "Notion", "categories": ["collab"], "scriptSrc": ["notion\\.so", "notion\\.site"] },
+    {
+      "name": "Yuque",
+      "categories": ["collab", "docs"],
+      "scriptSrc": ["yuque", "cdn\\.nlark\\.com"]
+    },
+    { "name": "Shimo", "categories": ["collab"], "scriptSrc": ["shimo\\.im", "shimo"] },
+    { "name": "Tencent Docs", "categories": ["collab"], "scriptSrc": ["docs\\.qq\\.com"] },
+    { "name": "WPS Docs", "categories": ["collab"], "scriptSrc": ["kdocs\\.cn", "wps\\.cn"] },
+    { "name": "ONLYOFFICE", "categories": ["collab"], "scriptSrc": ["onlyoffice"] },
+    { "name": "Collabora", "categories": ["collab"], "scriptSrc": ["collabora"] },
+    { "name": "Apache Solr", "categories": ["search"], "url": ["/solr/"], "scriptSrc": ["/solr/"] },
+    { "name": "Hasura", "categories": ["graphql"], "scriptSrc": ["hasura"] },
+    {
+      "name": "GraphQL",
+      "categories": ["graphql"],
+      "scriptSrc": ["graphql\\.js", "graphql-yoga", "@apollo/server"]
+    },
+    { "name": "Kong", "categories": ["api-gateway"], "headers": { "server": "^kong" } },
+    { "name": "Apache APISIX", "categories": ["api-gateway"], "headers": { "server": "^APISIX" } },
+    { "name": "Tyk", "categories": ["api-gateway"], "headers": { "server": "^tyk" } },
+    {
+      "name": "SockJS",
+      "categories": ["websocket"],
+      "js": { "SockJS": "" },
+      "scriptSrc": ["sockjs(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "STOMP",
+      "categories": ["websocket"],
+      "js": { "Stomp": "" },
+      "scriptSrc": ["stomp(?:\\.umd)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Pusher",
+      "categories": ["websocket"],
+      "js": { "Pusher": "" },
+      "scriptSrc": ["pusher-js"]
+    },
+    { "name": "Ably", "categories": ["websocket"], "scriptSrc": ["ably"] },
+    {
+      "name": "Centrifugo",
+      "categories": ["websocket"],
+      "scriptSrc": ["centrifuge", "centrifugo"]
+    },
+    {
+      "name": "UnionPay",
+      "categories": ["payment"],
+      "scriptSrc": ["unionpay", "cashier\\.95516\\.com"]
+    },
+    { "name": "JD Pay", "categories": ["payment"], "scriptSrc": ["jdpay", "pay\\.jd\\.com"] },
+    {
+      "name": "WeChat JS-SDK",
+      "categories": ["social"],
+      "scriptSrc": ["res\\.wx\\.qq\\.com/open/js/jweixin", "res\\.wx\\.qq\\.com/open/js/weixin"]
+    },
+    {
+      "name": "Alipay JSAPI",
+      "categories": ["payment"],
+      "scriptSrc": ["alipayobjects\\.com", "a\\.alicdn\\.com/alipay"]
+    },
+    { "name": "Weidian", "categories": ["ecommerce"], "scriptSrc": ["weidian\\.com"] }
+  ]
+}

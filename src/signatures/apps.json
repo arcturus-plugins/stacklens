@@ -1,0 +1,577 @@
+{
+  "technologies": [
+    {
+      "name": "Adobe Analytics",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "omtrdc\\.net",
+        "2o7\\.net"
+      ],
+      "scripts": [
+        "\\.omtrdc\\.net",
+        "\\.2o7\\.net",
+        "\\/b\\/ss\\/"
+      ],
+      "js": {
+        "s_c": "",
+        "s.account": ""
+      }
+    },
+    {
+      "name": "Adobe Experience Platform Launch",
+      "categories": [
+        "tag-manager"
+      ],
+      "scriptSrc": [
+        "assets\\.adobedtm\\.com"
+      ],
+      "scripts": [
+        "adobedtm\\.com"
+      ],
+      "js": {
+        "_satellite": "",
+        "_satellite.buildInfo": ""
+      },
+      "sources": [
+        "https://experienceleague.adobe.com/docs/experience-platform/tags/home.html",
+        "https://github.com/adobe/reactor-extension-core"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "window._satellite on target.com"
+        ],
+        "negatives": [
+          "a page that mentions the product name without its runtime signal"
+        ]
+      }
+    },
+    {
+      "name": "Tealium",
+      "categories": [
+        "tag-manager"
+      ],
+      "scriptSrc": [
+        "tags\\.tiqcdn\\.com",
+        "tealium",
+        "tags\\.tealiumiq\\.com",
+        "cdn\\.tealiumiq\\.com"
+      ],
+      "js": {
+        "utag": "",
+        "utag.data": ""
+      }
+    },
+    {
+      "name": "mParticle",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "jssdkcdns\\.mparticle\\.com",
+        "mparticle"
+      ],
+      "js": {
+        "mParticle": ""
+      }
+    },
+    {
+      "name": "RudderStack",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "rudderlabs\\.com",
+        "rudderstack"
+      ]
+    },
+    {
+      "name": "PostHog",
+      "categories": [
+        "analytics"
+      ],
+      "js": {
+        "posthog": ""
+      },
+      "scriptSrc": [
+        "posthog"
+      ]
+    },
+    {
+      "name": "Snowplow",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "snowplow"
+      ]
+    },
+    {
+      "name": "Ensighten",
+      "categories": [
+        "tag-manager"
+      ],
+      "scriptSrc": [
+        "nexus\\.ensighten\\.com",
+        "ensighten"
+      ]
+    },
+    {
+      "name": "Bing UET",
+      "categories": [
+        "analytics",
+        "ads"
+      ],
+      "scriptSrc": [
+        "bat\\.bing\\.com"
+      ]
+    },
+    {
+      "name": "Azure Application Insights",
+      "categories": [
+        "monitoring"
+      ],
+      "scriptSrc": [
+        "applicationinsights",
+        "az416426\\.vo\\.msecnd\\.net"
+      ]
+    },
+    {
+      "name": "Lucky Orange",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "luckyorange"
+      ]
+    },
+    {
+      "name": "Qualtrics",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "qualtrics\\.com"
+      ],
+      "js": {
+        "Qualtrics": ""
+      }
+    },
+    {
+      "name": "SurveyMonkey",
+      "categories": [
+        "analytics"
+      ],
+      "scriptSrc": [
+        "surveymonkey"
+      ]
+    },
+    {
+      "name": "Baidu Union",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "cpro\\.baidu\\.com"
+      ]
+    },
+    {
+      "name": "Ocean Engine",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "analytics\\.oceanengine\\.com",
+        "oceanengine"
+      ]
+    },
+    {
+      "name": "Tencent Ads",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "gdt\\.qq\\.com"
+      ]
+    },
+    {
+      "name": "Alimama",
+      "categories": [
+        "ads"
+      ],
+      "scriptSrc": [
+        "alimama\\.com",
+        "g\\.alicdn\\.com/alimama"
+      ],
+      "scripts": [
+        "alimama\\.com"
+      ]
+    },
+    {
+      "name": "Yotpo",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "yotpo\\.com"
+      ]
+    },
+    {
+      "name": "Trustpilot",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "widget\\.trustpilot\\.com",
+        "trustpilot"
+      ]
+    },
+    {
+      "name": "Bazaarvoice",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "bazaarvoice\\.com"
+      ]
+    },
+    {
+      "name": "Attentive",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "attentive"
+      ]
+    },
+    {
+      "name": "Privy",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "privy\\.com"
+      ]
+    },
+    {
+      "name": "OptinMonster",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "optinmonster"
+      ]
+    },
+    {
+      "name": "Sumo",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "load\\.sumo\\.com",
+        "sumo\\.com"
+      ]
+    },
+    {
+      "name": "Hello Bar",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "hellobar"
+      ]
+    },
+    {
+      "name": "Unbounce",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "unbounce\\.com"
+      ]
+    },
+    {
+      "name": "Instapage",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "instapage\\.com"
+      ]
+    },
+    {
+      "name": "Leadpages",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "leadpages"
+      ]
+    },
+    {
+      "name": "Typeform",
+      "categories": [
+        "marketing"
+      ],
+      "dom": [
+        "iframe[src*=\"typeform.com\"]",
+        "div[data-tf-widget]"
+      ]
+    },
+    {
+      "name": "Jotform",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "jotform"
+      ]
+    },
+    {
+      "name": "Wufoo",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "wufoo\\.com"
+      ]
+    },
+    {
+      "name": "Calendly",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "calendly\\.com"
+      ]
+    },
+    {
+      "name": "Chili Piper",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "chilipiper"
+      ]
+    },
+    {
+      "name": "Oracle Eloqua",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "elqcdn",
+        "elq\\.site",
+        "eloqua"
+      ]
+    },
+    {
+      "name": "Salesforce Marketing Cloud",
+      "categories": [
+        "marketing"
+      ],
+      "scriptSrc": [
+        "exacttarget"
+      ]
+    },
+    {
+      "name": "Help Scout",
+      "categories": [
+        "support"
+      ],
+      "scriptSrc": [
+        "helpscout"
+      ]
+    },
+    {
+      "name": "Gorgias",
+      "categories": [
+        "support"
+      ],
+      "scriptSrc": [
+        "gorgias"
+      ]
+    },
+    {
+      "name": "Kustomer",
+      "categories": [
+        "support"
+      ],
+      "scriptSrc": [
+        "kustomer"
+      ]
+    },
+    {
+      "name": "LivePerson",
+      "categories": [
+        "support"
+      ],
+      "scriptSrc": [
+        "liveperson"
+      ]
+    },
+    {
+      "name": "Zoho SalesIQ",
+      "categories": [
+        "support"
+      ],
+      "scriptSrc": [
+        "salesiq\\.zoho"
+      ]
+    },
+    {
+      "name": "Salesforce Embedded Service",
+      "categories": [
+        "support"
+      ],
+      "scriptSrc": [
+        "embeddedservice",
+        "service\\.force\\.com"
+      ]
+    },
+    {
+      "name": "Shopline",
+      "categories": [
+        "ecommerce"
+      ],
+      "scriptSrc": [
+        "shopline"
+      ]
+    },
+    {
+      "name": "Shoplazza",
+      "categories": [
+        "ecommerce"
+      ],
+      "scriptSrc": [
+        "shoplazza"
+      ]
+    },
+    {
+      "name": "Haravan",
+      "categories": [
+        "ecommerce"
+      ],
+      "scriptSrc": [
+        "haravan"
+      ]
+    },
+    {
+      "name": "Shop Pay",
+      "categories": [
+        "payment",
+        "ecommerce"
+      ],
+      "scriptSrc": [
+        "shop\\.app/pay",
+        "shop\\.app/checkout"
+      ]
+    },
+    {
+      "name": "Recharge",
+      "categories": [
+        "ecommerce"
+      ],
+      "scriptSrc": [
+        "rechargecdn",
+        "rechargepayments"
+      ]
+    },
+    {
+      "name": "Amazon Pay",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "static-[a-z]+\\.payments-amazon\\.com",
+        "amazonpay"
+      ]
+    },
+    {
+      "name": "Google Pay",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "pay\\.google\\.com"
+      ]
+    },
+    {
+      "name": "Apple Pay",
+      "categories": [
+        "payment"
+      ],
+      "js": {
+        "ApplePaySession": ""
+      }
+    },
+    {
+      "name": "Affirm",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "affirm\\.com"
+      ]
+    },
+    {
+      "name": "Sezzle",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "sezzle"
+      ]
+    },
+    {
+      "name": "Paystack",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "paystack"
+      ]
+    },
+    {
+      "name": "Flutterwave",
+      "categories": [
+        "payment"
+      ],
+      "scriptSrc": [
+        "flutterwave"
+      ]
+    },
+    {
+      "name": "SuperTokens",
+      "categories": [
+        "auth"
+      ],
+      "cookies": {
+        "sFrontToken": ""
+      }
+    },
+    {
+      "name": "Logto",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "logto"
+      ]
+    },
+    {
+      "name": "Casdoor",
+      "categories": [
+        "auth"
+      ],
+      "scriptSrc": [
+        "casdoor"
+      ]
+    }
+  ]
+}

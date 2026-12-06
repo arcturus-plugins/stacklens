@@ -1,0 +1,158 @@
+{
+  "technologies": [
+    {
+      "name": "Tornado",
+      "categories": ["server", "language"],
+      "headers": { "server": { "pattern": "^TornadoServer/([\\d.]+)", "version": 1 } },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Twisted",
+      "categories": ["server", "language"],
+      "headers": { "server": "^TwistedWeb" },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Waitress",
+      "categories": ["server", "language"],
+      "headers": { "server": { "pattern": "^waitress(?:/([\\d.]+))?", "version": 1 } },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Uvicorn",
+      "categories": ["server", "language"],
+      "headers": { "server": { "pattern": "^uvicorn(?:/([\\d.]+))?", "version": 1 } },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Daphne",
+      "categories": ["server", "language"],
+      "headers": { "server": { "pattern": "^daphne(?:/([\\d.]+))?", "version": 1 } },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Hypercorn",
+      "categories": ["server", "language"],
+      "headers": {
+        "server": { "pattern": "^hypercorn(?:[\\w.-]*)?(?:/([\\d.]+))?", "version": 1 }
+      },
+      "implies": ["Python"]
+    },
+    {
+      "name": "Lighttpd",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^lighttpd/([\\d.]+)", "version": 1 } }
+    },
+    {
+      "name": "H2O",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^h2o/([\\d.]+)", "version": 1 } }
+    },
+    {
+      "name": "Cherokee",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^Cherokee/([\\d.]+)", "version": 1 } }
+    },
+    {
+      "name": "Apache Traffic Server",
+      "categories": ["server", "cache"],
+      "headers": { "server": { "pattern": "^ATS/([\\d.]+)", "version": 1 } }
+    },
+    {
+      "name": "Squid",
+      "categories": ["cache"],
+      "headers": { "server": { "pattern": "^squid/([\\d.]+)", "version": 1 } }
+    },
+    {
+      "name": "NGINX Unit",
+      "categories": ["server"],
+      "headers": { "server": { "pattern": "^Unit/([\\d.]+)", "version": 1 } }
+    },
+    {
+      "name": "PostgREST",
+      "categories": ["server", "api-gateway"],
+      "headers": { "server": { "pattern": "^postgrest(?:/([\\d.]+))?", "version": 1 } },
+      "implies": ["PostgreSQL"]
+    },
+    { "name": "Azure Front Door", "categories": ["cdn"], "headers": { "x-azure-ref": "" } },
+    { "name": "Google Cloud CDN", "categories": ["cdn"], "headers": { "via": "^1\\.1 google" } },
+    { "name": "KeyCDN", "categories": ["cdn"], "headers": { "server": "^keycdn-engine" } },
+    { "name": "StackPath", "categories": ["cdn"], "headers": { "server": "^StackPath" } },
+    { "name": "Edgio", "categories": ["cdn"], "headers": { "server": "^Edgio" } },
+    { "name": "ChinaCache", "categories": ["cdn"], "headers": { "server": "^ChinaCache" } },
+    {
+      "name": "Wangsu",
+      "categories": ["cdn"],
+      "headers": { "server": { "pattern": "^WangSu", "confidence": 90 } }
+    },
+    { "name": "Yunjiasu", "categories": ["cdn", "waf"], "headers": { "server": "^yunjiasu" } },
+    { "name": "Jiasule", "categories": ["cdn", "waf"], "headers": { "server": "^jiasule" } },
+    {
+      "name": "360 Website Guard",
+      "categories": ["cdn", "waf"],
+      "headers": { "x-powered-by-360wzb": "" }
+    },
+    {
+      "name": "Anquanbao",
+      "categories": ["cdn", "waf"],
+      "headers": { "x-powered-by": "^Anquanbao" }
+    },
+    {
+      "name": "Alibaba Cloud CDN",
+      "categories": ["cdn"],
+      "headers": { "x-swift-cachetime": "" },
+      "scriptSrc": ["alicdn\\.com"],
+      "styleSrc": ["alicdn\\.com"]
+    },
+    { "name": "BT WAF", "categories": ["waf"], "cookies": { "btwaf": "" } },
+    {
+      "name": "Meteor",
+      "categories": ["framework"],
+      "js": { "Meteor": "" },
+      "scriptSrc": ["meteor-runtime", "/meteor\\.js"]
+    },
+    {
+      "name": "Sails.js",
+      "categories": ["framework"],
+      "scriptSrc": ["sails\\.io(?:\\.min)?\\.js"],
+      "implies": ["Express"]
+    },
+    { "name": "AdonisJS", "categories": ["framework"], "cookies": { "adonis-session": "" } },
+    {
+      "name": "Play Framework",
+      "categories": ["framework"],
+      "cookies": { "PLAY_SESSION": "" },
+      "implies": ["Java"]
+    },
+    {
+      "name": "Total.js",
+      "categories": ["framework"],
+      "headers": { "x-powered-by": "^Total\\.js" },
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Feathers",
+      "categories": ["framework"],
+      "scriptSrc": ["@feathersjs", "feathers\\.io"]
+    },
+    {
+      "name": "LoopBack",
+      "categories": ["framework"],
+      "scriptSrc": ["loopback"],
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Moleculer",
+      "categories": ["framework"],
+      "scriptSrc": ["moleculer"],
+      "implies": ["Node.js"]
+    },
+    {
+      "name": "Blazor",
+      "categories": ["framework"],
+      "scriptSrc": ["blazor\\.(?:server|webassembly)"],
+      "dom": ["script[src*=\"blazor\"]"],
+      "implies": ["ASP.NET Core"]
+    }
+  ]
+}

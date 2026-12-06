@@ -1,0 +1,139 @@
+{
+  "categories": {
+    "framework": { "name": "Framework", "priority": 9 },
+    "ui": { "name": "UI framework", "priority": 8 }
+  },
+  "technologies": [
+    {
+      "name": "WeUI",
+      "categories": ["ui"],
+      "sources": [
+        "https://weui.io/",
+        "https://github.com/Tencent/weui",
+        "https://github.com/Tencent/weui-wxss"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "weui.io renders 28 .weui-cell nodes and loads /style/weui.min.css",
+          "window.weui exposes dialog, alert, confirm and toast on weui.io"
+        ],
+        "negatives": ["a page that only links to the WeUI documentation in visible text"]
+      },
+      "dom": [".weui-cell", ".weui-cells", ".weui-btn", ".weui-tabbar"],
+      "js": { "weui": "" },
+      "styleSrc": ["weui(?:\\.min)?\\.css"],
+      "scriptSrc": ["weui(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "View UI",
+      "categories": ["ui"],
+      "sources": [
+        "https://www.iviewui.com/",
+        "https://github.com/iview/iview",
+        "https://www.npmjs.com/package/view-design"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "iviewui.com renders 974 nodes whose class starts with ivu-, including .ivu-btn and .ivu-menu",
+          "iviewui.com serves its stylesheet from the view-design-dist package directory"
+        ],
+        "negatives": ["a page that writes ivu- inside a code sample without the stylesheet"]
+      },
+      "dom": [".ivu-btn", ".ivu-menu", ".ivu-table", ".ivu-icon"],
+      "styleSrc": ["view-design", { "pattern": "view-design@([\\d]+\\.[\\d.]+)", "version": 1 }],
+      "scriptSrc": ["iview(?:-dist)?(?:\\.min)?\\.js"]
+    },
+    {
+      "name": "Varlet",
+      "categories": ["ui"],
+      "sources": ["https://varletjs.org/", "https://github.com/varletjs/varlet", "https://www.npmjs.com/package/@varlet/ui"],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": ["varletjs.org renders 266 nodes whose class starts with var-, including .var-button and .var-cell"],
+        "negatives": ["a page that only mentions Varlet in text"]
+      },
+      "dom": [".var-button", ".var-cell", ".var-icon"],
+      "styleSrc": ["varlet(?:@[\\d.]+)?\\.css", { "pattern": "varlet@([\\d]+\\.[\\d.]+)", "version": 1 }]
+    },
+    {
+      "name": "Zarm",
+      "categories": ["ui"],
+      "sources": ["https://zarm.design/", "https://github.com/ZhongAnTech/zarm", "https://www.npmjs.com/package/zarm"],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": ["zarm.design renders .za-button, .za-radio and .za-icon nodes"],
+        "negatives": ["a page that only mentions Zarm in text"]
+      },
+      "dom": [".za-button", ".za-radio", ".za-icon"],
+      "styleSrc": ["zarm(?:@[\\d.]+)?\\.css", { "pattern": "zarm@([\\d]+\\.[\\d.]+)", "version": 1 }]
+    },
+    {
+      "name": "OpenTiny",
+      "categories": ["ui"],
+      "sources": ["https://opentiny.design/", "https://github.com/opentiny/tiny-vue", "https://www.npmjs.com/package/@opentiny/vue"],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "observed",
+        "positives": ["opentiny.design renders 28 nodes whose class starts with tiny-, including .tiny-button"],
+        "negatives": ["a page that only mentions OpenTiny in text"]
+      },
+      "dom": [".tiny-button"]
+    },
+    {
+      "name": "Umi",
+      "categories": ["framework"],
+      "sources": ["https://umijs.org/", "https://github.com/umijs/umi", "https://pro.ant.design/"],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "observed",
+        "positives": ["pro.ant.design loads its entry chunk as /umi.cc9b6155.js"],
+        "negatives": ["a page that ships an unrelated file named umi.js"]
+      },
+      "scriptSrc": ["(?:^|/)umi\\.[a-z0-9]{8}\\.js", "(?:^|/)umi\\.js"],
+      "implies": ["React"]
+    },
+    {
+      "name": "uni-app",
+      "categories": ["framework"],
+      "sources": [
+        "https://uniapp.dcloud.net.cn/",
+        "https://github.com/dcloudio/uni-app",
+        "https://hellouniapp.dcloud.net.cn/pages/component/view"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "hellouniapp.dcloud.net.cn renders uni-app and uni-view elements",
+          "the same page exposes window.__uniConfig with compilerVersion, appId and globalStyle",
+          "the same page loads uni-app.es.*.js and uni.*.css"
+        ],
+        "negatives": ["a page that only mentions uni-app in text"]
+      },
+      "js": { "__uniConfig.compilerVersion": "" },
+      "dom": ["uni-app", "uni-view", ".uni-tabbar"],
+      "scriptSrc": ["uni-app(?:\\.[a-z0-9-]+)?\\.js"],
+      "styleSrc": ["uni\\.[a-z0-9]{8}\\.css"]
+    }
+  ]
+}

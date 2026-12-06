@@ -1,0 +1,346 @@
+{
+  "technologies": [
+    {
+      "name": "Petite Vue",
+      "categories": [
+        "js-library"
+      ],
+      "sources": [
+        "https://github.com/vuejs/petite-vue",
+        "https://unpkg.com/petite-vue@0.4.1/dist/petite-vue.iife.js"
+      ],
+      "js": {
+        "petiteVue": ""
+      },
+      "scriptSrc": [
+        "petite-vue"
+      ]
+    },
+    {
+      "name": "Angular Material",
+      "categories": [
+        "ui"
+      ],
+      "js": {
+        "ng": ""
+      },
+      "css": [
+        "\\.mat-button"
+      ],
+      "requires": "Angular"
+    },
+    {
+      "name": "shadcn/ui",
+      "categories": [
+        "ui"
+      ],
+      "css": [
+        "\\.bg-primary",
+        "\\.text-muted-foreground"
+      ],
+      "requires": "Tailwind CSS"
+    },
+    {
+      "name": "Bootstrap Vue",
+      "categories": [
+        "ui"
+      ],
+      "js": {
+        "bootstrapVue": ""
+      },
+      "scriptSrc": [
+        "bootstrap-vue"
+      ],
+      "requires": "Vue.js"
+    },
+    {
+      "name": "React Bootstrap",
+      "categories": [
+        "ui"
+      ],
+      "scriptSrc": [
+        "react-bootstrap"
+      ],
+      "requires": "React"
+    },
+    {
+      "name": "Framer Motion",
+      "categories": [
+        "animation"
+      ],
+      "scriptSrc": [
+        "framer-motion"
+      ],
+      "js": {
+        "motion": ""
+      },
+      "requires": "React"
+    },
+    {
+      "name": "Motion One",
+      "categories": [
+        "animation"
+      ],
+      "scriptSrc": [
+        "motion\\.js"
+      ],
+      "js": {
+        "animate": ""
+      }
+    },
+    {
+      "name": "TanStack Table",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "TanStackTable": ""
+      },
+      "scriptSrc": [
+        "@tanstack/react-table"
+      ]
+    },
+    {
+      "name": "AG Grid",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "agGrid": ""
+      },
+      "scriptSrc": [
+        "ag-grid"
+      ]
+    },
+    {
+      "name": "Handsontable",
+      "categories": [
+        "js-library"
+      ],
+      "js": {
+        "Handsontable": ""
+      },
+      "scriptSrc": [
+        "handsontable"
+      ]
+    },
+    {
+      "name": "Shaka Player",
+      "categories": [
+        "video"
+      ],
+      "js": {
+        "shaka": ""
+      },
+      "scriptSrc": [
+        "shaka-player"
+      ]
+    },
+    {
+      "name": "Heroicons",
+      "categories": [
+        "icon"
+      ],
+      "scriptSrc": [
+        "heroicons"
+      ],
+      "css": [
+        "\\.heroicons"
+      ]
+    },
+    {
+      "name": "Phosphor Icons",
+      "categories": [
+        "icon"
+      ],
+      "scriptSrc": [
+        "@phosphor-icons"
+      ],
+      "css": [
+        "\\.ph-"
+      ]
+    },
+    {
+      "name": "Eclipse Jetty",
+      "categories": [
+        "server"
+      ],
+      "headers": {
+        "server": "Jetty"
+      }
+    },
+    {
+      "name": "Gcore CDN",
+      "categories": [
+        "cdn"
+      ],
+      "headers": {
+        "x-gcore": "",
+        "server": "GCDN"
+      }
+    },
+    {
+      "name": "CDN77",
+      "categories": [
+        "cdn"
+      ],
+      "headers": {
+        "x-cdn77": "",
+        "server": "CDN77"
+      }
+    },
+    {
+      "name": "Sucuri Firewall",
+      "categories": [
+        "waf"
+      ],
+      "headers": {
+        "x-sucuri-id": "",
+        "server": "Sucuri"
+      }
+    },
+    {
+      "name": "GitLab Pages",
+      "categories": [
+        "hosting"
+      ],
+      "headers": {
+        "server": "GitLab Pages"
+      }
+    },
+    {
+      "name": "Netlify Edge",
+      "categories": [
+        "hosting",
+        "cdn"
+      ],
+      "headers": {
+        "x-nf-request-id": ""
+      },
+      "requires": "Netlify"
+    },
+    {
+      "name": "Google Cloud Storage",
+      "categories": [
+        "cdn"
+      ],
+      "headers": {
+        "x-goog-storage-class": "",
+        "x-goog-meta": ""
+      }
+    },
+    {
+      "name": "Azure Blob Storage",
+      "categories": [
+        "cdn"
+      ],
+      "headers": {
+        "x-ms-blob-type": "",
+        "x-ms-request-id": ""
+      }
+    },
+    {
+      "name": "ModSecurity",
+      "categories": [
+        "waf"
+      ],
+      "headers": {
+        "x-mod-security": "",
+        "server": "ModSecurity"
+      }
+    },
+    {
+      "name": "PerimeterX",
+      "categories": [
+        "waf"
+      ],
+      "scriptSrc": [
+        "px-cdn\\.perimeterx\\.net"
+      ],
+      "js": {
+        "_pxAppId": "",
+        "PX": ""
+      },
+      "cookies": {
+        "_px": ""
+      },
+      "sources": [
+        "https://docs.perimeterx.com/",
+        "https://github.com/PerimeterX/perimeterx-node-express"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "window._pxAppId on walmart.com and target.com"
+        ],
+        "negatives": [
+          "a page that mentions the product name without its runtime signal"
+        ]
+      }
+    },
+    {
+      "name": "Imperva Incapsula",
+      "categories": [
+        "waf"
+      ],
+      "headers": {
+        "x-iinfo": "",
+        "server": "Incapsula"
+      }
+    },
+    {
+      "name": "Sucuri WAF",
+      "categories": [
+        "waf"
+      ],
+      "headers": {
+        "x-sucuri-cache": ""
+      }
+    },
+    {
+      "name": "Redis Cache",
+      "categories": [
+        "cache"
+      ],
+      "headers": {
+        "x-redis": ""
+      }
+    },
+    {
+      "name": "Dash",
+      "categories": [
+        "framework"
+      ],
+      "sources": [
+        "https://dash.plotly.com/",
+        "https://github.com/plotly/dash",
+        "https://pypi.org/project/dash/"
+      ],
+      "evidence": {
+        "author": "StackLens independent research",
+        "created": "2026-12-06",
+        "license": "public vendor documentation",
+        "verification": "reviewed",
+        "positives": [
+          "dash.plotly.com mounts #react-entry-point and exposes window.dash_renderer with a DashRenderer function",
+          "the same page serves its assets from /_dash-component-suites/"
+        ],
+        "negatives": ["a page that only mentions Dash in text"]
+      },
+      "dom": [
+        "#react-entry-point",
+        "._dash-loading"
+      ],
+      "js": {
+        "dash_renderer": ""
+      },
+      "scriptSrc": [
+        "_dash-component-suites",
+        "dash_renderer(?:\\.v[\\d_]+)?\\.js"
+      ]
+    }
+  ]
+}
