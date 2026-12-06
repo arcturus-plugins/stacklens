@@ -26,7 +26,7 @@ const raw = JSON.parse(readFileSync(rawPath, "utf8"));
 const records = (raw.records || []).filter((r) => r.ok);
 
 // StackLens database, keyed by normalised name.
-const dataDir = join(ROOT, "src", "signatures");
+const dataDir = join(ROOT, "src", "signatures", "data");
 const { readdirSync } = await import("node:fs");
 const db = new Map();
 for (const file of readdirSync(dataDir)) {

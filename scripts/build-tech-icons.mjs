@@ -1,5 +1,5 @@
 // Builds the technology icon map from simple-icons.
-// Reads the names in src/signatures plus the installed simple-icons package, writes
+// Reads the names in src/signatures/data plus the installed simple-icons package, writes
 // public/tech-icons.json.gz. No network, no runtime dependency.
 // Run: pnpm tech-icons (rerun after adding or renaming a technology).
 // Only the icons actually referenced by the database are emitted, as compact
@@ -10,7 +10,7 @@ import { gzipSync } from "node:zlib";
 import * as simple from "simple-icons";
 
 const root = join(process.cwd());
-const DATA_DIR = join(root, "src", "signatures");
+const DATA_DIR = join(root, "src", "signatures", "data");
 const PUBLIC_DIR = join(root, "public");
 const OUT = join(PUBLIC_DIR, "tech-icons.json.gz");
 

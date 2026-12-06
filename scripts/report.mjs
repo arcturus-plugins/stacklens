@@ -1,12 +1,12 @@
 // Generates the catalogue and coverage reports from the shipped database.
-// In: src/signatures/*.json. Out: docs/technology-catalog.md, docs/coverage-report.md,
+// In: src/signatures/data/*.json. Out: docs/technology-catalog.md, docs/coverage-report.md,
 // docs/fingerprint-stats.md. No network.
 // Run: pnpm report (after adding technologies or categories).
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const root = join(process.cwd());
-const DATA_DIR = join(root, "src", "signatures");
+const DATA_DIR = join(root, "src", "signatures", "data");
 const DOCS = join(root, "docs");
 
 mkdirSync(DOCS, { recursive: true });

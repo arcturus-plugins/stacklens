@@ -1,5 +1,5 @@
 // Evidence and quality gate for newly contributed signatures.
-// Reads src/signatures, prints per-entry findings, writes nothing. Only entries that
+// Reads src/signatures/data, prints per-entry findings, writes nothing. Only entries that
 // carry `sources` are rejected; legacy ones get a note.
 // Run: pnpm audit (second half).
 // Legacy entries without `sources` are reported but not rejected; any entry
@@ -7,7 +7,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const DATA_DIR = join(process.cwd(), "src", "signatures");
+const DATA_DIR = join(process.cwd(), "src", "signatures", "data");
 const SIGNAL_KEYS = [
   "js",
   "runtime",

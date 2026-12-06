@@ -2,25 +2,25 @@
 // merged in. The first definition of a name wins, so a new shard must be added
 // to `sections` or its rules never load.
 //
-// Shards are plain data — one JSON file per domain, no logic — so they stay
-// reviewable and diffable on their own.
-import apps from "./apps.json";
-import cmsPlugins from "./cms-plugins.json";
-import frontend from "./frontend.json";
-import frontend2 from "./frontend2.json";
-import frontendCn from "./frontend-cn.json";
-import frontendLongtail from "./frontend-longtail.json";
-import growth from "./growth.json";
-import infra2 from "./infra2.json";
-import libs2 from "./libs2.json";
-import media from "./media.json";
-import observedAdditions from "./observed-additions.json";
-import ops from "./ops.json";
-import platforms from "./platforms.json";
-import security from "./security.json";
-import servers from "./servers.json";
-import servers2 from "./servers2.json";
-import services from "./services.json";
+// Shards are plain data, one JSON file per domain under ./data, no logic, so they
+// stay reviewable and diffable on their own.
+import apps from "./data/apps.json";
+import cmsPlugins from "./data/cms-plugins.json";
+import frontend from "./data/frontend.json";
+import frontend2 from "./data/frontend2.json";
+import frontendCn from "./data/frontend-cn.json";
+import frontendLongtail from "./data/frontend-longtail.json";
+import growth from "./data/growth.json";
+import infra2 from "./data/infra2.json";
+import libs2 from "./data/libs2.json";
+import media from "./data/media.json";
+import observedAdditions from "./data/observed-additions.json";
+import ops from "./data/ops.json";
+import platforms from "./data/platforms.json";
+import security from "./data/security.json";
+import servers from "./data/servers.json";
+import servers2 from "./data/servers2.json";
+import services from "./data/services.json";
 import type { TechnologyDefinition } from "@/engine/types";
 
 export interface SignatureSection {

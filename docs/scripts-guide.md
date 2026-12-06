@@ -5,7 +5,7 @@
 ## 先记三句
 
 1. 平时只需要 `pnpm dev`、`pnpm build`、`pnpm test`。
-2. 改了 `src/signatures/*.json` 之后跑 `pnpm audit`；改了名称或分类再跑 `pnpm report` 和 `pnpm tech-icons`。
+2. 改了 `src/signatures/data/*.json` 之后跑 `pnpm audit`；改了名称或分类再跑 `pnpm report` 和 `pnpm tech-icons`。
 3. 名字带 `audit:`、`snapshot:`、`probe:`、`bench` 的，都属于"对标 Wappalyzer 的验收流水线"，只在做大版本验收时用，平时可以完全无视。
 
 ## 全部脚本
@@ -17,20 +17,20 @@
 | `pnpm test`       | `run-tests.mjs`        | `tests/*.test.ts` → 打包到 `.tmp/` 后运行，打印通过数，失败退出码 1         | 否            |
 | `pnpm bench`      | `run-bench.mjs`        | `tests/bench.ts` → 同上，打印各场景耗时（毫秒）                             | 否            |
 | `pnpm icons`      | `make-icons.mjs`       | `assets/icon.png` → `public/icon/*.png`（16/32/48/96/128）                  | 否            |
-| `pnpm tech-icons` | `build-tech-icons.mjs` | `src/signatures` 里的名称 + `simple-icons` 包 → `public/tech-icons.json.gz` | 否            |
+| `pnpm tech-icons` | `build-tech-icons.mjs` | `src/signatures/data` 里的名称 + `simple-icons` 包 → `public/tech-icons.json.gz` | 否            |
 | `pnpm licenses`   | `licenses.mjs`         | `package.json` + 已安装依赖 → `docs/licenses.md`                            | 否            |
 
 ### 2. 改规则时的检查和取证
 
 | 命令                             | 脚本                                    | 读 → 写                                                                                                           | 联网 / 浏览器              |
 | -------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| `pnpm audit`                     | `audit-db.mjs` + `check-signatures.mjs` | `src/signatures/*.json` → 只打印：结构、正则、重名、悬空 implies、覆盖率；有问题退出码 1                          | 否                         |
+| `pnpm audit`                     | `audit-db.mjs` + `check-signatures.mjs` | `src/signatures/data/*.json` → 只打印：结构、正则、重名、悬空 implies、覆盖率；有问题退出码 1                          | 否                         |
 | `pnpm verify`                    | `verify-live.mjs`                       | 硬编码的站点列表 → 用普通 HTTP 抓页面，打印命中了什么，顺带写 `.tmp/live-check.json`                              | 联网，无浏览器             |
 | `pnpm candidates <signals.json>` | `find-candidates.mjs`                   | 一份 `PageSignals`（结构见 `src/engine/types.ts`）→ 打印数据库里没有的脚本域名/全局变量/cookie，可 `--out` 存队列 | 否                         |
 | `pnpm probe:globals <url...>`    | `probe-globals.mjs`                     | 真实页面 → 打印 window 上候选全局变量的实际值，用来给新规则找证据                                                 | 联网 + 无头 Edge，不写文件 |
 | `pnpm updates`                   | `check-updates.mjs`                     | npm registry → 打印依赖的上游最新版本，供人工比对                                                                 | 联网                       |
 
-`candidates` 和 `probe:globals` 是一对：前者从一次真实扫描里找出"我们还没覆盖的信号"，后者去页面上确认这个信号是否真的存在。两者都不改任何文件，结论要靠人写进 `src/signatures`。
+`candidates` 和 `probe:globals` 是一对：前者从一次真实扫描里找出"我们还没覆盖的信号"，后者去页面上确认这个信号是否真的存在。两者都不改任何文件，结论要靠人写进 `src/signatures/data`。
 
 ### 3. 对标 Wappalyzer 的验收流水线
 
@@ -53,7 +53,7 @@ live-audit        打开浏览器，同时装 StackLens 和 Wappalyzer，各记�
     ↓ raw.json
 audit:analyze     两份结果做差集 → 人看的报告
 audit:diagnose    逐条解释差异：没规则 / 通道没采集 / 采集了但规则没写
-    ↓ 改 src/signatures
+    ↓ 改 src/signatures/data
 audit:live 再跑   → raw-after.json
 audit:compare     前后两次对比，证明修复有效、没有新增误报
 snapshot:live     把页面信号冻结成 fixture，进 pnpm test，防止以后改坏

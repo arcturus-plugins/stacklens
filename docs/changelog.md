@@ -10,12 +10,12 @@ Source-tree refactor. No rule, behaviour or packaged-output change: the same 935
 - `src/collector/` — the page-side functions, one file per signal family (`page`, `dom`, `globals`, `runtime`, `assets`) plus a barrel. Each exported function stays self-contained, as `scripting.executeScript` only serialises the body.
 - `src/platform/extension.ts` — the cross-browser API wrapper.
 - `src/engine/` — the pure detection engine, split by stage: `patterns` (rule parsing, version normalisation), `build` (database → index), `matching` (one matcher per channel), `resolution` (merge, implies, excludes, requires), `engine` (`analyze` and the collection helpers), `database` (shard merge), `types`, `values`, and `index` as the only public surface.
-- `src/signatures/` — the SQL-free signature library: 17 JSON shards plus `index.ts`, which lists them and their merge order. Adding a shard now means touching one manifest instead of rewriting the merge file.
+- `src/signatures/` — the signature library: `index.ts` lists the shards and their merge order, `data/*.json` holds the 17 domain shards. Adding a shard now means touching one manifest instead of rewriting the merge file.
 
 ### Changed
 
 - `src/lib/*` and `src/data/*` no longer exist. `@/lib/engine`, `@/lib/database`, `@/lib/types` collapse into `@/engine`; `@/lib/extension` is `@/platform/extension`; the collectors come from `@/collector`.
-- The six scripts that read the shard directory (`audit-db`, `check-signatures`, `report`, `build-tech-icons`, `diagnose-misses`, `find-candidates`) now point at `src/signatures`; `.prettierignore` and the docs follow.
+- The six scripts that read the shard directory (`audit-db`, `check-signatures`, `report`, `build-tech-icons`, `diagnose-misses`, `find-candidates`) now point at `src/signatures/data`; `.prettierignore` and the docs follow.
 - `engine/database.ts` reads the shard list from `@/signatures` instead of importing 17 JSON files itself, and stamps `meta.version` from a named constant.
 - The engine no longer exports a mutable index cache alongside matching: `getIndex` lives in `build.ts`, `analyze` in `engine.ts`.
 

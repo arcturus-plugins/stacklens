@@ -24,7 +24,7 @@ try {
 const pages = Array.isArray(parsed) ? parsed : [parsed];
 
 function collectPatterns() {
-  const dataDir = join(process.cwd(), "src", "signatures");
+  const dataDir = join(process.cwd(), "src", "signatures", "data");
   const patterns = [];
   const knownKeys = new Set();
   const isNoise = (value) => {

@@ -1,11 +1,11 @@
 // Static audit for the signature database: schema shape, regex health,
 // duplicate names, dangling references and coverage stats.
-// Reads src/signatures only, prints to stdout, writes nothing; exit code 1 on issues.
+// Reads src/signatures/data only, prints to stdout, writes nothing; exit code 1 on issues.
 // Run: pnpm audit (first half; check-signatures.mjs runs after it).
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const DATA_DIR = join(process.cwd(), "src", "signatures");
+const DATA_DIR = join(process.cwd(), "src", "signatures", "data");
 const SIGNALS = new Set([
   "js",
   "runtime",

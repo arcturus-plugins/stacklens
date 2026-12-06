@@ -48,7 +48,7 @@ No content script stays resident, so idle tabs cost nothing.
 
 ## Signature format
 
-Signatures live in `src/signatures/*.json` and are split by domain — `frontend`, `frontend2`, `frontend-cn`, `frontend-longtail`, `libs2`, `platforms`, `servers`, `servers2`, `infra2`, `media`, `security`, `apps`, `ops`, `services`, `growth`, `cms-plugins`, `observed-additions`. `src/signatures/index.ts` lists the shards and the order they load in; they are merged once at import, and a name defined twice keeps the first definition.
+Signatures live in `src/signatures/data/*.json` and are split by domain — `frontend`, `frontend2`, `frontend-cn`, `frontend-longtail`, `libs2`, `platforms`, `servers`, `servers2`, `infra2`, `media`, `security`, `apps`, `ops`, `services`, `growth`, `cms-plugins`, `observed-additions`. `src/signatures/index.ts` lists the shards and the order they load in; they are merged once at import, and a name defined twice keeps the first definition.
 
 ```json
 {
@@ -155,8 +155,9 @@ src/engine/                  pure detection engine, no browser access
   values.ts                    small shape helpers
   index.ts                     public surface
 
-src/signatures/              the signature database, one JSON file per domain
+src/signatures/              the signature library
   index.ts                     shard manifest and merge order
+  data/*.json                  one JSON file per domain, no logic
 ```
 
 ![Popup](docs/preview.png)

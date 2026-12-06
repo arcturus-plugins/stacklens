@@ -1,6 +1,6 @@
 # Fingerprint sources and licensing
 
-No signature data was copied from another fingerprint project. Every rule in `src/signatures` was written for this extension from vendor documentation, published response headers, package registry metadata and direct observation of live pages. That keeps the database free of inherited licence obligations.
+No signature data was copied from another fingerprint project. Every rule in `src/signatures/data` was written for this extension from vendor documentation, published response headers, package registry metadata and direct observation of live pages. That keeps the database free of inherited licence obligations.
 
 ## Reference projects reviewed, not imported
 
@@ -41,4 +41,4 @@ Overlapping names with the earlier sections were removed mechanically before mer
 
 ## Database licence
 
-The signature database in `src/signatures/*.json` is original work distributed with the extension under the MIT licence. No third-party fingerprint dataset is bundled.
+The signature database in `src/signatures/data/*.json` is original work distributed with the extension under the MIT licence. No third-party fingerprint dataset is bundled.
