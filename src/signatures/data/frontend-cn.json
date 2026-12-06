@@ -7,20 +7,13 @@
     {
       "name": "WeUI",
       "categories": ["ui"],
-      "sources": [
-        "https://weui.io/",
-        "https://github.com/Tencent/weui",
-        "https://github.com/Tencent/weui-wxss"
-      ],
+      "sources": ["https://weui.io/", "https://github.com/Tencent/weui", "https://github.com/Tencent/weui-wxss"],
       "evidence": {
         "author": "StackLens independent research",
         "created": "2026-12-06",
         "license": "public vendor documentation",
         "verification": "reviewed",
-        "positives": [
-          "weui.io renders 28 .weui-cell nodes and loads /style/weui.min.css",
-          "window.weui exposes dialog, alert, confirm and toast on weui.io"
-        ],
+        "positives": ["weui.io renders 28 .weui-cell nodes and loads /style/weui.min.css", "window.weui exposes dialog, alert, confirm and toast on weui.io"],
         "negatives": ["a page that only links to the WeUI documentation in visible text"]
       },
       "dom": [".weui-cell", ".weui-cells", ".weui-btn", ".weui-tabbar"],
@@ -31,20 +24,13 @@
     {
       "name": "View UI",
       "categories": ["ui"],
-      "sources": [
-        "https://www.iviewui.com/",
-        "https://github.com/iview/iview",
-        "https://www.npmjs.com/package/view-design"
-      ],
+      "sources": ["https://www.iviewui.com/", "https://github.com/iview/iview", "https://www.npmjs.com/package/view-design"],
       "evidence": {
         "author": "StackLens independent research",
         "created": "2026-12-06",
         "license": "public vendor documentation",
         "verification": "reviewed",
-        "positives": [
-          "iviewui.com renders 974 nodes whose class starts with ivu-, including .ivu-btn and .ivu-menu",
-          "iviewui.com serves its stylesheet from the view-design-dist package directory"
-        ],
+        "positives": ["iviewui.com renders 974 nodes whose class starts with ivu-, including .ivu-btn and .ivu-menu", "iviewui.com serves its stylesheet from the view-design-dist package directory"],
         "negatives": ["a page that writes ivu- inside a code sample without the stylesheet"]
       },
       "dom": [".ivu-btn", ".ivu-menu", ".ivu-table", ".ivu-icon"],
@@ -113,11 +99,7 @@
     {
       "name": "uni-app",
       "categories": ["framework"],
-      "sources": [
-        "https://uniapp.dcloud.net.cn/",
-        "https://github.com/dcloudio/uni-app",
-        "https://hellouniapp.dcloud.net.cn/pages/component/view"
-      ],
+      "sources": ["https://uniapp.dcloud.net.cn/", "https://github.com/dcloudio/uni-app", "https://hellouniapp.dcloud.net.cn/pages/component/view"],
       "evidence": {
         "author": "StackLens independent research",
         "created": "2026-12-06",

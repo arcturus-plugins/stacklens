@@ -32,9 +32,7 @@
   "technologies": [
     {
       "name": "Vue.js",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "js": {
         "Vue.version": "",
         "__VUE__": ""
@@ -42,10 +40,7 @@
       "runtime": {
         "vue": ""
       },
-      "dom": [
-        "[data-v-app]",
-        "#app[data-server-rendered]"
-      ],
+      "dom": ["[data-v-app]", "#app[data-server-rendered]"],
       "scriptSrc": [
         "vue(?:\\.runtime)?(?:\\.global)?(?:\\.min)?\\.js",
         {
@@ -62,17 +57,12 @@
     },
     {
       "name": "React",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "js": {
         "React.version": "",
         "ReactDOM.version": ""
       },
-      "dom": [
-        "[data-reactroot]",
-        "[data-reactid]"
-      ],
+      "dom": ["[data-reactroot]", "[data-reactid]"],
       "scriptSrc": [
         "react(?:-dom)?(?:\\.production|\\.development)?(?:\\.min)?\\.js",
         {
@@ -80,10 +70,7 @@
           "version": 1
         }
       ],
-      "scripts": [
-        "react\\.dev/errors/",
-        "react-dom\\.(?:production|development)\\.[a-z0-9]+\\.js"
-      ],
+      "scripts": ["react\\.dev/errors/", "react-dom\\.(?:production|development)\\.[a-z0-9]+\\.js"],
       "scriptText": [
         "react\\.dev/(?:errors|links)/",
         {
@@ -94,9 +81,7 @@
     },
     {
       "name": "Preact",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "js": {
         "preact": ""
       },
@@ -110,9 +95,7 @@
     },
     {
       "name": "Angular",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "dom": [
         {
           "selector": "[ng-version]",
@@ -125,47 +108,28 @@
         },
         "app-root"
       ],
-      "scriptSrc": [
-        "@angular/core",
-        "angular(?:2|\\d\\d)"
-      ]
+      "scriptSrc": ["@angular/core", "angular(?:2|\\d\\d)"]
     },
     {
       "name": "Svelte",
-      "categories": [
-        "framework"
-      ],
-      "dom": [
-        "[class*=\"svelte-\"]"
-      ],
-      "scripts": [
-        "__svelte"
-      ]
+      "categories": ["framework"],
+      "dom": ["[class*=\"svelte-\"]"],
+      "scripts": ["__svelte"]
     },
     {
       "name": "SvelteKit",
-      "categories": [
-        "framework"
-      ],
-      "scripts": [
-        "__sveltekit"
-      ],
-      "implies": [
-        "Svelte"
-      ]
+      "categories": ["framework"],
+      "scripts": ["__sveltekit"],
+      "implies": ["Svelte"]
     },
     {
       "name": "Next.js",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "js": {
         "__NEXT_DATA__": "",
         "next.version": ""
       },
-      "dom": [
-        "#__next"
-      ],
+      "dom": ["#__next"],
       "scriptSrc": [
         "/_next/",
         {
@@ -173,42 +137,26 @@
           "version": 1
         }
       ],
-      "scripts": [
-        "__NEXT_DATA__"
-      ],
-      "implies": [
-        "React"
-      ],
-      "sources": [
-        "https://nextjs.org/docs/pages/api-reference/functions/next-request",
-        "https://github.com/vercel/next.js"
-      ],
+      "scripts": ["__NEXT_DATA__"],
+      "implies": ["React"],
+      "sources": ["https://nextjs.org/docs/pages/api-reference/functions/next-request", "https://github.com/vercel/next.js"],
       "evidence": {
         "author": "StackLens independent research",
         "created": "2026-12-06",
         "license": "public vendor documentation",
         "verification": "reviewed",
-        "positives": [
-          "window.next.version = 14.2.33 on walmart.com",
-          "window.next.version = 15.5.11 on nike.com"
-        ],
-        "negatives": [
-          "a page that mentions the product name without its runtime signal"
-        ]
+        "positives": ["window.next.version = 14.2.33 on walmart.com", "window.next.version = 15.5.11 on nike.com"],
+        "negatives": ["a page that mentions the product name without its runtime signal"]
       }
     },
     {
       "name": "Nuxt",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "js": {
         "__NUXT__": "",
         "__NUXT_DATA__": ""
       },
-      "dom": [
-        "#__nuxt"
-      ],
+      "dom": ["#__nuxt"],
       "scriptSrc": [
         "/_nuxt/",
         {
@@ -216,43 +164,28 @@
           "version": 1
         }
       ],
-      "implies": [
-        "Vue.js"
-      ]
+      "implies": ["Vue.js"]
     },
     {
       "name": "Astro",
-      "categories": [
-        "framework"
-      ],
-      "dom": [
-        "[class*=\"astro-\"]",
-        "astro-island"
-      ],
+      "categories": ["framework"],
+      "dom": ["[class*=\"astro-\"]", "astro-island"],
       "meta": {
         "generator": "Astro v?([\\d]+\\.[\\d.]+)\\;version:\\1"
       }
     },
     {
       "name": "Remix",
-      "categories": [
-        "framework"
-      ],
-      "scripts": [
-        "__remixContext"
-      ]
+      "categories": ["framework"],
+      "scripts": ["__remixContext"]
     },
     {
       "name": "Gatsby",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "js": {
         "___gatsby": ""
       },
-      "dom": [
-        "#___gatsby"
-      ],
+      "dom": ["#___gatsby"],
       "scriptSrc": [
         "gatsby-",
         {
@@ -263,21 +196,15 @@
     },
     {
       "name": "Ember.js",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "js": {
         "Ember": ""
       },
-      "dom": [
-        "#ember-application"
-      ]
+      "dom": ["#ember-application"]
     },
     {
       "name": "Backbone.js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Backbone.VERSION": ""
       },
@@ -291,54 +218,38 @@
     },
     {
       "name": "Knockout",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "ko.version": ""
       },
-      "dom": [
-        "[data-bind]"
-      ]
+      "dom": ["[data-bind]"]
     },
     {
       "name": "Polymer",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Polymer": ""
       }
     },
     {
       "name": "Aurelia",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "js": {
         "aurelia": ""
       }
     },
     {
       "name": "Riot",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        "[riot-tag]"
-      ]
+      "categories": ["js-library"],
+      "dom": ["[riot-tag]"]
     },
     {
       "name": "Alpine.js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Alpine.version": ""
       },
-      "dom": [
-        "[x-data]"
-      ],
+      "dom": ["[x-data]"],
       "scriptSrc": [
         "alpinejs",
         {
@@ -349,17 +260,11 @@
     },
     {
       "name": "htmx",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "htmx": ""
       },
-      "dom": [
-        "[hx-get]",
-        "[hx-post]",
-        "[hx-swap]"
-      ],
+      "dom": ["[hx-get]", "[hx-post]", "[hx-swap]"],
       "scriptSrc": [
         "htmx(?:\\.min)?\\.js",
         {
@@ -370,53 +275,33 @@
     },
     {
       "name": "Stimulus",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Stimulus": ""
       },
-      "dom": [
-        "[data-action*=\"->\"]"
-      ]
+      "dom": ["[data-action*=\"->\"]"]
     },
     {
       "name": "Turbo",
-      "categories": [
-        "js-library"
-      ],
-      "sources": [
-        "https://turbo.hotwired.dev/",
-        "https://github.com/hotwired/turbo"
-      ],
+      "categories": ["js-library"],
+      "sources": ["https://turbo.hotwired.dev/", "https://github.com/hotwired/turbo"],
       "js": {
         "Turbo": ""
       },
       "meta": {
         "turbo-visit-control": ""
       },
-      "scriptSrc": [
-        "@hotwired/turbo"
-      ]
+      "scriptSrc": ["@hotwired/turbo"]
     },
     {
       "name": "Qwik",
-      "categories": [
-        "framework"
-      ],
-      "scripts": [
-        "qwikloader",
-        "qwik-city"
-      ],
-      "dom": [
-        "[q\\:container]"
-      ]
+      "categories": ["framework"],
+      "scripts": ["qwikloader", "qwik-city"],
+      "dom": ["[q\\:container]"]
     },
     {
       "name": "SolidJS",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "scriptSrc": [
         "solid-js",
         {
@@ -424,15 +309,11 @@
           "version": 1
         }
       ],
-      "dom": [
-        "[data-hk]"
-      ]
+      "dom": ["[data-hk]"]
     },
     {
       "name": "Lit",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "litElementVersions": "",
         "litHtmlVersions": ""
@@ -447,42 +328,28 @@
     },
     {
       "name": "lit-element",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "litElementVersions": ""
       },
-      "implies": [
-        "Lit"
-      ]
+      "implies": ["Lit"]
     },
     {
       "name": "lit-html",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "litHtmlVersions": ""
       },
-      "implies": [
-        "Lit"
-      ]
+      "implies": ["Lit"]
     },
     {
       "name": "Stencil",
-      "categories": [
-        "js-library"
-      ],
-      "scriptSrc": [
-        "@stencil/core"
-      ]
+      "categories": ["js-library"],
+      "scriptSrc": ["@stencil/core"]
     },
     {
       "name": "jQuery",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "jQuery.fn.jquery": "",
         "jQuery.version": ""
@@ -502,18 +369,12 @@
     },
     {
       "name": "jQuery UI",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "jQuery.ui.version": ""
       },
-      "scriptSrc": [
-        "jquery-ui(?:\\.min)?\\.js"
-      ],
-      "implies": [
-        "jQuery"
-      ],
+      "scriptSrc": ["jquery-ui(?:\\.min)?\\.js"],
+      "implies": ["jQuery"],
       "scriptText": [
         {
           "pattern": "jQuery UI (?:- )?v([\\d]+\\.[\\d.]+)",
@@ -523,9 +384,7 @@
     },
     {
       "name": "jQuery Migrate",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "jQuery.migrateVersion": ""
       },
@@ -536,27 +395,19 @@
           "version": 1
         }
       ],
-      "implies": [
-        "jQuery"
-      ]
+      "implies": ["jQuery"]
     },
     {
       "name": "Zepto",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Zepto": ""
       },
-      "scriptSrc": [
-        "zepto(?:\\.min)?\\.js"
-      ]
+      "scriptSrc": ["zepto(?:\\.min)?\\.js"]
     },
     {
       "name": "Lodash",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "scriptSrc": [
         "lodash(?:\\.min)?\\.js",
         {
@@ -570,9 +421,7 @@
     },
     {
       "name": "Underscore.js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "scriptSrc": [
         "underscore-umd(?:\\.min)?\\.js",
         "underscore(?:\\.min)?\\.js",
@@ -584,9 +433,7 @@
     },
     {
       "name": "Moment.js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "moment.version": ""
       },
@@ -606,9 +453,7 @@
     },
     {
       "name": "Day.js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "dayjs": ""
       },
@@ -622,18 +467,12 @@
     },
     {
       "name": "date-fns",
-      "categories": [
-        "js-library"
-      ],
-      "scriptSrc": [
-        "date-fns"
-      ]
+      "categories": ["js-library"],
+      "scriptSrc": ["date-fns"]
     },
     {
       "name": "Axios",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "axios.VERSION": ""
       },
@@ -653,9 +492,7 @@
     },
     {
       "name": "D3.js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "d3.version": ""
       },
@@ -675,21 +512,15 @@
     },
     {
       "name": "Three.js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "THREE.REVISION": ""
       },
-      "scriptSrc": [
-        "three(?:\\.module)?(?:\\.min)?\\.js"
-      ]
+      "scriptSrc": ["three(?:\\.module)?(?:\\.min)?\\.js"]
     },
     {
       "name": "Chart.js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Chart.version": ""
       },
@@ -710,9 +541,7 @@
     },
     {
       "name": "Apache ECharts",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "echarts.version": ""
       },
@@ -726,9 +555,7 @@
     },
     {
       "name": "Highcharts",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Highcharts.version": ""
       },
@@ -742,9 +569,7 @@
     },
     {
       "name": "ApexCharts",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "ApexCharts": ""
       },
@@ -758,9 +583,7 @@
     },
     {
       "name": "GSAP",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "gsap.version": "",
         "TweenMax": "",
@@ -783,9 +606,7 @@
     },
     {
       "name": "anime.js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "anime": ""
       },
@@ -799,53 +620,33 @@
     },
     {
       "name": "Velocity.js",
-      "categories": [
-        "js-library"
-      ],
-      "scriptSrc": [
-        "velocity(?:\\.min)?\\.js"
-      ]
+      "categories": ["js-library"],
+      "scriptSrc": ["velocity(?:\\.min)?\\.js"]
     },
     {
       "name": "ScrollReveal",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "ScrollReveal": ""
       },
-      "dom": [
-        "[data-sr]"
-      ]
+      "dom": ["[data-sr]"]
     },
     {
       "name": "AOS",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        "[data-aos]"
-      ],
-      "scriptSrc": [
-        "aos(?:\\.min)?\\.js"
-      ],
+      "categories": ["js-library"],
+      "dom": ["[data-aos]"],
+      "scriptSrc": ["aos(?:\\.min)?\\.js"],
       "js": {
         "AOS": ""
       }
     },
     {
       "name": "Swiper",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Swiper": ""
       },
-      "dom": [
-        ".swiper",
-        ".swiper-container",
-        "[class*=\"swiper-slide\"]"
-      ],
+      "dom": [".swiper", ".swiper-container", "[class*=\"swiper-slide\"]"],
       "scriptSrc": [
         "swiper(?:\\.bundle)?(?:\\.min)?\\.(?:js|css)",
         {
@@ -862,12 +663,8 @@
     },
     {
       "name": "Slick",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".slick-initialized"
-      ],
+      "categories": ["js-library"],
+      "dom": [".slick-initialized"],
       "scriptSrc": [
         "slick(?:\\.min)?\\.js",
         {
@@ -884,12 +681,8 @@
     },
     {
       "name": "Owl Carousel",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".owl-carousel"
-      ],
+      "categories": ["js-library"],
+      "dom": [".owl-carousel"],
       "scriptSrc": [
         "owl\\.carousel",
         {
@@ -906,12 +699,8 @@
     },
     {
       "name": "Splide",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".splide"
-      ],
+      "categories": ["js-library"],
+      "dom": [".splide"],
       "scriptSrc": [
         "splide",
         {
@@ -922,12 +711,8 @@
     },
     {
       "name": "Flickity",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".flickity-enabled"
-      ],
+      "categories": ["js-library"],
+      "dom": [".flickity-enabled"],
       "scriptSrc": [
         "flickity",
         {
@@ -938,9 +723,7 @@
     },
     {
       "name": "Popper",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Popper": ""
       },
@@ -960,9 +743,7 @@
     },
     {
       "name": "Floating UI",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "scriptSrc": [
         "@floating-ui",
         {
@@ -973,9 +754,7 @@
     },
     {
       "name": "Socket.IO",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "scriptSrc": [
         "socket\\.io(?:\\.min)?\\.js",
         {
@@ -986,9 +765,7 @@
     },
     {
       "name": "SignalR",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "scriptSrc": [
         "signalr(?:\\.min)?\\.js",
         {
@@ -999,9 +776,7 @@
     },
     {
       "name": "Modernizr",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Modernizr": ""
       },
@@ -1021,9 +796,7 @@
     },
     {
       "name": "Lottie",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "lottie": "",
         "bodymovin": ""
@@ -1038,28 +811,18 @@
     },
     {
       "name": "Video.js",
-      "categories": [
-        "video"
-      ],
+      "categories": ["video"],
       "js": {
         "videojs": "",
         "videojs.VERSION": ""
       },
-      "dom": [
-        ".video-js"
-      ],
-      "css": [
-        ".video-js"
-      ]
+      "dom": [".video-js"],
+      "css": [".video-js"]
     },
     {
       "name": "Plyr",
-      "categories": [
-        "video"
-      ],
-      "dom": [
-        ".plyr"
-      ],
+      "categories": ["video"],
+      "dom": [".plyr"],
       "scriptSrc": [
         "plyr",
         {
@@ -1070,9 +833,7 @@
     },
     {
       "name": "hls.js",
-      "categories": [
-        "video"
-      ],
+      "categories": ["video"],
       "js": {
         "Hls": ""
       },
@@ -1086,9 +847,7 @@
     },
     {
       "name": "dash.js",
-      "categories": [
-        "video"
-      ],
+      "categories": ["video"],
       "scriptSrc": [
         "dash\\.all(?:\\.min)?\\.js",
         {
@@ -1099,15 +858,11 @@
     },
     {
       "name": "Leaflet",
-      "categories": [
-        "maps"
-      ],
+      "categories": ["maps"],
       "js": {
         "L.version": ""
       },
-      "dom": [
-        ".leaflet-container"
-      ],
+      "dom": [".leaflet-container"],
       "scriptSrc": [
         "leaflet(?:\\.min)?\\.js",
         {
@@ -1124,9 +879,7 @@
     },
     {
       "name": "Mapbox GL",
-      "categories": [
-        "maps"
-      ],
+      "categories": ["maps"],
       "js": {
         "mapboxgl.version": ""
       },
@@ -1140,27 +893,19 @@
     },
     {
       "name": "Google Maps",
-      "categories": [
-        "maps"
-      ],
-      "scriptSrc": [
-        "maps\\.google(?:apis)?\\.com/maps"
-      ]
+      "categories": ["maps"],
+      "scriptSrc": ["maps\\.google(?:apis)?\\.com/maps"]
     },
     {
       "name": "Marked",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "marked": ""
       }
     },
     {
       "name": "DOMPurify",
-      "categories": [
-        "security"
-      ],
+      "categories": ["security"],
       "js": {
         "DOMPurify.version": ""
       },
@@ -1174,12 +919,8 @@
     },
     {
       "name": "highlight.js",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".hljs"
-      ],
+      "categories": ["js-library"],
+      "dom": [".hljs"],
       "scriptSrc": [
         "highlight(?:\\.min)?\\.js",
         {
@@ -1190,9 +931,7 @@
     },
     {
       "name": "Prism",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "scriptSrc": [
         "prism(?:\\.min)?\\.js",
         {
@@ -1203,12 +942,8 @@
     },
     {
       "name": "KaTeX",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".katex"
-      ],
+      "categories": ["js-library"],
+      "dom": [".katex"],
       "scriptSrc": [
         "katex",
         {
@@ -1219,9 +954,7 @@
     },
     {
       "name": "MathJax",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "MathJax": ""
       },
@@ -1235,12 +968,8 @@
     },
     {
       "name": "Quill",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".ql-editor"
-      ],
+      "categories": ["js-library"],
+      "dom": [".ql-editor"],
       "scriptSrc": [
         "quill(?:\\.min)?\\.js",
         {
@@ -1251,9 +980,7 @@
     },
     {
       "name": "TinyMCE",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "tinymce": ""
       },
@@ -1267,33 +994,21 @@
     },
     {
       "name": "CKEditor",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "CKEDITOR.version": ""
       },
-      "dom": [
-        ".ck-editor"
-      ]
+      "dom": [".ck-editor"]
     },
     {
       "name": "ProseMirror",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".ProseMirror"
-      ]
+      "categories": ["js-library"],
+      "dom": [".ProseMirror"]
     },
     {
       "name": "CodeMirror",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".CodeMirror"
-      ],
+      "categories": ["js-library"],
+      "dom": [".CodeMirror"],
       "scriptSrc": [
         "codemirror",
         {
@@ -1304,12 +1019,8 @@
     },
     {
       "name": "Monaco Editor",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".monaco-editor"
-      ],
+      "categories": ["js-library"],
+      "dom": [".monaco-editor"],
       "scriptSrc": [
         "monaco-editor",
         {
@@ -1320,12 +1031,8 @@
     },
     {
       "name": "NProgress",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        "#nprogress"
-      ],
+      "categories": ["js-library"],
+      "dom": ["#nprogress"],
       "scriptSrc": [
         "nprogress",
         {
@@ -1336,21 +1043,15 @@
     },
     {
       "name": "SweetAlert2",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Swal.version": ""
       },
-      "dom": [
-        ".swal2-container"
-      ]
+      "dom": [".swal2-container"]
     },
     {
       "name": "Toastify",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "scriptSrc": [
         "toastify",
         {
@@ -1361,9 +1062,7 @@
     },
     {
       "name": "Clipboard.js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "ClipboardJS": ""
       },
@@ -1377,9 +1076,7 @@
     },
     {
       "name": "SortableJS",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "Sortable": ""
       },
@@ -1393,12 +1090,8 @@
     },
     {
       "name": "Dropzone",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".dropzone"
-      ],
+      "categories": ["js-library"],
+      "dom": [".dropzone"],
       "scriptSrc": [
         "dropzone",
         {
@@ -1409,12 +1102,8 @@
     },
     {
       "name": "Cropper.js",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".cropper-container"
-      ],
+      "categories": ["js-library"],
+      "dom": [".cropper-container"],
       "scriptSrc": [
         "cropper",
         {
@@ -1425,12 +1114,8 @@
     },
     {
       "name": "Flatpickr",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".flatpickr-calendar"
-      ],
+      "categories": ["js-library"],
+      "dom": [".flatpickr-calendar"],
       "scriptSrc": [
         "flatpickr",
         {
@@ -1441,12 +1126,8 @@
     },
     {
       "name": "Select2",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".select2-container"
-      ],
+      "categories": ["js-library"],
+      "dom": [".select2-container"],
       "scriptSrc": [
         "select2",
         {
@@ -1460,12 +1141,8 @@
     },
     {
       "name": "noUiSlider",
-      "categories": [
-        "js-library"
-      ],
-      "dom": [
-        ".noUi-target"
-      ],
+      "categories": ["js-library"],
+      "dom": [".noUi-target"],
       "scriptSrc": [
         "nouislider",
         {
@@ -1476,9 +1153,7 @@
     },
     {
       "name": "i18next",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "i18next.version": ""
       },
@@ -1492,9 +1167,7 @@
     },
     {
       "name": "Bootstrap",
-      "categories": [
-        "css"
-      ],
+      "categories": ["css"],
       "styleSrc": [
         "bootstrap(?:\\.min)?\\.css",
         {
@@ -1533,9 +1206,7 @@
     },
     {
       "name": "Bootstrap Icons",
-      "categories": [
-        "icon"
-      ],
+      "categories": ["icon"],
       "styleSrc": [
         "bootstrap-icons(?:\\.min)?\\.css",
         {
@@ -1543,15 +1214,11 @@
           "version": 1
         }
       ],
-      "dom": [
-        ".bi"
-      ]
+      "dom": [".bi"]
     },
     {
       "name": "Tailwind CSS",
-      "categories": [
-        "css"
-      ],
+      "categories": ["css"],
       "styleSrc": [
         "tailwind",
         {
@@ -1559,15 +1226,11 @@
           "version": 1
         }
       ],
-      "css": [
-        "--tw-"
-      ]
+      "css": ["--tw-"]
     },
     {
       "name": "Bulma",
-      "categories": [
-        "css"
-      ],
+      "categories": ["css"],
       "styleSrc": [
         "bulma(?:\\.min)?\\.css",
         {
@@ -1575,10 +1238,7 @@
           "version": 1
         }
       ],
-      "dom": [
-        ".hero.is-primary",
-        ".navbar-burger"
-      ],
+      "dom": [".hero.is-primary", ".navbar-burger"],
       "styleText": [
         {
           "pattern": "bulma v?([\\d]+\\.[\\d.]+)",
@@ -1588,9 +1248,7 @@
     },
     {
       "name": "Foundation",
-      "categories": [
-        "css"
-      ],
+      "categories": ["css"],
       "styleSrc": [
         "foundation(?:\\.min)?\\.css",
         {
@@ -1601,9 +1259,7 @@
     },
     {
       "name": "Materialize CSS",
-      "categories": [
-        "css"
-      ],
+      "categories": ["css"],
       "styleSrc": [
         "materialize(?:\\.min)?\\.css",
         {
@@ -1611,15 +1267,11 @@
           "version": 1
         }
       ],
-      "dom": [
-        ".waves-effect"
-      ]
+      "dom": [".waves-effect"]
     },
     {
       "name": "Semantic UI",
-      "categories": [
-        "css"
-      ],
+      "categories": ["css"],
       "styleSrc": [
         "semantic(?:\\.min)?\\.css",
         {
@@ -1630,9 +1282,7 @@
     },
     {
       "name": "UIkit",
-      "categories": [
-        "css"
-      ],
+      "categories": ["css"],
       "styleSrc": [
         "uikit(?:\\.min)?\\.css",
         {
@@ -1640,29 +1290,17 @@
           "version": 1
         }
       ],
-      "dom": [
-        "[uk-grid]",
-        ".uk-container"
-      ]
+      "dom": ["[uk-grid]", ".uk-container"]
     },
     {
       "name": "Pure.css",
-      "categories": [
-        "css"
-      ],
-      "styleSrc": [
-        "pure(?:\\.min)?\\.css"
-      ],
-      "dom": [
-        ".pure-g",
-        ".pure-button"
-      ]
+      "categories": ["css"],
+      "styleSrc": ["pure(?:\\.min)?\\.css"],
+      "dom": [".pure-g", ".pure-button"]
     },
     {
       "name": "Spectre.css",
-      "categories": [
-        "css"
-      ],
+      "categories": ["css"],
       "styleSrc": [
         "spectre(?:\\.min)?\\.css",
         {
@@ -1673,9 +1311,7 @@
     },
     {
       "name": "Tachyons",
-      "categories": [
-        "css"
-      ],
+      "categories": ["css"],
       "styleSrc": [
         {
           "pattern": "tachyons@([\\d]+\\.[\\d.]+)",
@@ -1685,22 +1321,13 @@
     },
     {
       "name": "daisyUI",
-      "categories": [
-        "css"
-      ],
-      "styleSrc": [
-        "daisyui"
-      ]
+      "categories": ["css"],
+      "styleSrc": ["daisyui"]
     },
     {
       "name": "MUI",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        "[class*=\"MuiButton\"]",
-        "[class*=\"MuiPaper\"]"
-      ],
+      "categories": ["ui"],
+      "dom": ["[class*=\"MuiButton\"]", "[class*=\"MuiPaper\"]"],
       "styleSrc": [
         "@mui",
         {
@@ -1711,13 +1338,8 @@
     },
     {
       "name": "Ant Design",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        "[class*=\"ant-btn\"]",
-        "[class*=\"ant-layout\"]"
-      ],
+      "categories": ["ui"],
+      "dom": ["[class*=\"ant-btn\"]", "[class*=\"ant-layout\"]"],
       "styleSrc": [
         "antd",
         {
@@ -1728,16 +1350,9 @@
     },
     {
       "name": "Ant Design Vue",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        "[class*=\"ant-btn\"]",
-        "[class*=\"ant-select-selector\"]"
-      ],
-      "requires": [
-        "Vue.js"
-      ],
+      "categories": ["ui"],
+      "dom": ["[class*=\"ant-btn\"]", "[class*=\"ant-select-selector\"]"],
+      "requires": ["Vue.js"],
       "styleSrc": [
         "ant-design-vue",
         {
@@ -1755,14 +1370,8 @@
     },
     {
       "name": "Element UI",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        ".el-form-item",
-        ".el-table__body",
-        ".el-menu-item"
-      ],
+      "categories": ["ui"],
+      "dom": [".el-form-item", ".el-table__body", ".el-menu-item"],
       "styleSrc": [
         "element-ui",
         "element\\.css",
@@ -1771,24 +1380,13 @@
           "version": 1
         }
       ],
-      "implies": [
-        "Vue.js"
-      ]
+      "implies": ["Vue.js"]
     },
     {
       "name": "Element Plus",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        ".el-form-item",
-        ".el-overlay",
-        ".el-table__body"
-      ],
-      "css": [
-        "--el-color-primary",
-        "--el-text-color-primary"
-      ],
+      "categories": ["ui"],
+      "dom": [".el-form-item", ".el-overlay", ".el-table__body"],
+      "css": ["--el-color-primary", "--el-text-color-primary"],
       "styleSrc": [
         "element-plus",
         {
@@ -1796,19 +1394,12 @@
           "version": 1
         }
       ],
-      "implies": [
-        "Vue.js"
-      ]
+      "implies": ["Vue.js"]
     },
     {
       "name": "Vuetify",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        ".v-application",
-        ".v-application--wrap"
-      ],
+      "categories": ["ui"],
+      "dom": [".v-application", ".v-application--wrap"],
       "scriptSrc": [
         "vuetify",
         {
@@ -1816,19 +1407,12 @@
           "version": 1
         }
       ],
-      "implies": [
-        "Vue.js"
-      ]
+      "implies": ["Vue.js"]
     },
     {
       "name": "Quasar",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        "[class*=\"q-btn\"]",
-        ".q-layout"
-      ],
+      "categories": ["ui"],
+      "dom": ["[class*=\"q-btn\"]", ".q-layout"],
       "scriptSrc": [
         "quasar",
         {
@@ -1836,39 +1420,23 @@
           "version": 1
         }
       ],
-      "implies": [
-        "Vue.js"
-      ]
+      "implies": ["Vue.js"]
     },
     {
       "name": "Chakra UI",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        "[class*=\"chakra-\"]"
-      ]
+      "categories": ["ui"],
+      "dom": ["[class*=\"chakra-\"]"]
     },
     {
       "name": "Naive UI",
-      "categories": [
-        "ui"
-      ],
-      "scriptSrc": [
-        "naive-ui"
-      ],
-      "implies": [
-        "Vue.js"
-      ]
+      "categories": ["ui"],
+      "scriptSrc": ["naive-ui"],
+      "implies": ["Vue.js"]
     },
     {
       "name": "Arco Design",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        "[class*=\"arco-btn\"]"
-      ],
+      "categories": ["ui"],
+      "dom": ["[class*=\"arco-btn\"]"],
       "styleSrc": [
         "arco",
         {
@@ -1876,28 +1444,17 @@
           "version": 1
         }
       ],
-      "implies": [
-        "Vue.js"
-      ]
+      "implies": ["Vue.js"]
     },
     {
       "name": "Semi UI",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        "[class*=\"semi-button\"]"
-      ],
-      "styleSrc": [
-        "semi-ui",
-        "@douyinfe/semi-ui"
-      ]
+      "categories": ["ui"],
+      "dom": ["[class*=\"semi-button\"]"],
+      "styleSrc": ["semi-ui", "@douyinfe/semi-ui"]
     },
     {
       "name": "TDesign",
-      "categories": [
-        "ui"
-      ],
+      "categories": ["ui"],
       "styleSrc": [
         "tdesign",
         {
@@ -1905,18 +1462,12 @@
           "version": 1
         }
       ],
-      "implies": [
-        "Vue.js"
-      ]
+      "implies": ["Vue.js"]
     },
     {
       "name": "Vant",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        "[class*=\"van-button\"]"
-      ],
+      "categories": ["ui"],
+      "dom": ["[class*=\"van-button\"]"],
       "styleSrc": [
         "vant",
         {
@@ -1924,27 +1475,17 @@
           "version": 1
         }
       ],
-      "implies": [
-        "Vue.js"
-      ]
+      "implies": ["Vue.js"]
     },
     {
       "name": "NutUI",
-      "categories": [
-        "ui"
-      ],
-      "dom": [
-        "[class*=\"nut-button\"]"
-      ],
-      "implies": [
-        "Vue.js"
-      ]
+      "categories": ["ui"],
+      "dom": ["[class*=\"nut-button\"]"],
+      "implies": ["Vue.js"]
     },
     {
       "name": "BootstrapVue",
-      "categories": [
-        "ui"
-      ],
+      "categories": ["ui"],
       "scriptSrc": [
         "bootstrap-vue",
         {
@@ -1952,16 +1493,11 @@
           "version": 1
         }
       ],
-      "implies": [
-        "Bootstrap",
-        "Vue.js"
-      ]
+      "implies": ["Bootstrap", "Vue.js"]
     },
     {
       "name": "PrimeVue",
-      "categories": [
-        "ui"
-      ],
+      "categories": ["ui"],
       "scriptSrc": [
         "primevue",
         {
@@ -1969,15 +1505,11 @@
           "version": 1
         }
       ],
-      "implies": [
-        "Vue.js"
-      ]
+      "implies": ["Vue.js"]
     },
     {
       "name": "PrimeReact",
-      "categories": [
-        "ui"
-      ],
+      "categories": ["ui"],
       "scriptSrc": [
         "primereact",
         {
@@ -1985,15 +1517,11 @@
           "version": 1
         }
       ],
-      "implies": [
-        "React"
-      ]
+      "implies": ["React"]
     },
     {
       "name": "Radix UI",
-      "categories": [
-        "ui"
-      ],
+      "categories": ["ui"],
       "scriptSrc": [
         "@radix-ui",
         {
@@ -2001,18 +1529,12 @@
           "version": 1
         }
       ],
-      "dom": [
-        "[style*=\"--radix-\"]",
-        "[data-radix-popper-content-wrapper]",
-        "[data-state][data-radix-collection-item]"
-      ],
+      "dom": ["[style*=\"--radix-\"]", "[data-radix-popper-content-wrapper]", "[data-state][data-radix-collection-item]"],
       "css": ["--radix-"]
     },
     {
       "name": "Headless UI",
-      "categories": [
-        "ui"
-      ],
+      "categories": ["ui"],
       "scriptSrc": [
         "@headlessui",
         {
@@ -2023,12 +1545,8 @@
     },
     {
       "name": "styled-components",
-      "categories": [
-        "css"
-      ],
-      "scripts": [
-        "styled-components"
-      ],
+      "categories": ["css"],
+      "scripts": ["styled-components"],
       "dom": [
         {
           "selector": "style[data-styled-version]",
@@ -2040,52 +1558,31 @@
           }
         }
       ],
-      "sources": [
-        "https://styled-components.com/docs",
-        "https://github.com/styled-components/styled-components"
-      ],
+      "sources": ["https://styled-components.com/docs", "https://github.com/styled-components/styled-components"],
       "evidence": {
         "author": "StackLens independent research",
         "created": "2026-12-06",
         "license": "public vendor documentation",
         "verification": "reviewed",
-        "positives": [
-          "<style data-styled-version=\"6.1.14\"> on target.com"
-        ],
-        "negatives": [
-          "a page that mentions the product name without its runtime signal"
-        ]
+        "positives": ["<style data-styled-version=\"6.1.14\"> on target.com"],
+        "negatives": ["a page that mentions the product name without its runtime signal"]
       }
     },
     {
       "name": "Emotion",
-      "categories": [
-        "css"
-      ],
-      "dom": [
-        "[data-emotion]"
-      ],
-      "scripts": [
-        "@emotion"
-      ]
+      "categories": ["css"],
+      "dom": ["[data-emotion]"],
+      "scripts": ["@emotion"]
     },
     {
       "name": "UnoCSS",
-      "categories": [
-        "css"
-      ],
-      "scripts": [
-        "unocss"
-      ],
-      "scriptSrc": [
-        "unocss"
-      ]
+      "categories": ["css"],
+      "scripts": ["unocss"],
+      "scriptSrc": ["unocss"]
     },
     {
       "name": "Font Awesome",
-      "categories": [
-        "icon"
-      ],
+      "categories": ["icon"],
       "styleSrc": [
         "font-?awesome",
         {
@@ -2093,11 +1590,7 @@
           "version": 1
         }
       ],
-      "dom": [
-        ".fa",
-        ".fas",
-        ".fa-solid"
-      ],
+      "dom": [".fa", ".fas", ".fa-solid"],
       "styleText": [
         {
           "pattern": "Font Awesome (?:Free )?([\\d]+\\.[\\d.]+)",
@@ -2107,23 +1600,13 @@
     },
     {
       "name": "Material Icons",
-      "categories": [
-        "icon"
-      ],
-      "styleSrc": [
-        "material[_-]icons",
-        "fonts\\.googleapis\\.com/icon"
-      ],
-      "dom": [
-        ".material-icons",
-        ".material-symbols-outlined"
-      ]
+      "categories": ["icon"],
+      "styleSrc": ["material[_-]icons", "fonts\\.googleapis\\.com/icon"],
+      "dom": [".material-icons", ".material-symbols-outlined"]
     },
     {
       "name": "Iconify",
-      "categories": [
-        "icon"
-      ],
+      "categories": ["icon"],
       "scriptSrc": [
         "iconify",
         {
@@ -2134,13 +1617,8 @@
     },
     {
       "name": "Vite",
-      "categories": [
-        "build"
-      ],
-      "scripts": [
-        "__vite__mapDeps",
-        "vite/modulepreload"
-      ],
+      "categories": ["build"],
+      "scripts": ["__vite__mapDeps", "vite/modulepreload"],
       "scriptSrc": [
         "/@vite/client",
         {
@@ -2151,15 +1629,8 @@
     },
     {
       "name": "webpack",
-      "categories": [
-        "build",
-        "module"
-      ],
-      "scripts": [
-        "webpackJsonp",
-        "webpackChunk",
-        "__webpack_require__"
-      ],
+      "categories": ["build", "module"],
+      "scripts": ["webpackJsonp", "webpackChunk", "__webpack_require__"],
       "scriptSrc": [
         "webpack(?:\\.runtime)?",
         {
@@ -2170,9 +1641,7 @@
     },
     {
       "name": "Core-js",
-      "categories": [
-        "js-library"
-      ],
+      "categories": ["js-library"],
       "js": {
         "__core-js_shared__": "",
         "__core-js_shared__.version": ""
@@ -2187,48 +1656,30 @@
     },
     {
       "name": "Rollup",
-      "categories": [
-        "build"
-      ],
-      "scripts": [
-        "rollupPlugin"
-      ]
+      "categories": ["build"],
+      "scripts": ["rollupPlugin"]
     },
     {
       "name": "Parcel",
-      "categories": [
-        "build"
-      ],
-      "scripts": [
-        "parcelRequire"
-      ],
+      "categories": ["build"],
+      "scripts": ["parcelRequire"],
       "js": {
         "parcelRequire": ""
       }
     },
     {
       "name": "esbuild",
-      "categories": [
-        "build"
-      ],
-      "scripts": [
-        "__esbuild"
-      ]
+      "categories": ["build"],
+      "scripts": ["__esbuild"]
     },
     {
       "name": "Rspack",
-      "categories": [
-        "build"
-      ],
-      "scripts": [
-        "__webpack_require__.rs"
-      ]
+      "categories": ["build"],
+      "scripts": ["__webpack_require__.rs"]
     },
     {
       "name": "RequireJS",
-      "categories": [
-        "module"
-      ],
+      "categories": ["module"],
       "js": {
         "requirejs.version": ""
       },
@@ -2239,15 +1690,11 @@
           "version": 1
         }
       ],
-      "dom": [
-        "script[data-main]"
-      ]
+      "dom": ["script[data-main]"]
     },
     {
       "name": "SystemJS",
-      "categories": [
-        "module"
-      ],
+      "categories": ["module"],
       "js": {
         "System": ""
       },
@@ -2261,53 +1708,35 @@
     },
     {
       "name": "Babel",
-      "categories": [
-        "build"
-      ],
-      "scripts": [
-        "__babel"
-      ]
+      "categories": ["build"],
+      "scripts": ["__babel"]
     },
     {
       "name": "AngularJS",
-      "categories": [
-        "framework"
-      ],
+      "categories": ["framework"],
       "js": {
         "angular.version.full": ""
       },
-      "scriptSrc": [
-        "angular(?:\\.min)?\\.js"
-      ],
+      "scriptSrc": ["angular(?:\\.min)?\\.js"],
       "scriptText": [
         {
           "pattern": "AngularJS v([\\d]+\\.[\\d.]+)",
           "version": 1
         }
       ],
-      "dom": [
-        "[ng-app]",
-        "[ng-controller]",
-        "[ng-model]"
-      ]
+      "dom": ["[ng-app]", "[ng-controller]", "[ng-model]"]
     },
     {
       "name": "Fork Awesome",
-      "categories": [
-        "icon"
-      ],
-      "styleSrc": [
-        "fork-awesome"
-      ],
+      "categories": ["icon"],
+      "styleSrc": ["fork-awesome"],
       "styleText": [
         {
           "pattern": "Fork Awesome ([\\d]+\\.[\\d.]+)",
           "version": 1
         }
       ],
-      "excludes": [
-        "Font Awesome"
-      ]
+      "excludes": ["Font Awesome"]
     }
   ]
 }

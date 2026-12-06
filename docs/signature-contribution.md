@@ -16,6 +16,7 @@
 6. **一次只改一项技术**，不重写整个文件，不动无关条目。
 7. **规则必须有至少一条强信号**：厂商专属域名、带命名空间的属性路径，或足够长的专有字符串。弱信号（短全局变量、通用路径）只能作为同一条目里的辅助信号，或用 `requires` 门控。
 8. **证据元数据要完整**：`sources` 至少两个 URL；`evidence` 记录 `author`、`created`、`license`、`verification`（`documented` / `observed` / `reviewed`），并尽量给出 `positives` 与 `negatives`。只有真实页面上核对过的规则才能标 `reviewed`。
+9. **提交前跑 `pnpm format`**。分片和代码用同一套 Prettier 规则（2 空格、200 列、双引号、LF），整个 `src/signatures/data` 已按该规则格式化过。不跑的话 `pnpm format:check` 会在 CI 或本地报错，而重新排版整个文件会盖掉真正的规则改动，让 review 无从看起。
 
 ## 可用证据通道
 

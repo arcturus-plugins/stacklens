@@ -286,11 +286,7 @@
         "created": "2026-12-06",
         "license": "public vendor documentation",
         "verification": "documented",
-        "positives": [
-          "Via: ...cloudfront.net (CloudFront)",
-          "X-Amz-Cf-Id",
-          "script served from a *.amazonaws.com S3 virtual-host URL"
-        ],
+        "positives": ["Via: ...cloudfront.net (CloudFront)", "X-Amz-Cf-Id", "script served from a *.amazonaws.com S3 virtual-host URL"],
         "negatives": ["a site hosted on AWS without any AWS edge header or S3 asset"]
       },
       "scriptSrc": ["[\\w.-]+\\.amazonaws\\.com"],
@@ -299,10 +295,7 @@
     {
       "name": "ServiceNow",
       "categories": ["low-code"],
-      "sources": [
-        "https://docs.servicenow.com/",
-        "https://developer.servicenow.com/"
-      ],
+      "sources": ["https://docs.servicenow.com/", "https://developer.servicenow.com/"],
       "evidence": {
         "author": "StackLens independent research",
         "created": "2026-12-06",

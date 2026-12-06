@@ -14,8 +14,3 @@ package-lock.json
 pnpm-lock.yaml
 yarn.lock
 .tmp
-
-# Bulk rule data, one technology per block. Prettier collapses the nested rule
-# arrays and rewrites ~4400 lines across the 17 shards, which would bury a real
-# rule change in formatting noise and break git blame on every entry.
-src/signatures/data

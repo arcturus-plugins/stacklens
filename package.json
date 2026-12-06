@@ -19,6 +19,7 @@
     "candidates": "node scripts/find-candidates.mjs",
     "updates": "node scripts/check-updates.mjs",
     "licenses": "node scripts/licenses.mjs",
+    "format": "prettier --write .",
     "format:check": "prettier --check .",
     "report": "node scripts/report.mjs",
     "verify": "node scripts/verify-live.mjs",
