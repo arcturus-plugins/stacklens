@@ -1,0 +1,27 @@
+# 基础格式
+semi: true
+singleQuote: false
+quoteProps: as-needed
+jsxSingleQuote: false
+
+# 缩进
+tabWidth: 2
+useTabs: false
+
+# 换行
+printWidth: 200
+endOfLine: lf
+
+# 逗号与括号
+trailingComma: all
+bracketSpacing: true
+bracketSameLine: false
+arrowParens: always
+
+# HTML / Vue
+htmlWhitespaceSensitivity: css
+vueIndentScriptAndStyle: false
+singleAttributePerLine: false
+
+# Markdown
+proseWrap: preserve

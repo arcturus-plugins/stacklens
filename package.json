@@ -1,0 +1,50 @@
+{
+  "name": "stacklens",
+  "private": true,
+  "version": "1.2.0",
+  "type": "module",
+  "description": "Website technology stack inspector.",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "wxt zip",
+    "zip:firefox": "wxt zip -b firefox",
+    "icons": "node scripts/make-icons.mjs",
+    "tech-icons": "node scripts/build-tech-icons.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "audit": "node scripts/audit-db.mjs && node scripts/check-signatures.mjs",
+    "candidates": "node scripts/find-candidates.mjs",
+    "updates": "node scripts/check-updates.mjs",
+    "licenses": "node scripts/licenses.mjs",
+    "format:check": "prettier --check .",
+    "report": "node scripts/report.mjs",
+    "verify": "node scripts/verify-live.mjs",
+    "audit:live": "node scripts/live-audit.mjs",
+    "audit:analyze": "node scripts/audit-analysis.mjs",
+    "audit:diagnose": "node scripts/diagnose-misses.mjs",
+    "audit:compare": "node scripts/audit-compare.mjs",
+    "probe:globals": "node scripts/probe-globals.mjs",
+    "snapshot:live": "node scripts/snapshot-live.mjs",
+    "bench": "node scripts/run-bench.mjs",
+    "postinstall": "wxt prepare",
+    "audit:merge": "node scripts/merge-audit.mjs"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^1.0.0",
+    "motion-v": "^2.13.0",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@wxt-dev/module-vue": "^1.0.3",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
+    "simple-icons": "^16.39.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "web-ext": "^10.9.0",
+    "wxt": "^0.21.5"
+  }
+}

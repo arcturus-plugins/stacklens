@@ -1,0 +1,17 @@
+node_modules
+dist
+build
+coverage
+.output
+.nuxt
+.next
+.vite
+.idea
+.vscode
+*.min.js
+*.min.css
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+.tmp
+src/signatures
