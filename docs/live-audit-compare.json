@@ -1,0 +1,653 @@
+{
+  "generatedAt": "2026-12-06T13:37:52.085Z",
+  "before": {
+    "valid": 116,
+    "slTotal": 1352,
+    "waTotal": 1530,
+    "slAvg": 11.655172413793103,
+    "waAvg": 13.189655172413794,
+    "slElapsedAvg": 1176.9655172413793
+  },
+  "after": {
+    "valid": 117,
+    "slTotal": 1513,
+    "waTotal": 1554,
+    "slAvg": 12.931623931623932,
+    "waAvg": 13.282051282051283,
+    "slElapsedAvg": 1294.179487179487
+  },
+  "sharedSites": 115,
+  "sharedDetections": {
+    "before": 1335,
+    "after": 1488
+  },
+  "fixed": [
+    {
+      "name": "HTTP/3",
+      "fixed": 24,
+      "broken": 0,
+      "added": 12,
+      "removed": 0
+    },
+    {
+      "name": "Amazon Web Services",
+      "fixed": 18,
+      "broken": 0,
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "name": "Sentry",
+      "fixed": 18,
+      "broken": 0,
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "name": "Tailwind CSS",
+      "fixed": 13,
+      "broken": 0,
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "name": "Google Analytics",
+      "fixed": 8,
+      "broken": 0,
+      "added": 5,
+      "removed": 1
+    },
+    {
+      "name": "LinkedIn Insight Tag",
+      "fixed": 3,
+      "broken": 0,
+      "added": 9,
+      "removed": 0
+    },
+    {
+      "name": "Envoy",
+      "fixed": 4,
+      "broken": 0,
+      "added": 4,
+      "removed": 0
+    },
+    {
+      "name": "React",
+      "fixed": 7,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "Boomerang",
+      "fixed": 8,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "GSAP",
+      "fixed": 7,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "Hammer.js",
+      "fixed": 8,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Amazon Advertising",
+      "fixed": 8,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Kaltura",
+      "fixed": 3,
+      "broken": 0,
+      "added": 4,
+      "removed": 0
+    },
+    {
+      "name": "Lucide",
+      "fixed": 5,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "VideoJS",
+      "fixed": 3,
+      "broken": 0,
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "name": "Tealium",
+      "fixed": 1,
+      "broken": 1,
+      "added": 2,
+      "removed": 1
+    },
+    {
+      "name": "Adobe Client Data Layer",
+      "fixed": 5,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Adobe Experience Platform Identity Service",
+      "fixed": 5,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Adobe Analytics",
+      "fixed": 3,
+      "broken": 0,
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "name": "Adobe Experience Platform Launch",
+      "fixed": 3,
+      "broken": 0,
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "name": "Swiper",
+      "fixed": 5,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "comScore",
+      "fixed": 4,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "React Router",
+      "fixed": 5,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Quora Pixel",
+      "fixed": 4,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "Alibaba Cloud CDN",
+      "fixed": 3,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "Akamai mPulse",
+      "fixed": 4,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "crypto-js",
+      "fixed": 4,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Adobe Target",
+      "fixed": 4,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Parse.ly",
+      "fixed": 4,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Shopify",
+      "fixed": 1,
+      "broken": 0,
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "name": "Plausible",
+      "fixed": 4,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Radix UI",
+      "fixed": 3,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "React Aria",
+      "fixed": 3,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "PerimeterX",
+      "fixed": 3,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Akamai Bot Manager",
+      "fixed": 3,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Prebid",
+      "fixed": 3,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Partytown",
+      "fixed": 2,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Alimama",
+      "fixed": 1,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "Kasada",
+      "fixed": 2,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Yoast SEO",
+      "fixed": 1,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "shadcn/ui",
+      "fixed": 1,
+      "broken": 0,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "Redux",
+      "fixed": 1,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "AOS",
+      "fixed": 1,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Select2",
+      "fixed": 1,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "Pinia",
+      "fixed": 1,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "mParticle",
+      "fixed": 1,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    },
+    {
+      "name": "parcel",
+      "fixed": 1,
+      "broken": 0,
+      "added": 0,
+      "removed": 0
+    }
+  ],
+  "removed": [
+    {
+      "name": "JSON-LD",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 57
+    },
+    {
+      "name": "Stencil",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 16
+    },
+    {
+      "name": "Google Analytics",
+      "fixed": 8,
+      "broken": 0,
+      "added": 5,
+      "removed": 1
+    },
+    {
+      "name": "Google AdSense",
+      "fixed": 0,
+      "broken": 0,
+      "added": 1,
+      "removed": 12
+    },
+    {
+      "name": "Vue.js",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 11
+    },
+    {
+      "name": "Inter",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 11
+    },
+    {
+      "name": "styled-components",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 10
+    },
+    {
+      "name": "Stimulus",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 8
+    },
+    {
+      "name": "Roboto",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 8
+    },
+    {
+      "name": "Element Plus",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 7
+    },
+    {
+      "name": "Element UI",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 6
+    },
+    {
+      "name": "Tealium",
+      "fixed": 1,
+      "broken": 1,
+      "added": 2,
+      "removed": 1
+    },
+    {
+      "name": "Tealium iQ",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 5
+    },
+    {
+      "name": "webpack",
+      "fixed": 0,
+      "broken": 0,
+      "added": 1,
+      "removed": 4
+    },
+    {
+      "name": "Vuetify",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 4
+    },
+    {
+      "name": "Segment",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 3
+    },
+    {
+      "name": "Google Identity",
+      "fixed": 0,
+      "broken": 0,
+      "added": 2,
+      "removed": 1
+    },
+    {
+      "name": "Core-js",
+      "fixed": 0,
+      "broken": 0,
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "name": "Google Tag Manager",
+      "fixed": 0,
+      "broken": 0,
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "name": "Meta Pixel",
+      "fixed": 0,
+      "broken": 0,
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "name": "YouTube",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "TrustArc",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "jQuery",
+      "fixed": 0,
+      "broken": 0,
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "name": "X Pixel",
+      "fixed": 0,
+      "broken": 0,
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "name": "Hugo",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "RSS",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "DPlayer",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "Emotion",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "Pardot",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "Bing UET",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "Module Federation",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "OneTrust",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "OpenSearch",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "Svelte",
+      "fixed": 0,
+      "broken": 0,
+      "added": 0,
+      "removed": 1
+    }
+  ],
+  "broken": [
+    {
+      "name": "Tealium",
+      "fixed": 1,
+      "broken": 1,
+      "added": 2,
+      "removed": 1
+    },
+    {
+      "name": "Segment",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 3
+    },
+    {
+      "name": "YouTube",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "TrustArc",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "Hugo",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "RSS",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 1
+    },
+    {
+      "name": "Vite",
+      "fixed": 0,
+      "broken": 1,
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "name": "Amazon S3",
+      "fixed": 0,
+      "broken": 1,
+      "added": 0,
+      "removed": 0
+    }
+  ]
+}
