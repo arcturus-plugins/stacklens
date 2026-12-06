@@ -1,0 +1,5317 @@
+{
+  "generatedAt": "2026-12-06T13:37:51.344Z",
+  "summary": {
+    "sites": 121,
+    "valid": 116,
+    "failed": 5,
+    "stacklensDetections": 1352,
+    "wappalyzerDetections": 1530,
+    "avgStacklensPerSite": 11.66,
+    "avgWappalyzerPerSite": 13.19,
+    "sharedTechnologies": 104,
+    "stacklensOnly": 121,
+    "wappalyzerOnly": 299,
+    "stacklensVersioned": 118,
+    "wappalyzerVersioned": 268
+  },
+  "waOnly": [
+    {
+      "name": "Open Graph",
+      "count": 81,
+      "sites": [
+        "https://www.amazon.com",
+        "https://www.walmart.com",
+        "https://www.target.com",
+        "https://www.nike.com",
+        "https://www.apple.com",
+        "https://www.samsung.com",
+        "https://www.shopify.com",
+        "https://www.magento.com",
+        "https://www.ibm.com",
+        "https://www.oracle.com",
+        "https://www.salesforce.com",
+        "https://www.sap.com",
+        "https://www.cisco.com",
+        "https://www.intel.com",
+        "https://www.dell.com",
+        "https://www.huawei.com",
+        "https://www.alibabagroup.com",
+        "https://www.tencent.com",
+        "https://www.lenovo.com",
+        "https://www.bbc.com",
+        "https://www.cnn.com",
+        "https://www.nytimes.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.theverge.com",
+        "https://www.qq.com",
+        "https://www.thepaper.cn",
+        "https://wordpress.org",
+        "https://ghost.org",
+        "https://www.joomla.org",
+        "https://substack.com",
+        "https://dev.to",
+        "https://www.halo.run",
+        "https://www.whitehouse.gov",
+        "https://www.usa.gov",
+        "https://european-union.europa.eu",
+        "https://www.un.org",
+        "https://www.beijing.gov.cn",
+        "https://www.notion.so",
+        "https://www.figma.com",
+        "https://www.airtable.com",
+        "https://stripe.com",
+        "https://www.intercom.com",
+        "https://www.hubspot.com",
+        "https://mailchimp.com",
+        "https://zoom.us",
+        "https://slack.com",
+        "https://www.atlassian.com",
+        "https://www.netlify.com",
+        "https://www.cloudflare.com",
+        "https://www.datadoghq.com",
+        "https://mixpanel.com",
+        "https://segment.com",
+        "https://www.coursera.org",
+        "https://www.edx.org",
+        "https://www.mit.edu",
+        "https://www.stanford.edu",
+        "https://www.codecademy.com",
+        "https://www.freecodecamp.org",
+        "https://www.zhihu.com",
+        "https://discourse.org",
+        "https://gitee.com",
+        "https://www.youtube.com",
+        "https://www.netflix.com",
+        "https://www.twitch.tv",
+        "https://www.spotify.com",
+        "https://www.youku.com",
+        "https://github.com",
+        "https://bitbucket.org",
+        "https://pypi.org",
+        "https://docs.python.org",
+        "https://nodejs.org",
+        "https://www.php.net",
+        "https://www.rust-lang.org",
+        "https://code.visualstudio.com",
+        "https://www.jetbrains.com",
+        "https://replit.com",
+        "https://codesandbox.io",
+        "https://aws.amazon.com",
+        "https://cloud.google.com",
+        "https://www.heroku.com"
+      ]
+    },
+    {
+      "name": "Priority Hints",
+      "count": 47,
+      "sites": [
+        "https://www.walmart.com",
+        "https://www.jd.com",
+        "https://www.samsung.com",
+        "https://www.shopify.com",
+        "https://www.magento.com",
+        "https://www.ibm.com",
+        "https://www.sap.com",
+        "https://www.dell.com",
+        "https://www.tencent.com",
+        "https://www.lenovo.com",
+        "https://www.nytimes.com",
+        "https://www.theguardian.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.theverge.com",
+        "https://www.163.com",
+        "https://www.sohu.com",
+        "https://wordpress.org",
+        "https://www.joomla.org",
+        "https://substack.com",
+        "https://www.halo.run",
+        "https://www.whitehouse.gov",
+        "https://www.notion.so",
+        "https://www.figma.com",
+        "https://www.airtable.com",
+        "https://stripe.com",
+        "https://www.intercom.com",
+        "https://www.hubspot.com",
+        "https://mailchimp.com",
+        "https://zoom.us",
+        "https://www.dropbox.com",
+        "https://www.atlassian.com",
+        "https://www.netlify.com",
+        "https://www.cloudflare.com",
+        "https://mixpanel.com",
+        "https://www.coursera.org",
+        "https://www.edx.org",
+        "https://www.stanford.edu",
+        "https://discourse.org",
+        "https://github.com",
+        "https://bitbucket.org",
+        "https://developer.mozilla.org",
+        "https://nodejs.org",
+        "https://www.jetbrains.com",
+        "https://codesandbox.io",
+        "https://cloud.google.com",
+        "https://www.heroku.com"
+      ]
+    },
+    {
+      "name": "HTTP/3",
+      "count": 25,
+      "sites": [
+        "https://www.amazon.com",
+        "https://www.etsy.com",
+        "https://www.bestbuy.com",
+        "https://www.samsung.com",
+        "https://www.shopify.com",
+        "https://www.magento.com",
+        "https://www.intel.com",
+        "https://www.dell.com",
+        "https://www.tencent.com",
+        "https://www.cnn.com",
+        "https://www.theguardian.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://medium.com",
+        "https://www.typecho.org",
+        "https://zoom.us",
+        "https://slack.com",
+        "https://www.dropbox.com",
+        "https://www.atlassian.com",
+        "https://www.cloudflare.com",
+        "https://www.freecodecamp.org",
+        "https://www.zhihu.com",
+        "https://discourse.org",
+        "https://www.v2ex.com",
+        "https://www.youtube.com"
+      ]
+    },
+    {
+      "name": "Amazon Web Services",
+      "count": 24,
+      "sites": [
+        "https://www.amazon.com",
+        "https://www.nike.com",
+        "https://www.dell.com",
+        "https://www.bbc.com",
+        "https://www.cnn.com",
+        "https://www.reuters.com",
+        "https://www.wired.com",
+        "https://www.theverge.com",
+        "https://substack.com",
+        "https://www.whitehouse.gov",
+        "https://www.usa.gov",
+        "https://european-union.europa.eu",
+        "https://www.un.org",
+        "https://www.notion.so",
+        "https://mailchimp.com",
+        "https://www.atlassian.com",
+        "https://www.datadoghq.com",
+        "https://segment.com",
+        "https://www.coursera.org",
+        "https://www.khanacademy.org",
+        "https://discourse.org",
+        "https://bitbucket.org",
+        "https://www.jetbrains.com",
+        "https://aws.amazon.com"
+      ]
+    },
+    {
+      "name": "Sentry",
+      "count": 18,
+      "sites": [
+        "https://www.salesforce.com",
+        "https://www.theverge.com",
+        "https://www.notion.so",
+        "https://www.figma.com",
+        "https://www.airtable.com",
+        "https://stripe.com",
+        "https://www.intercom.com",
+        "https://www.dropbox.com",
+        "https://www.atlassian.com",
+        "https://vercel.com",
+        "https://www.zhihu.com",
+        "https://gitee.com",
+        "https://www.spotify.com",
+        "https://gitlab.com",
+        "https://bitbucket.org",
+        "https://www.jetbrains.com",
+        "https://replit.com",
+        "https://www.digitalocean.com"
+      ]
+    },
+    {
+      "name": "DoubleClick Floodlight",
+      "count": 16,
+      "sites": [
+        "https://www.target.com",
+        "https://www.cnn.com",
+        "https://www.nytimes.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.theverge.com",
+        "https://www.notion.so",
+        "https://mailchimp.com",
+        "https://slack.com",
+        "https://www.netlify.com",
+        "https://www.datadoghq.com",
+        "https://mixpanel.com",
+        "https://segment.com",
+        "https://www.coursera.org",
+        "https://www.youtube.com",
+        "https://www.jetbrains.com"
+      ]
+    },
+    {
+      "name": "Cart Functionality",
+      "count": 14,
+      "sites": [
+        "https://www.amazon.com",
+        "https://www.walmart.com",
+        "https://www.target.com",
+        "https://www.jd.com",
+        "https://www.nike.com",
+        "https://www.apple.com",
+        "https://www.samsung.com",
+        "https://www.shopify.com",
+        "https://www.dell.com",
+        "https://www.lenovo.com",
+        "https://www.theguardian.com",
+        "https://www.sina.com.cn",
+        "https://stripe.com",
+        "https://zoom.us"
+      ]
+    },
+    {
+      "name": "React",
+      "count": 14,
+      "sites": [
+        "https://www.ebay.com",
+        "https://www.salesforce.com",
+        "https://www.alibabagroup.com",
+        "https://www.nytimes.com",
+        "https://substack.com",
+        "https://www.dropbox.com",
+        "https://www.atlassian.com",
+        "https://www.cloudflare.com",
+        "https://www.freecodecamp.org",
+        "https://www.twitch.tv",
+        "https://www.spotify.com",
+        "https://www.youku.com",
+        "https://github.com",
+        "https://www.jetbrains.com"
+      ]
+    },
+    {
+      "name": "Tailwind CSS",
+      "count": 13,
+      "sites": [
+        "https://www.shopify.com",
+        "https://www.theverge.com",
+        "https://ghost.org",
+        "https://www.notion.so",
+        "https://www.airtable.com",
+        "https://www.cloudflare.com",
+        "https://www.datadoghq.com",
+        "https://www.edx.org",
+        "https://www.stanford.edu",
+        "https://www.freecodecamp.org",
+        "https://www.reddit.com",
+        "https://nodejs.org",
+        "https://replit.com"
+      ]
+    },
+    {
+      "name": "Java",
+      "count": 11,
+      "sites": [
+        "https://www.samsung.com",
+        "https://www.ibm.com",
+        "https://www.oracle.com",
+        "https://www.sap.com",
+        "https://www.cisco.com",
+        "https://www.intel.com",
+        "https://www.lenovo.com",
+        "https://www.halo.run",
+        "https://www.atlassian.com",
+        "https://segment.com",
+        "https://aws.amazon.com"
+      ]
+    },
+    {
+      "name": "Amazon Advertising",
+      "count": 10,
+      "sites": [
+        "https://www.amazon.com",
+        "https://www.dell.com",
+        "https://www.bbc.com",
+        "https://www.nytimes.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.theverge.com",
+        "https://www.hubspot.com",
+        "https://www.twitch.tv",
+        "https://www.jetbrains.com"
+      ]
+    },
+    {
+      "name": "Turbopack",
+      "count": 10,
+      "sites": [
+        "https://www.bbc.com",
+        "https://www.theverge.com",
+        "https://www.notion.so",
+        "https://www.airtable.com",
+        "https://www.intercom.com",
+        "https://www.udemy.com",
+        "https://www.stanford.edu",
+        "https://gitee.com",
+        "https://nodejs.org",
+        "https://replit.com"
+      ]
+    },
+    {
+      "name": "Boomerang",
+      "count": 9,
+      "sites": [
+        "https://www.nike.com",
+        "https://www.samsung.com",
+        "https://www.oracle.com",
+        "https://www.salesforce.com",
+        "https://www.cisco.com",
+        "https://www.dell.com",
+        "https://www.lenovo.com",
+        "https://www.wired.com",
+        "https://mailchimp.com"
+      ]
+    },
+    {
+      "name": "Framer Motion",
+      "count": 9,
+      "sites": [
+        "https://www.salesforce.com",
+        "https://www.figma.com",
+        "https://www.airtable.com",
+        "https://www.intercom.com",
+        "https://www.cloudflare.com",
+        "https://mixpanel.com",
+        "https://www.stanford.edu",
+        "https://www.codecademy.com",
+        "https://replit.com"
+      ]
+    },
+    {
+      "name": "Akamai mPulse",
+      "count": 8,
+      "sites": [
+        "https://www.nike.com",
+        "https://www.samsung.com",
+        "https://www.oracle.com",
+        "https://www.salesforce.com",
+        "https://www.cisco.com",
+        "https://www.dell.com",
+        "https://www.lenovo.com",
+        "https://mailchimp.com"
+      ]
+    },
+    {
+      "name": "Google Analytics",
+      "count": 8,
+      "sites": [
+        "https://www.nike.com",
+        "https://www.shopify.com",
+        "https://www.salesforce.com",
+        "https://www.theverge.com",
+        "https://mailchimp.com",
+        "https://www.cloudflare.com",
+        "https://www.coursera.org",
+        "https://www.douban.com"
+      ]
+    },
+    {
+      "name": "Preact",
+      "count": 8,
+      "sites": [
+        "https://www.apple.com",
+        "https://www.shopify.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://wordpress.org",
+        "https://www.whitehouse.gov",
+        "https://www.hubspot.com",
+        "https://www.netlify.com"
+      ]
+    },
+    {
+      "name": "Hammer.js",
+      "count": 8,
+      "sites": [
+        "https://www.sap.com",
+        "https://www.huawei.com",
+        "https://www.163.com",
+        "https://www.qq.com",
+        "https://www.gov.cn",
+        "https://www.beijing.gov.cn",
+        "https://www.zhihu.com",
+        "https://www.youtube.com"
+      ]
+    },
+    {
+      "name": "GSAP",
+      "count": 7,
+      "sites": ["https://www.salesforce.com", "https://www.huawei.com", "https://www.tencent.com", "https://www.airtable.com", "https://zoom.us", "https://www.cloudflare.com", "https://github.com"]
+    },
+    {
+      "name": "Statsig",
+      "count": 7,
+      "sites": ["https://www.nytimes.com", "https://www.notion.so", "https://www.figma.com", "https://www.atlassian.com", "https://www.coursera.org", "https://bitbucket.org", "https://replit.com"]
+    },
+    {
+      "name": "Python",
+      "count": 7,
+      "sites": [
+        "https://www.notion.so",
+        "https://www.airtable.com",
+        "https://www.datadoghq.com",
+        "https://segment.com",
+        "https://www.reddit.com",
+        "https://www.jetbrains.com",
+        "https://aws.amazon.com"
+      ]
+    },
+    {
+      "name": "Adobe Experience Platform Identity Service",
+      "count": 6,
+      "sites": ["https://www.target.com", "https://www.oracle.com", "https://www.sap.com", "https://www.dell.com", "https://segment.com", "https://aws.amazon.com"]
+    },
+    {
+      "name": "Linkedin Insight Tag",
+      "count": 6,
+      "sites": ["https://www.intel.com", "https://zoom.us", "https://www.atlassian.com", "https://www.cloudflare.com", "https://www.edx.org", "https://bitbucket.org"]
+    },
+    {
+      "name": "PyScript",
+      "count": 6,
+      "sites": ["https://www.notion.so", "https://www.airtable.com", "https://www.datadoghq.com", "https://segment.com", "https://www.jetbrains.com", "https://aws.amazon.com"]
+    },
+    {
+      "name": "Adobe Client Data Layer",
+      "count": 5,
+      "sites": ["https://www.target.com", "https://www.ibm.com", "https://www.sap.com", "https://www.cisco.com", "https://www.lenovo.com"]
+    },
+    {
+      "name": "Radix UI",
+      "count": 5,
+      "sites": ["https://www.nike.com", "https://vercel.com", "https://www.cloudflare.com", "https://www.edx.org", "https://nodejs.org"]
+    },
+    {
+      "name": "Adobe Analytics",
+      "count": 5,
+      "sites": ["https://www.apple.com", "https://www.oracle.com", "https://www.sap.com", "https://www.dell.com", "https://aws.amazon.com"]
+    },
+    {
+      "name": "ServiceNow",
+      "count": 5,
+      "sites": ["https://www.apple.com", "https://www.oracle.com", "https://www.sap.com", "https://www.dell.com", "https://aws.amazon.com"]
+    },
+    {
+      "name": "Kaltura",
+      "count": 5,
+      "sites": ["https://www.ibm.com", "https://www.oracle.com", "https://www.bbc.com", "https://www.cnn.com", "https://www.un.org"]
+    },
+    {
+      "name": "Qualified",
+      "count": 5,
+      "sites": ["https://www.salesforce.com", "https://www.airtable.com", "https://mixpanel.com", "https://segment.com", "https://gitlab.com"]
+    },
+    {
+      "name": "Swiper",
+      "count": 5,
+      "sites": ["https://www.lenovo.com", "https://www.qq.com", "https://www.halo.run", "https://gitee.com", "https://www.youku.com"]
+    },
+    {
+      "name": "web-vitals",
+      "count": 5,
+      "sites": ["https://www.wired.com", "https://techcrunch.com", "https://www.163.com", "https://www.usa.gov", "https://mailchimp.com"]
+    },
+    {
+      "name": "React Router",
+      "count": 5,
+      "sites": ["https://substack.com", "https://www.twitch.tv", "https://www.spotify.com", "https://github.com", "https://www.jetbrains.com"]
+    },
+    {
+      "name": "Lucide",
+      "count": 5,
+      "sites": ["https://substack.com", "https://www.airtable.com", "https://www.cloudflare.com", "https://www.edx.org", "https://discourse.org"]
+    },
+    {
+      "name": "OpenAI Ads Measurement Pixel",
+      "count": 5,
+      "sites": ["https://www.notion.so", "https://mixpanel.com", "https://segment.com", "https://www.coursera.org", "https://www.jetbrains.com"]
+    },
+    {
+      "name": "VideoJS",
+      "count": 4,
+      "sites": ["https://www.amazon.com", "https://www.nike.com", "https://www.oracle.com", "https://www.lenovo.com"]
+    },
+    {
+      "name": "Envoy",
+      "count": 4,
+      "sites": ["https://www.ebay.com", "https://mailchimp.com", "https://slack.com", "https://www.youku.com"]
+    },
+    {
+      "name": "Akamai Bot Manager",
+      "count": 4,
+      "sites": ["https://www.walmart.com", "https://www.nike.com", "https://www.magento.com", "https://www.intel.com"]
+    },
+    {
+      "name": "Cloudflare",
+      "count": 4,
+      "sites": ["https://www.nike.com", "https://www.theverge.com", "https://www.datadoghq.com", "https://www.heroku.com"]
+    },
+    {
+      "name": "crypto-js",
+      "count": 4,
+      "sites": ["https://www.samsung.com", "https://www.qq.com", "https://www.datadoghq.com", "https://www.bilibili.com"]
+    },
+    {
+      "name": "Adobe Experience Platform Launch",
+      "count": 4,
+      "sites": ["https://www.magento.com", "https://www.sap.com", "https://www.intel.com", "https://www.cnn.com"]
+    },
+    {
+      "name": "Adobe Target",
+      "count": 4,
+      "sites": ["https://www.ibm.com", "https://www.dell.com", "https://www.lenovo.com", "https://segment.com"]
+    },
+    {
+      "name": "Google Tag Manager",
+      "count": 4,
+      "sites": ["https://www.bbc.com", "https://www.cnn.com", "https://www.halo.run", "https://vimeo.com"]
+    },
+    {
+      "name": "comScore",
+      "count": 4,
+      "sites": ["https://www.wired.com", "https://techcrunch.com", "https://www.theverge.com", "https://www.twitch.tv"]
+    },
+    {
+      "name": "Parse.ly",
+      "count": 4,
+      "sites": ["https://www.wired.com", "https://techcrunch.com", "https://www.whitehouse.gov", "https://www.heroku.com"]
+    },
+    {
+      "name": "Plausible",
+      "count": 4,
+      "sites": ["https://ghost.org", "https://discourse.org", "https://pypi.org", "https://docs.python.org"]
+    },
+    {
+      "name": "AngularJS",
+      "count": 4,
+      "sites": ["https://medium.com", "https://www.phpbb.com", "https://www.v2ex.com", "https://www.npmjs.com"]
+    },
+    {
+      "name": "Transcend",
+      "count": 4,
+      "sites": ["https://www.notion.so", "https://www.airtable.com", "https://www.datadoghq.com", "https://vimeo.com"]
+    },
+    {
+      "name": "Goober",
+      "count": 4,
+      "sites": ["https://www.hubspot.com", "https://www.netlify.com", "https://www.spotify.com", "https://codesandbox.io"]
+    },
+    {
+      "name": "Quora Pixel",
+      "count": 4,
+      "sites": ["https://www.datadoghq.com", "https://www.coursera.org", "https://www.codecademy.com", "https://www.jetbrains.com"]
+    },
+    {
+      "name": "Adobe Dynamic Media Classic",
+      "count": 3,
+      "sites": ["https://www.target.com", "https://www.intel.com", "https://www.lenovo.com"]
+    },
+    {
+      "name": "Alibaba Cloud CDN",
+      "count": 3,
+      "sites": ["https://www.aliexpress.com", "https://www.thepaper.cn", "https://www.youku.com"]
+    },
+    {
+      "name": "Brightcove",
+      "count": 3,
+      "sites": ["https://www.samsung.com", "https://www.dell.com", "https://www.intercom.com"]
+    },
+    {
+      "name": "Schema App",
+      "count": 3,
+      "sites": ["https://www.sap.com", "https://slack.com", "https://www.digitalocean.com"]
+    },
+    {
+      "name": "Bootstrap",
+      "count": 3,
+      "sites": ["https://www.dell.com", "https://www.joomla.org", "https://www.typecho.org"]
+    },
+    {
+      "name": "Integral Ad Science",
+      "count": 3,
+      "sites": ["https://www.bbc.com", "https://www.cnn.com", "https://www.wired.com"]
+    },
+    {
+      "name": "Font Awesome",
+      "count": 3,
+      "sites": ["https://www.bbc.com", "https://www.stanford.edu", "https://www.freecodecamp.org"]
+    },
+    {
+      "name": "Google Sign-in",
+      "count": 3,
+      "sites": ["https://www.cnn.com", "https://www.nytimes.com", "https://www.wired.com"]
+    },
+    {
+      "name": "Prebid",
+      "count": 3,
+      "sites": ["https://www.cnn.com", "https://www.nytimes.com", "https://www.wired.com"]
+    },
+    {
+      "name": "RSS",
+      "count": 3,
+      "sites": ["https://www.halo.run", "https://www.php.net", "https://code.visualstudio.com"]
+    },
+    {
+      "name": "Sanity",
+      "count": 3,
+      "sites": ["https://www.figma.com", "https://www.airtable.com", "https://www.intercom.com"]
+    },
+    {
+      "name": "Optimizely",
+      "count": 3,
+      "sites": ["https://zoom.us", "https://slack.com", "https://gitlab.com"]
+    },
+    {
+      "name": "Contentsquare",
+      "count": 3,
+      "sites": ["https://slack.com", "https://www.stanford.edu", "https://gitlab.com"]
+    },
+    {
+      "name": "Algolia",
+      "count": 3,
+      "sites": ["https://www.atlassian.com", "https://segment.com", "https://bitbucket.org"]
+    },
+    {
+      "name": "Amazon S3",
+      "count": 3,
+      "sites": ["https://www.atlassian.com", "https://bitbucket.org", "https://www.jetbrains.com"]
+    },
+    {
+      "name": "React Aria",
+      "count": 3,
+      "sites": ["https://www.codecademy.com", "https://www.spotify.com", "https://replit.com"]
+    },
+    {
+      "name": "Partytown",
+      "count": 2,
+      "sites": ["https://www.walmart.com", "https://www.halo.run"]
+    },
+    {
+      "name": "Yahoo Advertising",
+      "count": 2,
+      "sites": ["https://www.nike.com", "https://segment.com"]
+    },
+    {
+      "name": "Kasada",
+      "count": 2,
+      "sites": ["https://www.nike.com", "https://www.twitch.tv"]
+    },
+    {
+      "name": "Underscore.js",
+      "count": 2,
+      "sites": ["https://www.bestbuy.com", "https://www.sohu.com"]
+    },
+    {
+      "name": "ID5",
+      "count": 2,
+      "sites": ["https://www.ibm.com", "https://www.cnn.com"]
+    },
+    {
+      "name": "Eloqua",
+      "count": 2,
+      "sites": ["https://www.oracle.com", "https://www.dell.com"]
+    },
+    {
+      "name": "WordPress",
+      "count": 2,
+      "sites": ["https://www.salesforce.com", "https://www.theverge.com"]
+    },
+    {
+      "name": "MySQL",
+      "count": 2,
+      "sites": ["https://www.salesforce.com", "https://www.theverge.com"]
+    },
+    {
+      "name": "PHP",
+      "count": 2,
+      "sites": ["https://www.salesforce.com", "https://www.theverge.com"]
+    },
+    {
+      "name": "WordPress Multisite",
+      "count": 2,
+      "sites": ["https://www.salesforce.com", "https://www.theverge.com"]
+    },
+    {
+      "name": "Loadable-Components",
+      "count": 2,
+      "sites": ["https://www.sap.com", "https://www.alibabagroup.com"]
+    },
+    {
+      "name": "Animate.css",
+      "count": 2,
+      "sites": ["https://www.alibabagroup.com", "https://european-union.europa.eu"]
+    },
+    {
+      "name": "Yoast SEO",
+      "count": 2,
+      "sites": ["https://www.tencent.com", "https://techcrunch.com"]
+    },
+    {
+      "name": "Element UI",
+      "count": 2,
+      "sites": ["https://www.lenovo.com", "https://www.bilibili.com"]
+    },
+    {
+      "name": "Shopify",
+      "count": 2,
+      "sites": ["https://www.bbc.com", "https://www.stanford.edu"]
+    },
+    {
+      "name": "Piano",
+      "count": 2,
+      "sites": ["https://www.bbc.com", "https://www.cnn.com"]
+    },
+    {
+      "name": "Wunderkind",
+      "count": 2,
+      "sites": ["https://www.cnn.com", "https://www.wired.com"]
+    },
+    {
+      "name": "Rubicon Project",
+      "count": 2,
+      "sites": ["https://www.cnn.com", "https://www.nytimes.com"]
+    },
+    {
+      "name": "Permutive",
+      "count": 2,
+      "sites": ["https://www.cnn.com", "https://www.wired.com"]
+    },
+    {
+      "name": "Sailthru",
+      "count": 2,
+      "sites": ["https://www.wired.com", "https://techcrunch.com"]
+    },
+    {
+      "name": "Twitter Emoji (Twemoji)",
+      "count": 2,
+      "sites": ["https://techcrunch.com", "https://wordpress.org"]
+    },
+    {
+      "name": "DoubleClick for Publishers (DFP)",
+      "count": 2,
+      "sites": ["https://techcrunch.com", "https://www.theverge.com"]
+    },
+    {
+      "name": "Headless UI",
+      "count": 2,
+      "sites": ["https://www.theverge.com", "https://www.stanford.edu"]
+    },
+    {
+      "name": "Amazon ALB",
+      "count": 2,
+      "sites": ["https://www.theverge.com", "https://www.un.org"]
+    },
+    {
+      "name": "SWFObject",
+      "count": 2,
+      "sites": ["https://www.163.com", "https://www.sohu.com"]
+    },
+    {
+      "name": "Three.js",
+      "count": 2,
+      "sites": ["https://stripe.com", "https://github.com"]
+    },
+    {
+      "name": "Base UI",
+      "count": 2,
+      "sites": ["https://www.intercom.com", "https://vercel.com"]
+    },
+    {
+      "name": "Amazon Webstore",
+      "count": 2,
+      "sites": ["https://www.hubspot.com", "https://www.jetbrains.com"]
+    },
+    {
+      "name": "Impact",
+      "count": 2,
+      "sites": ["https://www.hubspot.com", "https://www.coursera.org"]
+    },
+    {
+      "name": "HubSpot Analytics",
+      "count": 2,
+      "sites": ["https://www.hubspot.com", "https://www.netlify.com"]
+    },
+    {
+      "name": "Azure",
+      "count": 2,
+      "sites": ["https://zoom.us", "https://code.visualstudio.com"]
+    },
+    {
+      "name": "Salesforce Marketing Cloud Account Engagement",
+      "count": 2,
+      "sites": ["https://slack.com", "https://vimeo.com"]
+    },
+    {
+      "name": "Demandbase",
+      "count": 2,
+      "sites": ["https://slack.com", "https://www.datadoghq.com"]
+    },
+    {
+      "name": "PayPal",
+      "count": 2,
+      "sites": ["https://www.dropbox.com", "https://cloud.google.com"]
+    },
+    {
+      "name": "Uniform Digital Experience",
+      "count": 2,
+      "sites": ["https://www.atlassian.com", "https://bitbucket.org"]
+    },
+    {
+      "name": "Sift",
+      "count": 2,
+      "sites": ["https://vercel.com", "https://segment.com"]
+    },
+    {
+      "name": "6sense",
+      "count": 2,
+      "sites": ["https://mixpanel.com", "https://segment.com"]
+    },
+    {
+      "name": "Adobe Experience Manager",
+      "count": 2,
+      "sites": ["https://segment.com", "https://aws.amazon.com"]
+    },
+    {
+      "name": "Prism",
+      "count": 2,
+      "sites": ["https://www.codecademy.com", "https://www.freecodecamp.org"]
+    },
+    {
+      "name": "Ruby",
+      "count": 2,
+      "sites": ["https://discourse.org", "https://gitlab.com"]
+    },
+    {
+      "name": "Google Cloud Load Balancing",
+      "count": 2,
+      "sites": ["https://developer.mozilla.org", "https://go.dev"]
+    },
+    {
+      "name": "Google Cloud",
+      "count": 2,
+      "sites": ["https://developer.mozilla.org", "https://go.dev"]
+    },
+    {
+      "name": "Google Cloud Trace",
+      "count": 2,
+      "sites": ["https://developer.mozilla.org", "https://go.dev"]
+    },
+    {
+      "name": "jQuery",
+      "count": 1,
+      "sites": ["https://www.amazon.com"]
+    },
+    {
+      "name": "DoubleVerify",
+      "count": 1,
+      "sites": ["https://www.target.com"]
+    },
+    {
+      "name": "Pushly",
+      "count": 1,
+      "sites": ["https://www.target.com"]
+    },
+    {
+      "name": "Medallia",
+      "count": 1,
+      "sites": ["https://www.target.com"]
+    },
+    {
+      "name": "Attentive",
+      "count": 1,
+      "sites": ["https://www.target.com"]
+    },
+    {
+      "name": "Alibaba Cloud Verification Code",
+      "count": 1,
+      "sites": ["https://www.aliexpress.com"]
+    },
+    {
+      "name": "Alimama",
+      "count": 1,
+      "sites": ["https://www.aliexpress.com"]
+    },
+    {
+      "name": "Google Ads",
+      "count": 1,
+      "sites": ["https://www.nike.com"]
+    },
+    {
+      "name": "cdnjs",
+      "count": 1,
+      "sites": ["https://www.nike.com"]
+    },
+    {
+      "name": "Google Ads Conversion Tracking",
+      "count": 1,
+      "sites": ["https://www.nike.com"]
+    },
+    {
+      "name": "Apple MapKit JS",
+      "count": 1,
+      "sites": ["https://www.apple.com"]
+    },
+    {
+      "name": "Redux",
+      "count": 1,
+      "sites": ["https://www.bestbuy.com"]
+    },
+    {
+      "name": "Beusable",
+      "count": 1,
+      "sites": ["https://www.samsung.com"]
+    },
+    {
+      "name": "IBM Carbon Design System",
+      "count": 1,
+      "sites": ["https://www.ibm.com"]
+    },
+    {
+      "name": "Oracle WebLogic Server",
+      "count": 1,
+      "sites": ["https://www.oracle.com"]
+    },
+    {
+      "name": "Oracle Dynamic Monitoring Service",
+      "count": 1,
+      "sites": ["https://www.oracle.com"]
+    },
+    {
+      "name": "Contentful",
+      "count": 1,
+      "sites": ["https://www.salesforce.com"]
+    },
+    {
+      "name": "Salesforce Experience Cloud",
+      "count": 1,
+      "sites": ["https://www.salesforce.com"]
+    },
+    {
+      "name": "Bitmovin",
+      "count": 1,
+      "sites": ["https://www.salesforce.com"]
+    },
+    {
+      "name": "Salesforce Audience Studio",
+      "count": 1,
+      "sites": ["https://www.salesforce.com"]
+    },
+    {
+      "name": "Google Font API",
+      "count": 1,
+      "sites": ["https://www.salesforce.com"]
+    },
+    {
+      "name": "Handlebars",
+      "count": 1,
+      "sites": ["https://www.sap.com"]
+    },
+    {
+      "name": "AOS",
+      "count": 1,
+      "sites": ["https://www.cisco.com"]
+    },
+    {
+      "name": "Oracle Infinity",
+      "count": 1,
+      "sites": ["https://www.dell.com"]
+    },
+    {
+      "name": "Qualtrics",
+      "count": 1,
+      "sites": ["https://www.dell.com"]
+    },
+    {
+      "name": "Microsoft ASP.NET",
+      "count": 1,
+      "sites": ["https://www.huawei.com"]
+    },
+    {
+      "name": "Tealium",
+      "count": 1,
+      "sites": ["https://www.huawei.com"]
+    },
+    {
+      "name": "Select2",
+      "count": 1,
+      "sites": ["https://www.tencent.com"]
+    },
+    {
+      "name": "Pinia",
+      "count": 1,
+      "sites": ["https://www.lenovo.com"]
+    },
+    {
+      "name": "Nagich",
+      "count": 1,
+      "sites": ["https://www.lenovo.com"]
+    },
+    {
+      "name": "Adform",
+      "count": 1,
+      "sites": ["https://www.lenovo.com"]
+    },
+    {
+      "name": "CrownPeak Universal Consent Platform",
+      "count": 1,
+      "sites": ["https://www.lenovo.com"]
+    },
+    {
+      "name": "CUE",
+      "count": 1,
+      "sites": ["https://www.bbc.com"]
+    },
+    {
+      "name": "Fourthwall",
+      "count": 1,
+      "sites": ["https://www.bbc.com"]
+    },
+    {
+      "name": "AdRoll",
+      "count": 1,
+      "sites": ["https://www.bbc.com"]
+    },
+    {
+      "name": "Cxense",
+      "count": 1,
+      "sites": ["https://www.bbc.com"]
+    },
+    {
+      "name": "mParticle",
+      "count": 1,
+      "sites": ["https://www.bbc.com"]
+    },
+    {
+      "name": "AppNexus",
+      "count": 1,
+      "sites": ["https://www.cnn.com"]
+    },
+    {
+      "name": "PubSubJS",
+      "count": 1,
+      "sites": ["https://www.cnn.com"]
+    },
+    {
+      "name": "Nativo",
+      "count": 1,
+      "sites": ["https://www.cnn.com"]
+    },
+    {
+      "name": "Chartbeat",
+      "count": 1,
+      "sites": ["https://www.cnn.com"]
+    },
+    {
+      "name": "Quantcast Measure",
+      "count": 1,
+      "sites": ["https://www.cnn.com"]
+    },
+    {
+      "name": "Google Pay",
+      "count": 1,
+      "sites": ["https://www.nytimes.com"]
+    },
+    {
+      "name": "Iterate",
+      "count": 1,
+      "sites": ["https://www.nytimes.com"]
+    },
+    {
+      "name": "PubMatic",
+      "count": 1,
+      "sites": ["https://www.nytimes.com"]
+    },
+    {
+      "name": "TripleLift",
+      "count": 1,
+      "sites": ["https://www.nytimes.com"]
+    },
+    {
+      "name": "Index Exchange",
+      "count": 1,
+      "sites": ["https://www.nytimes.com"]
+    },
+    {
+      "name": "Media.net",
+      "count": 1,
+      "sites": ["https://www.nytimes.com"]
+    },
+    {
+      "name": "Adjust",
+      "count": 1,
+      "sites": ["https://www.theguardian.com"]
+    },
+    {
+      "name": "Polyfill",
+      "count": 1,
+      "sites": ["https://www.theguardian.com"]
+    },
+    {
+      "name": "Firework",
+      "count": 1,
+      "sites": ["https://www.wired.com"]
+    },
+    {
+      "name": "theTradeDesk",
+      "count": 1,
+      "sites": ["https://www.wired.com"]
+    },
+    {
+      "name": "Treasure Data",
+      "count": 1,
+      "sites": ["https://www.wired.com"]
+    },
+    {
+      "name": "Skimlinks",
+      "count": 1,
+      "sites": ["https://www.wired.com"]
+    },
+    {
+      "name": "Rokt",
+      "count": 1,
+      "sites": ["https://www.wired.com"]
+    },
+    {
+      "name": "Gladly",
+      "count": 1,
+      "sites": ["https://www.wired.com"]
+    },
+    {
+      "name": "SWC",
+      "count": 1,
+      "sites": ["https://www.wired.com"]
+    },
+    {
+      "name": "parcel",
+      "count": 1,
+      "sites": ["https://www.wired.com"]
+    },
+    {
+      "name": "WordPress VIP",
+      "count": 1,
+      "sites": ["https://techcrunch.com"]
+    },
+    {
+      "name": "PerimeterX",
+      "count": 1,
+      "sites": ["https://techcrunch.com"]
+    },
+    {
+      "name": "ip-api",
+      "count": 1,
+      "sites": ["https://techcrunch.com"]
+    },
+    {
+      "name": "LiveIntent",
+      "count": 1,
+      "sites": ["https://techcrunch.com"]
+    },
+    {
+      "name": "Bidmatic",
+      "count": 1,
+      "sites": ["https://techcrunch.com"]
+    },
+    {
+      "name": "HubSpot",
+      "count": 1,
+      "sites": ["https://techcrunch.com"]
+    },
+    {
+      "name": "Admiral",
+      "count": 1,
+      "sites": ["https://techcrunch.com"]
+    },
+    {
+      "name": "Vox Media",
+      "count": 1,
+      "sites": ["https://www.theverge.com"]
+    },
+    {
+      "name": "Concert",
+      "count": 1,
+      "sites": ["https://www.theverge.com"]
+    },
+    {
+      "name": "MobX",
+      "count": 1,
+      "sites": ["https://www.theverge.com"]
+    },
+    {
+      "name": "33Across",
+      "count": 1,
+      "sites": ["https://www.theverge.com"]
+    },
+    {
+      "name": "AMP",
+      "count": 1,
+      "sites": ["https://www.163.com"]
+    },
+    {
+      "name": "reCAPTCHA",
+      "count": 1,
+      "sites": ["https://www.163.com"]
+    },
+    {
+      "name": "LottieFiles",
+      "count": 1,
+      "sites": ["https://www.qq.com"]
+    },
+    {
+      "name": "Taboola",
+      "count": 1,
+      "sites": ["https://www.sohu.com"]
+    },
+    {
+      "name": "ClientJS",
+      "count": 1,
+      "sites": ["https://www.sohu.com"]
+    },
+    {
+      "name": "Gutenberg",
+      "count": 1,
+      "sites": ["https://wordpress.org"]
+    },
+    {
+      "name": "FirstPromoter",
+      "count": 1,
+      "sites": ["https://ghost.org"]
+    },
+    {
+      "name": "Awesomplete",
+      "count": 1,
+      "sites": ["https://www.joomla.org"]
+    },
+    {
+      "name": "LiteSpeed",
+      "count": 1,
+      "sites": ["https://www.joomla.org"]
+    },
+    {
+      "name": "Pingdom RUM",
+      "count": 1,
+      "sites": ["https://www.joomla.org"]
+    },
+    {
+      "name": "hCaptcha",
+      "count": 1,
+      "sites": ["https://www.joomla.org"]
+    },
+    {
+      "name": "Node.js",
+      "count": 1,
+      "sites": ["https://medium.com"]
+    },
+    {
+      "name": "RxJS",
+      "count": 1,
+      "sites": ["https://substack.com"]
+    },
+    {
+      "name": "Honeybadger",
+      "count": 1,
+      "sites": ["https://dev.to"]
+    },
+    {
+      "name": "InstantClick",
+      "count": 1,
+      "sites": ["https://dev.to"]
+    },
+    {
+      "name": "Ahoy",
+      "count": 1,
+      "sites": ["https://dev.to"]
+    },
+    {
+      "name": "Halo",
+      "count": 1,
+      "sites": ["https://www.halo.run"]
+    },
+    {
+      "name": "UnoCSS",
+      "count": 1,
+      "sites": ["https://www.halo.run"]
+    },
+    {
+      "name": "Caddy",
+      "count": 1,
+      "sites": ["https://www.halo.run"]
+    },
+    {
+      "name": "MingCute",
+      "count": 1,
+      "sites": ["https://www.halo.run"]
+    },
+    {
+      "name": "Rybbit",
+      "count": 1,
+      "sites": ["https://www.halo.run"]
+    },
+    {
+      "name": "EdgeOne",
+      "count": 1,
+      "sites": ["https://www.halo.run"]
+    },
+    {
+      "name": "USWDS",
+      "count": 1,
+      "sites": ["https://www.usa.gov"]
+    },
+    {
+      "name": "Siteimprove",
+      "count": 1,
+      "sites": ["https://www.usa.gov"]
+    },
+    {
+      "name": "Drupal Multisite",
+      "count": 1,
+      "sites": ["https://www.un.org"]
+    },
+    {
+      "name": "jQuery CDN",
+      "count": 1,
+      "sites": ["https://www.un.org"]
+    },
+    {
+      "name": "Naver Analytics",
+      "count": 1,
+      "sites": ["https://www.notion.so"]
+    },
+    {
+      "name": "Airtable",
+      "count": 1,
+      "sites": ["https://www.airtable.com"]
+    },
+    {
+      "name": "HubSpot CMS Hub",
+      "count": 1,
+      "sites": ["https://www.hubspot.com"]
+    },
+    {
+      "name": "Podsights",
+      "count": 1,
+      "sites": ["https://www.hubspot.com"]
+    },
+    {
+      "name": "Innovid Advertising Measurement",
+      "count": 1,
+      "sites": ["https://www.hubspot.com"]
+    },
+    {
+      "name": "HubSpot Cookie Policy Banner",
+      "count": 1,
+      "sites": ["https://www.hubspot.com"]
+    },
+    {
+      "name": "Intellimize",
+      "count": 1,
+      "sites": ["https://www.hubspot.com"]
+    },
+    {
+      "name": "HubSpot Chat",
+      "count": 1,
+      "sites": ["https://www.hubspot.com"]
+    },
+    {
+      "name": "Microsoft Advertising",
+      "count": 1,
+      "sites": ["https://mailchimp.com"]
+    },
+    {
+      "name": "BugSnag",
+      "count": 1,
+      "sites": ["https://mailchimp.com"]
+    },
+    {
+      "name": "TechTarget",
+      "count": 1,
+      "sites": ["https://slack.com"]
+    },
+    {
+      "name": "Salesforce",
+      "count": 1,
+      "sites": ["https://slack.com"]
+    },
+    {
+      "name": "Clearbit Reveal",
+      "count": 1,
+      "sites": ["https://slack.com"]
+    },
+    {
+      "name": "Lenis",
+      "count": 1,
+      "sites": ["https://www.dropbox.com"]
+    },
+    {
+      "name": "Atlassian Jira",
+      "count": 1,
+      "sites": ["https://www.atlassian.com"]
+    },
+    {
+      "name": "Rudderstack",
+      "count": 1,
+      "sites": ["https://vercel.com"]
+    },
+    {
+      "name": "Vercel Analytics",
+      "count": 1,
+      "sites": ["https://vercel.com"]
+    },
+    {
+      "name": "Amplitude",
+      "count": 1,
+      "sites": ["https://www.netlify.com"]
+    },
+    {
+      "name": "PartnerStack",
+      "count": 1,
+      "sites": ["https://www.netlify.com"]
+    },
+    {
+      "name": "Cloudflare Zaraz",
+      "count": 1,
+      "sites": ["https://www.cloudflare.com"]
+    },
+    {
+      "name": "Typesense",
+      "count": 1,
+      "sites": ["https://www.datadoghq.com"]
+    },
+    {
+      "name": "AdRoll CMP System",
+      "count": 1,
+      "sites": ["https://www.datadoghq.com"]
+    },
+    {
+      "name": "Signals",
+      "count": 1,
+      "sites": ["https://www.datadoghq.com"]
+    },
+    {
+      "name": "Blotout EdgeTag",
+      "count": 1,
+      "sites": ["https://www.datadoghq.com"]
+    },
+    {
+      "name": "CaliberMind",
+      "count": 1,
+      "sites": ["https://www.datadoghq.com"]
+    },
+    {
+      "name": "Framer Sites",
+      "count": 1,
+      "sites": ["https://mixpanel.com"]
+    },
+    {
+      "name": "Onsen UI",
+      "count": 1,
+      "sites": ["https://mixpanel.com"]
+    },
+    {
+      "name": "ZURB Foundation",
+      "count": 1,
+      "sites": ["https://segment.com"]
+    },
+    {
+      "name": "VWO",
+      "count": 1,
+      "sites": ["https://segment.com"]
+    },
+    {
+      "name": "Salesloft",
+      "count": 1,
+      "sites": ["https://segment.com"]
+    },
+    {
+      "name": "StackAdapt",
+      "count": 1,
+      "sites": ["https://segment.com"]
+    },
+    {
+      "name": "Silktide",
+      "count": 1,
+      "sites": ["https://segment.com"]
+    },
+    {
+      "name": "TypeScript",
+      "count": 1,
+      "sites": ["https://www.coursera.org"]
+    },
+    {
+      "name": "GraphQL",
+      "count": 1,
+      "sites": ["https://www.coursera.org"]
+    },
+    {
+      "name": "JSS",
+      "count": 1,
+      "sites": ["https://www.coursera.org"]
+    },
+    {
+      "name": "Apollo",
+      "count": 1,
+      "sites": ["https://www.coursera.org"]
+    },
+    {
+      "name": "shadcn/ui",
+      "count": 1,
+      "sites": ["https://www.edx.org"]
+    },
+    {
+      "name": "Plyr",
+      "count": 1,
+      "sites": ["https://www.edx.org"]
+    },
+    {
+      "name": "UpSellit",
+      "count": 1,
+      "sites": ["https://www.udemy.com"]
+    },
+    {
+      "name": "Clever",
+      "count": 1,
+      "sites": ["https://www.khanacademy.org"]
+    },
+    {
+      "name": "Babel",
+      "count": 1,
+      "sites": ["https://www.mit.edu"]
+    },
+    {
+      "name": "Storyblok",
+      "count": 1,
+      "sites": ["https://www.stanford.edu"]
+    },
+    {
+      "name": "Zone.js",
+      "count": 1,
+      "sites": ["https://www.codecademy.com"]
+    },
+    {
+      "name": "Sprig",
+      "count": 1,
+      "sites": ["https://www.codecademy.com"]
+    },
+    {
+      "name": "Pepperjam",
+      "count": 1,
+      "sites": ["https://www.codecademy.com"]
+    },
+    {
+      "name": "Monaco Editor",
+      "count": 1,
+      "sites": ["https://www.freecodecamp.org"]
+    },
+    {
+      "name": "React Native for Web",
+      "count": 1,
+      "sites": ["https://www.zhihu.com"]
+    },
+    {
+      "name": "Matomo Analytics",
+      "count": 1,
+      "sites": ["https://www.douban.com"]
+    },
+    {
+      "name": "Douban",
+      "count": 1,
+      "sites": ["https://www.douban.com"]
+    },
+    {
+      "name": "Reddit",
+      "count": 1,
+      "sites": ["https://www.reddit.com"]
+    },
+    {
+      "name": "X-Clacks-Overhead",
+      "count": 1,
+      "sites": ["https://stackoverflow.com"]
+    },
+    {
+      "name": "Ahrefs",
+      "count": 1,
+      "sites": ["https://discourse.org"]
+    },
+    {
+      "name": "YouTube",
+      "count": 1,
+      "sites": ["https://www.youtube.com"]
+    },
+    {
+      "name": "XRegExp",
+      "count": 1,
+      "sites": ["https://www.youtube.com"]
+    },
+    {
+      "name": "Jscrambler",
+      "count": 1,
+      "sites": ["https://www.netflix.com"]
+    },
+    {
+      "name": "Zipkin",
+      "count": 1,
+      "sites": ["https://www.netflix.com"]
+    },
+    {
+      "name": "Spotify Widgets",
+      "count": 1,
+      "sites": ["https://www.spotify.com"]
+    },
+    {
+      "name": "Snap Pixel",
+      "count": 1,
+      "sites": ["https://www.spotify.com"]
+    },
+    {
+      "name": "Spotify Web API",
+      "count": 1,
+      "sites": ["https://www.spotify.com"]
+    },
+    {
+      "name": "Alibaba Cloud Object Storage Service",
+      "count": 1,
+      "sites": ["https://www.iqiyi.com"]
+    },
+    {
+      "name": "FingerprintJS",
+      "count": 1,
+      "sites": ["https://www.iqiyi.com"]
+    },
+    {
+      "name": "Tanx",
+      "count": 1,
+      "sites": ["https://www.youku.com"]
+    },
+    {
+      "name": "Elfsight",
+      "count": 1,
+      "sites": ["https://vimeo.com"]
+    },
+    {
+      "name": "GitLab",
+      "count": 1,
+      "sites": ["https://gitlab.com"]
+    },
+    {
+      "name": "Ruby on Rails",
+      "count": 1,
+      "sites": ["https://gitlab.com"]
+    },
+    {
+      "name": "Dreamdata",
+      "count": 1,
+      "sites": ["https://gitlab.com"]
+    },
+    {
+      "name": "EthicalAds",
+      "count": 1,
+      "sites": ["https://pypi.org"]
+    },
+    {
+      "name": "Sphinx",
+      "count": 1,
+      "sites": ["https://docs.python.org"]
+    },
+    {
+      "name": "Pygments",
+      "count": 1,
+      "sites": ["https://docs.python.org"]
+    },
+    {
+      "name": "Bunny",
+      "count": 1,
+      "sites": ["https://www.php.net"]
+    },
+    {
+      "name": "Highlight.js",
+      "count": 1,
+      "sites": ["https://www.rust-lang.org"]
+    },
+    {
+      "name": "Azure Monitor",
+      "count": 1,
+      "sites": ["https://code.visualstudio.com"]
+    },
+    {
+      "name": "Datadog",
+      "count": 1,
+      "sites": ["https://replit.com"]
+    },
+    {
+      "name": "JazzHR",
+      "count": 1,
+      "sites": ["https://replit.com"]
+    },
+    {
+      "name": "Stitches",
+      "count": 1,
+      "sites": ["https://codesandbox.io"]
+    },
+    {
+      "name": "Snowplow Analytics",
+      "count": 1,
+      "sites": ["https://aws.amazon.com"]
+    },
+    {
+      "name": "Closure Library",
+      "count": 1,
+      "sites": ["https://cloud.google.com"]
+    },
+    {
+      "name": "Pocus",
+      "count": 1,
+      "sites": ["https://www.digitalocean.com"]
+    },
+    {
+      "name": "Masonry",
+      "count": 1,
+      "sites": ["https://www.heroku.com"]
+    }
+  ],
+  "slOnly": [
+    {
+      "name": "HTTP/2",
+      "count": 106,
+      "sites": [
+        "https://www.amazon.com",
+        "https://www.ebay.com",
+        "https://www.walmart.com",
+        "https://www.target.com",
+        "https://www.etsy.com",
+        "https://www.aliexpress.com",
+        "https://www.nike.com",
+        "https://www.apple.com",
+        "https://www.bestbuy.com",
+        "https://www.samsung.com",
+        "https://www.shopify.com",
+        "https://www.magento.com",
+        "https://www.ibm.com",
+        "https://www.oracle.com",
+        "https://www.salesforce.com",
+        "https://www.sap.com",
+        "https://www.cisco.com",
+        "https://www.intel.com",
+        "https://www.dell.com",
+        "https://www.alibabagroup.com",
+        "https://www.tencent.com",
+        "https://www.lenovo.com",
+        "https://www.bbc.com",
+        "https://www.cnn.com",
+        "https://www.nytimes.com",
+        "https://www.theguardian.com",
+        "https://www.reuters.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.theverge.com",
+        "https://www.sina.com.cn",
+        "https://www.163.com",
+        "https://www.thepaper.cn",
+        "https://wordpress.org",
+        "https://www.drupal.org",
+        "https://ghost.org",
+        "https://www.joomla.org",
+        "https://medium.com",
+        "https://substack.com",
+        "https://dev.to",
+        "https://www.typecho.org",
+        "https://www.halo.run",
+        "https://www.phpbb.com",
+        "https://www.whitehouse.gov",
+        "https://www.usa.gov",
+        "https://european-union.europa.eu",
+        "https://www.un.org",
+        "https://www.notion.so",
+        "https://www.figma.com",
+        "https://www.airtable.com",
+        "https://stripe.com",
+        "https://www.intercom.com",
+        "https://www.hubspot.com",
+        "https://mailchimp.com",
+        "https://zoom.us",
+        "https://slack.com",
+        "https://www.dropbox.com",
+        "https://www.atlassian.com",
+        "https://vercel.com",
+        "https://www.netlify.com",
+        "https://www.cloudflare.com",
+        "https://www.datadoghq.com",
+        "https://mixpanel.com",
+        "https://segment.com",
+        "https://www.coursera.org",
+        "https://www.edx.org",
+        "https://www.udemy.com",
+        "https://www.khanacademy.org",
+        "https://www.tsinghua.edu.cn",
+        "https://www.stanford.edu",
+        "https://www.codecademy.com",
+        "https://www.freecodecamp.org",
+        "https://www.zhihu.com",
+        "https://www.douban.com",
+        "https://www.reddit.com",
+        "https://news.ycombinator.com",
+        "https://stackoverflow.com",
+        "https://discourse.org",
+        "https://www.v2ex.com",
+        "https://www.youtube.com",
+        "https://www.bilibili.com",
+        "https://www.netflix.com",
+        "https://www.twitch.tv",
+        "https://www.spotify.com",
+        "https://www.iqiyi.com",
+        "https://www.youku.com",
+        "https://vimeo.com",
+        "https://github.com",
+        "https://gitlab.com",
+        "https://bitbucket.org",
+        "https://www.npmjs.com",
+        "https://pypi.org",
+        "https://developer.mozilla.org",
+        "https://docs.python.org",
+        "https://nodejs.org",
+        "https://www.php.net",
+        "https://go.dev",
+        "https://www.rust-lang.org",
+        "https://code.visualstudio.com",
+        "https://www.jetbrains.com",
+        "https://replit.com",
+        "https://codesandbox.io",
+        "https://aws.amazon.com",
+        "https://cloud.google.com",
+        "https://www.digitalocean.com",
+        "https://www.heroku.com"
+      ]
+    },
+    {
+      "name": "JSON-LD",
+      "count": 58,
+      "sites": [
+        "https://www.walmart.com",
+        "https://www.target.com",
+        "https://www.nike.com",
+        "https://www.apple.com",
+        "https://www.samsung.com",
+        "https://www.magento.com",
+        "https://www.ibm.com",
+        "https://www.salesforce.com",
+        "https://www.cisco.com",
+        "https://www.intel.com",
+        "https://www.dell.com",
+        "https://www.huawei.com",
+        "https://www.tencent.com",
+        "https://www.bbc.com",
+        "https://www.cnn.com",
+        "https://www.nytimes.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.theverge.com",
+        "https://www.thepaper.cn",
+        "https://wordpress.org",
+        "https://ghost.org",
+        "https://www.halo.run",
+        "https://www.whitehouse.gov",
+        "https://www.usa.gov",
+        "https://european-union.europa.eu",
+        "https://www.beijing.gov.cn",
+        "https://www.notion.so",
+        "https://www.figma.com",
+        "https://stripe.com",
+        "https://www.intercom.com",
+        "https://www.hubspot.com",
+        "https://mailchimp.com",
+        "https://zoom.us",
+        "https://www.dropbox.com",
+        "https://www.atlassian.com",
+        "https://vercel.com",
+        "https://www.netlify.com",
+        "https://www.cloudflare.com",
+        "https://www.datadoghq.com",
+        "https://mixpanel.com",
+        "https://www.coursera.org",
+        "https://www.edx.org",
+        "https://www.udemy.com",
+        "https://www.codecademy.com",
+        "https://stackoverflow.com",
+        "https://discourse.org",
+        "https://gitee.com",
+        "https://www.twitch.tv",
+        "https://www.iqiyi.com",
+        "https://gitlab.com",
+        "https://bitbucket.org",
+        "https://code.visualstudio.com",
+        "https://www.jetbrains.com",
+        "https://replit.com",
+        "https://aws.amazon.com",
+        "https://www.digitalocean.com",
+        "https://www.heroku.com"
+      ]
+    },
+    {
+      "name": "webpack",
+      "count": 52,
+      "sites": [
+        "https://www.amazon.com",
+        "https://www.ebay.com",
+        "https://www.walmart.com",
+        "https://www.target.com",
+        "https://www.nike.com",
+        "https://www.bestbuy.com",
+        "https://www.samsung.com",
+        "https://www.ibm.com",
+        "https://www.oracle.com",
+        "https://www.cisco.com",
+        "https://www.huawei.com",
+        "https://www.tencent.com",
+        "https://www.cnn.com",
+        "https://www.nytimes.com",
+        "https://www.theguardian.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.theverge.com",
+        "https://www.sina.com.cn",
+        "https://www.163.com",
+        "https://www.qq.com",
+        "https://www.thepaper.cn",
+        "https://www.gov.cn",
+        "https://www.usa.gov",
+        "https://www.beijing.gov.cn",
+        "https://www.figma.com",
+        "https://stripe.com",
+        "https://www.intercom.com",
+        "https://www.hubspot.com",
+        "https://mailchimp.com",
+        "https://slack.com",
+        "https://www.atlassian.com",
+        "https://www.netlify.com",
+        "https://www.edx.org",
+        "https://www.khanacademy.org",
+        "https://www.codecademy.com",
+        "https://www.zhihu.com",
+        "https://www.douban.com",
+        "https://stackoverflow.com",
+        "https://www.bilibili.com",
+        "https://www.netflix.com",
+        "https://www.twitch.tv",
+        "https://www.iqiyi.com",
+        "https://vimeo.com",
+        "https://github.com",
+        "https://developer.mozilla.org",
+        "https://code.visualstudio.com",
+        "https://www.jetbrains.com",
+        "https://codesandbox.io",
+        "https://aws.amazon.com",
+        "https://www.digitalocean.com",
+        "https://www.heroku.com"
+      ]
+    },
+    {
+      "name": "Google Ads",
+      "count": 19,
+      "sites": [
+        "https://www.ibm.com",
+        "https://www.dell.com",
+        "https://www.lenovo.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.notion.so",
+        "https://www.airtable.com",
+        "https://mailchimp.com",
+        "https://slack.com",
+        "https://www.netlify.com",
+        "https://www.datadoghq.com",
+        "https://mixpanel.com",
+        "https://segment.com",
+        "https://www.coursera.org",
+        "https://www.udemy.com",
+        "https://discourse.org",
+        "https://gitlab.com",
+        "https://www.jetbrains.com",
+        "https://www.digitalocean.com"
+      ]
+    },
+    {
+      "name": "Stencil",
+      "count": 17,
+      "sites": [
+        "https://www.target.com",
+        "https://www.samsung.com",
+        "https://www.salesforce.com",
+        "https://www.cisco.com",
+        "https://www.intel.com",
+        "https://www.bbc.com",
+        "https://www.wired.com",
+        "https://www.un.org",
+        "https://mailchimp.com",
+        "https://www.udemy.com",
+        "https://www.freecodecamp.org",
+        "https://www.netflix.com",
+        "https://www.twitch.tv",
+        "https://vimeo.com",
+        "https://gitlab.com",
+        "https://www.digitalocean.com",
+        "https://www.heroku.com"
+      ]
+    },
+    {
+      "name": "Snapchat Pixel",
+      "count": 17,
+      "sites": [
+        "https://www.shopify.com",
+        "https://www.ibm.com",
+        "https://www.dell.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.notion.so",
+        "https://www.hubspot.com",
+        "https://slack.com",
+        "https://www.netlify.com",
+        "https://www.datadoghq.com",
+        "https://mixpanel.com",
+        "https://segment.com",
+        "https://www.coursera.org",
+        "https://www.codecademy.com",
+        "https://gitlab.com",
+        "https://www.jetbrains.com",
+        "https://www.digitalocean.com"
+      ]
+    },
+    {
+      "name": "styled-components",
+      "count": 16,
+      "sites": [
+        "https://www.samsung.com",
+        "https://www.salesforce.com",
+        "https://www.cisco.com",
+        "https://www.intel.com",
+        "https://techcrunch.com",
+        "https://www.un.org",
+        "https://www.hubspot.com",
+        "https://mailchimp.com",
+        "https://www.udemy.com",
+        "https://www.freecodecamp.org",
+        "https://discourse.org",
+        "https://www.netflix.com",
+        "https://vimeo.com",
+        "https://gitlab.com",
+        "https://www.digitalocean.com",
+        "https://www.heroku.com"
+      ]
+    },
+    {
+      "name": "OpenSearch",
+      "count": 15,
+      "sites": [
+        "https://www.target.com",
+        "https://www.joomla.org",
+        "https://substack.com",
+        "https://dev.to",
+        "https://www.zhihu.com",
+        "https://stackoverflow.com",
+        "https://www.youtube.com",
+        "https://www.twitch.tv",
+        "https://www.spotify.com",
+        "https://vimeo.com",
+        "https://github.com",
+        "https://pypi.org",
+        "https://developer.mozilla.org",
+        "https://docs.python.org",
+        "https://www.php.net"
+      ]
+    },
+    {
+      "name": "Vue.js",
+      "count": 13,
+      "sites": [
+        "https://www.amazon.com",
+        "https://www.nike.com",
+        "https://www.intel.com",
+        "https://www.huawei.com",
+        "https://www.cnn.com",
+        "https://www.whitehouse.gov",
+        "https://www.beijing.gov.cn",
+        "https://www.datadoghq.com",
+        "https://www.edx.org",
+        "https://www.udemy.com",
+        "https://gitee.com",
+        "https://code.visualstudio.com",
+        "https://replit.com"
+      ]
+    },
+    {
+      "name": "Google Ads Conversion",
+      "count": 13,
+      "sites": [
+        "https://www.ibm.com",
+        "https://www.lenovo.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.notion.so",
+        "https://mailchimp.com",
+        "https://slack.com",
+        "https://www.netlify.com",
+        "https://www.datadoghq.com",
+        "https://mixpanel.com",
+        "https://www.coursera.org",
+        "https://gitlab.com",
+        "https://www.jetbrains.com"
+      ]
+    },
+    {
+      "name": "Google AdSense",
+      "count": 13,
+      "sites": [
+        "https://www.ibm.com",
+        "https://www.lenovo.com",
+        "https://www.wired.com",
+        "https://techcrunch.com",
+        "https://www.notion.so",
+        "https://mailchimp.com",
+        "https://slack.com",
+        "https://www.netlify.com",
+        "https://www.datadoghq.com",
+        "https://mixpanel.com",
+        "https://www.coursera.org",
+        "https://gitlab.com",
+        "https://www.jetbrains.com"
+      ]
+    },
+    {
+      "name": "Inter",
+      "count": 11,
+      "sites": [
+        "https://www.cisco.com",
+        "https://wordpress.org",
+        "https://ghost.org",
+        "https://european-union.europa.eu",
+        "https://www.intercom.com",
+        "https://mixpanel.com",
+        "https://www.edx.org",
+        "https://discourse.org",
+        "https://www.twitch.tv",
+        "https://developer.mozilla.org",
+        "https://www.digitalocean.com"
+      ]
+    },
+    {
+      "name": "Cloudflare",
+      "count": 11,
+      "sites": [
+        "https://substack.com",
+        "https://www.notion.so",
+        "https://www.edx.org",
+        "https://www.udemy.com",
+        "https://www.codecademy.com",
+        "https://vimeo.com",
+        "https://gitlab.com",
+        "https://nodejs.org",
+        "https://replit.com",
+        "https://codesandbox.io",
+        "https://www.digitalocean.com"
+      ]
+    },
+    {
+      "name": "Lit",
+      "count": 9,
+      "sites": [
+        "https://www.amazon.com",
+        "https://www.ibm.com",
+        "https://www.sap.com",
+        "https://www.cisco.com",
+        "https://www.wired.com",
+        "https://www.halo.run",
+        "https://www.bilibili.com",
+        "https://github.com",
+        "https://developer.mozilla.org"
+      ]
+    },
+    {
+      "name": "Stimulus",
+      "count": 9,
+      "sites": [
+        "https://www.amazon.com",
+        "https://www.dell.com",
+        "https://www.bbc.com",
+        "https://european-union.europa.eu",
+        "https://stackoverflow.com",
+        "https://github.com",
+        "https://pypi.org",
+        "https://code.visualstudio.com",
+        "https://www.jetbrains.com"
+      ]
+    },
+    {
+      "name": "Nginx",
+      "count": 9,
+      "sites": [
+        "https://www.aliexpress.com",
+        "https://www.alibabagroup.com",
+        "https://www.sina.com.cn",
+        "https://wordpress.org",
+        "https://www.whitehouse.gov",
+        "https://stripe.com",
+        "https://mixpanel.com",
+        "https://www.youku.com",
+        "https://www.jetbrains.com"
+      ]
+    },
+    {
+      "name": "Universal Analytics",
+      "count": 8,
+      "sites": [
+        "https://www.ibm.com",
+        "https://www.joomla.org",
+        "https://www.typecho.org",
+        "https://slack.com",
+        "https://www.datadoghq.com",
+        "https://www.spotify.com",
+        "https://gitlab.com",
+        "https://go.dev"
+      ]
+    },
+    {
+      "name": "Roboto",
+      "count": 8,
+      "sites": [
+        "https://www.dell.com",
+        "https://www.usa.gov",
+        "https://www.un.org",
+        "https://www.netlify.com",
+        "https://www.datadoghq.com",
+        "https://www.youtube.com",
+        "https://replit.com",
+        "https://cloud.google.com"
+      ]
+    },
+    {
+      "name": "Element Plus",
+      "count": 7,
+      "sites": ["https://www.amazon.com", "https://www.huawei.com", "https://www.cnn.com", "https://www.datadoghq.com", "https://www.edx.org", "https://www.udemy.com", "https://replit.com"]
+    },
+    {
+      "name": "Element UI",
+      "count": 6,
+      "sites": ["https://www.huawei.com", "https://www.cnn.com", "https://www.datadoghq.com", "https://www.edx.org", "https://www.udemy.com", "https://replit.com"]
+    },
+    {
+      "name": "Amazon CloudFront",
+      "count": 6,
+      "sites": ["https://www.figma.com", "https://www.airtable.com", "https://www.intercom.com", "https://www.coursera.org", "https://www.edx.org", "https://www.jetbrains.com"]
+    },
+    {
+      "name": "Tealium iQ",
+      "count": 5,
+      "sites": ["https://www.ebay.com", "https://www.shopify.com", "https://www.ibm.com", "https://www.oracle.com", "https://www.huawei.com"]
+    },
+    {
+      "name": "Vite",
+      "count": 5,
+      "sites": ["https://www.ebay.com", "https://www.salesforce.com", "https://www.halo.run", "https://www.netlify.com", "https://gitlab.com"]
+    },
+    {
+      "name": "DOMPurify",
+      "count": 5,
+      "sites": ["https://www.walmart.com", "https://www.ibm.com", "https://www.intel.com", "https://www.intercom.com", "https://vimeo.com"]
+    },
+    {
+      "name": "Vuetify",
+      "count": 5,
+      "sites": ["https://www.nike.com", "https://www.intel.com", "https://www.whitehouse.gov", "https://www.beijing.gov.cn", "https://code.visualstudio.com"]
+    },
+    {
+      "name": "Vercel",
+      "count": 5,
+      "sites": ["https://www.notion.so", "https://www.airtable.com", "https://www.intercom.com", "https://vercel.com", "https://nodejs.org"]
+    },
+    {
+      "name": "jQuery",
+      "count": 4,
+      "sites": ["https://www.ebay.com", "https://www.drupal.org", "https://stackoverflow.com", "https://code.visualstudio.com"]
+    },
+    {
+      "name": "D3.js",
+      "count": 4,
+      "sites": ["https://www.walmart.com", "https://www.atlassian.com", "https://www.coursera.org", "https://bitbucket.org"]
+    },
+    {
+      "name": "Core-js",
+      "count": 4,
+      "sites": ["https://www.samsung.com", "https://www.dell.com", "https://www.udemy.com", "https://gitlab.com"]
+    },
+    {
+      "name": "Next.js",
+      "count": 4,
+      "sites": ["https://www.shopify.com", "https://techcrunch.com", "https://mixpanel.com", "https://www.coursera.org"]
+    },
+    {
+      "name": "Parcel",
+      "count": 4,
+      "sites": ["https://www.magento.com", "https://www.atlassian.com", "https://bitbucket.org", "https://aws.amazon.com"]
+    },
+    {
+      "name": "Microsoft Clarity",
+      "count": 4,
+      "sites": ["https://www.ibm.com", "https://www.intel.com", "https://www.notion.so", "https://gitlab.com"]
+    },
+    {
+      "name": "Baidu Tongji",
+      "count": 4,
+      "sites": ["https://www.huawei.com", "https://www.thepaper.cn", "https://www.ndrc.gov.cn", "https://www.zhihu.com"]
+    },
+    {
+      "name": "Emotion",
+      "count": 4,
+      "sites": ["https://www.nytimes.com", "https://www.cloudflare.com", "https://www.stanford.edu", "https://codesandbox.io"]
+    },
+    {
+      "name": "Netlify Edge",
+      "count": 4,
+      "sites": ["https://ghost.org", "https://www.figma.com", "https://www.netlify.com", "https://www.stanford.edu"]
+    },
+    {
+      "name": "Atom",
+      "count": 4,
+      "sites": ["https://www.halo.run", "https://gitlab.com", "https://www.php.net", "https://code.visualstudio.com"]
+    },
+    {
+      "name": "Google Cloud CDN",
+      "count": 4,
+      "sites": ["https://mixpanel.com", "https://vimeo.com", "https://developer.mozilla.org", "https://codesandbox.io"]
+    },
+    {
+      "name": "Apollo Client",
+      "count": 4,
+      "sites": ["https://www.coursera.org", "https://www.khanacademy.org", "https://www.codecademy.com", "https://replit.com"]
+    },
+    {
+      "name": "Bing UET",
+      "count": 3,
+      "sites": ["https://www.samsung.com", "https://www.ibm.com", "https://www.dell.com"]
+    },
+    {
+      "name": "React",
+      "count": 3,
+      "sites": ["https://www.shopify.com", "https://techcrunch.com", "https://www.coursera.org"]
+    },
+    {
+      "name": "Google Analytics",
+      "count": 3,
+      "sites": ["https://www.ibm.com", "https://stackoverflow.com", "https://cloud.google.com"]
+    },
+    {
+      "name": "Google Tag Manager",
+      "count": 3,
+      "sites": ["https://www.ibm.com", "https://www.drupal.org", "https://stackoverflow.com"]
+    },
+    {
+      "name": "Segment",
+      "count": 3,
+      "sites": ["https://www.intel.com", "https://www.bbc.com", "https://www.wired.com"]
+    },
+    {
+      "name": "Fastly",
+      "count": 3,
+      "sites": ["https://www.bbc.com", "https://www.nytimes.com", "https://www.theverge.com"]
+    },
+    {
+      "name": "Express",
+      "count": 3,
+      "sites": ["https://substack.com", "https://www.coursera.org", "https://replit.com"]
+    },
+    {
+      "name": "Node.js",
+      "count": 3,
+      "sites": ["https://substack.com", "https://www.coursera.org", "https://replit.com"]
+    },
+    {
+      "name": "Matomo",
+      "count": 3,
+      "sites": ["https://european-union.europa.eu", "https://www.douban.com", "https://www.php.net"]
+    },
+    {
+      "name": "Intercom Articles",
+      "count": 3,
+      "sites": ["https://www.intercom.com", "https://www.atlassian.com", "https://bitbucket.org"]
+    },
+    {
+      "name": "Adobe Experience Platform",
+      "count": 2,
+      "sites": ["https://www.target.com", "https://aws.amazon.com"]
+    },
+    {
+      "name": "Mailchimp",
+      "count": 2,
+      "sites": ["https://www.nike.com", "https://mailchimp.com"]
+    },
+    {
+      "name": "SystemJS",
+      "count": 2,
+      "sites": ["https://www.bestbuy.com", "https://www.mit.edu"]
+    },
+    {
+      "name": "Meta Pixel",
+      "count": 2,
+      "sites": ["https://www.samsung.com", "https://www.dell.com"]
+    },
+    {
+      "name": "TikTok Pixel",
+      "count": 2,
+      "sites": ["https://www.samsung.com", "https://www.dell.com"]
+    },
+    {
+      "name": "LinkedIn Insight",
+      "count": 2,
+      "sites": ["https://www.ibm.com", "https://www.dell.com"]
+    },
+    {
+      "name": "LinkedIn Insight Tag",
+      "count": 2,
+      "sites": ["https://www.ibm.com", "https://www.dell.com"]
+    },
+    {
+      "name": "Reddit Pixel",
+      "count": 2,
+      "sites": ["https://www.dell.com", "https://www.codecademy.com"]
+    },
+    {
+      "name": "Varnish",
+      "count": 2,
+      "sites": ["https://www.bbc.com", "https://www.theverge.com"]
+    },
+    {
+      "name": "Envoy",
+      "count": 2,
+      "sites": ["https://www.nytimes.com", "https://www.coursera.org"]
+    },
+    {
+      "name": "Snap Pixel",
+      "count": 2,
+      "sites": ["https://www.wired.com", "https://www.coursera.org"]
+    },
+    {
+      "name": "Slick",
+      "count": 2,
+      "sites": ["https://www.thepaper.cn", "https://www.airtable.com"]
+    },
+    {
+      "name": "Bootstrap",
+      "count": 2,
+      "sites": ["https://www.un.org", "https://www.php.net"]
+    },
+    {
+      "name": "Confluence",
+      "count": 2,
+      "sites": ["https://www.atlassian.com", "https://bitbucket.org"]
+    },
+    {
+      "name": "Web App Manifest",
+      "count": 2,
+      "sites": ["https://vercel.com", "https://www.udemy.com"]
+    },
+    {
+      "name": "Module Federation",
+      "count": 2,
+      "sites": ["https://www.zhihu.com", "https://www.douban.com"]
+    },
+    {
+      "name": "Matomo Tag Manager",
+      "count": 2,
+      "sites": ["https://www.douban.com", "https://www.php.net"]
+    },
+    {
+      "name": "OpenLayers",
+      "count": 1,
+      "sites": ["https://www.amazon.com"]
+    },
+    {
+      "name": "SuperMap",
+      "count": 1,
+      "sites": ["https://www.amazon.com"]
+    },
+    {
+      "name": "Webflow",
+      "count": 1,
+      "sites": ["https://www.amazon.com"]
+    },
+    {
+      "name": "AntV G2",
+      "count": 1,
+      "sites": ["https://www.target.com"]
+    },
+    {
+      "name": "jQuery UI",
+      "count": 1,
+      "sites": ["https://www.jd.com"]
+    },
+    {
+      "name": "Criteo",
+      "count": 1,
+      "sites": ["https://www.samsung.com"]
+    },
+    {
+      "name": "Shopify",
+      "count": 1,
+      "sites": ["https://www.shopify.com"]
+    },
+    {
+      "name": "Carbon Design System",
+      "count": 1,
+      "sites": ["https://www.ibm.com"]
+    },
+    {
+      "name": "Marketo",
+      "count": 1,
+      "sites": ["https://www.ibm.com"]
+    },
+    {
+      "name": "TrustArc",
+      "count": 1,
+      "sites": ["https://www.ibm.com"]
+    },
+    {
+      "name": "DPlayer",
+      "count": 1,
+      "sites": ["https://www.salesforce.com"]
+    },
+    {
+      "name": "Salesforce",
+      "count": 1,
+      "sites": ["https://www.salesforce.com"]
+    },
+    {
+      "name": "Vidyard",
+      "count": 1,
+      "sites": ["https://www.salesforce.com"]
+    },
+    {
+      "name": "Owl Carousel",
+      "count": 1,
+      "sites": ["https://www.dell.com"]
+    },
+    {
+      "name": "X Pixel",
+      "count": 1,
+      "sites": ["https://www.dell.com"]
+    },
+    {
+      "name": "Google Ad Manager",
+      "count": 1,
+      "sites": ["https://www.bbc.com"]
+    },
+    {
+      "name": "Alibaba Cloud CDN",
+      "count": 1,
+      "sites": ["https://www.sina.com.cn"]
+    },
+    {
+      "name": "WeChat Open Login",
+      "count": 1,
+      "sites": ["https://www.qq.com"]
+    },
+    {
+      "name": "Alibaba Cloud Captcha",
+      "count": 1,
+      "sites": ["https://www.thepaper.cn"]
+    },
+    {
+      "name": "Baidu Analytics",
+      "count": 1,
+      "sites": ["https://www.thepaper.cn"]
+    },
+    {
+      "name": "Substack",
+      "count": 1,
+      "sites": ["https://substack.com"]
+    },
+    {
+      "name": "Netlify",
+      "count": 1,
+      "sites": ["https://www.figma.com"]
+    },
+    {
+      "name": "Pardot",
+      "count": 1,
+      "sites": ["https://slack.com"]
+    },
+    {
+      "name": "gRPC-Web",
+      "count": 1,
+      "sites": ["https://www.dropbox.com"]
+    },
+    {
+      "name": "Framer",
+      "count": 1,
+      "sites": ["https://mixpanel.com"]
+    },
+    {
+      "name": "Amplitude",
+      "count": 1,
+      "sites": ["https://www.udemy.com"]
+    },
+    {
+      "name": "Spring",
+      "count": 1,
+      "sites": ["https://www.tsinghua.edu.cn"]
+    },
+    {
+      "name": "FileSaver",
+      "count": 1,
+      "sites": ["https://www.zhihu.com"]
+    },
+    {
+      "name": "Google Identity",
+      "count": 1,
+      "sites": ["https://stackoverflow.com"]
+    },
+    {
+      "name": "OneTrust",
+      "count": 1,
+      "sites": ["https://stackoverflow.com"]
+    },
+    {
+      "name": "Svelte",
+      "count": 1,
+      "sites": ["https://stackoverflow.com"]
+    },
+    {
+      "name": "Ant Design",
+      "count": 1,
+      "sites": ["https://gitee.com"]
+    },
+    {
+      "name": "Ant Design Vue",
+      "count": 1,
+      "sites": ["https://gitee.com"]
+    },
+    {
+      "name": "Django",
+      "count": 1,
+      "sites": ["https://www.youku.com"]
+    },
+    {
+      "name": "Python",
+      "count": 1,
+      "sites": ["https://www.youku.com"]
+    },
+    {
+      "name": "Google Fonts",
+      "count": 1,
+      "sites": ["https://vimeo.com"]
+    },
+    {
+      "name": "GitHub Pages",
+      "count": 1,
+      "sites": ["https://github.com"]
+    },
+    {
+      "name": "Hotjar",
+      "count": 1,
+      "sites": ["https://gitlab.com"]
+    },
+    {
+      "name": "Vimeo",
+      "count": 1,
+      "sites": ["https://gitlab.com"]
+    },
+    {
+      "name": "Statuspage",
+      "count": 1,
+      "sites": ["https://pypi.org"]
+    },
+    {
+      "name": "highlight.js",
+      "count": 1,
+      "sites": ["https://docs.python.org"]
+    },
+    {
+      "name": "Docusaurus",
+      "count": 1,
+      "sites": ["https://www.php.net"]
+    },
+    {
+      "name": "Font Awesome",
+      "count": 1,
+      "sites": ["https://www.php.net"]
+    },
+    {
+      "name": "Material Icons",
+      "count": 1,
+      "sites": ["https://go.dev"]
+    }
+  ],
+  "versionRows": [
+    {
+      "url": "https://www.amazon.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.17.3",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.walmart.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "14.2.33",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.target.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.4.5",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.target.com",
+      "name": "styled-components",
+      "stacklens": "",
+      "wappalyzer": "6.1.14",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.etsy.com",
+      "name": "Varnish",
+      "stacklens": "",
+      "wappalyzer": "1.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.jd.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.36.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.nike.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.47.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.nike.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "15.5.11",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.bestbuy.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "2.6.5",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.shopify.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.32.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.ibm.com",
+      "name": "jQuery",
+      "stacklens": "1.12.4-aem",
+      "wappalyzer": "1.12.4",
+      "kind": "differ"
+    },
+    {
+      "url": "https://www.sap.com",
+      "name": "jQuery",
+      "stacklens": "1.12.4-aem",
+      "wappalyzer": "1.12.4",
+      "kind": "differ"
+    },
+    {
+      "url": "https://www.cisco.com",
+      "name": "jQuery",
+      "stacklens": "1.12.4-aem",
+      "wappalyzer": "1.12.4",
+      "kind": "differ"
+    },
+    {
+      "url": "https://www.cisco.com",
+      "name": "Video.js",
+      "stacklens": "",
+      "wappalyzer": "8.23.4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.huawei.com",
+      "name": "Bootstrap",
+      "stacklens": "3.3.7",
+      "wappalyzer": "3.4.1",
+      "kind": "differ"
+    },
+    {
+      "url": "https://www.huawei.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.49.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.huawei.com",
+      "name": "Fancybox",
+      "stacklens": "",
+      "wappalyzer": "3.5.7",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.huawei.com",
+      "name": "Video.js",
+      "stacklens": "",
+      "wappalyzer": "7.10.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.alibabagroup.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.50.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.tencent.com",
+      "name": "jQuery Migrate",
+      "stacklens": "",
+      "wappalyzer": "3.4.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.lenovo.com",
+      "name": "Bootstrap",
+      "stacklens": "5.3.2",
+      "wappalyzer": "",
+      "kind": "wa-missing"
+    },
+    {
+      "url": "https://www.lenovo.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.35.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.lenovo.com",
+      "name": "Vue.js",
+      "stacklens": "3.4.5",
+      "wappalyzer": "",
+      "kind": "wa-missing"
+    },
+    {
+      "url": "https://www.bbc.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.10.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.bbc.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.2.6",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.bbc.com",
+      "name": "styled-components",
+      "stacklens": "",
+      "wappalyzer": "6.1.19",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.cnn.com",
+      "name": "Stripe",
+      "stacklens": "",
+      "wappalyzer": "dahlia",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.cnn.com",
+      "name": "Varnish",
+      "stacklens": "",
+      "wappalyzer": "1.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.nytimes.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.49.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.theguardian.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.10.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.wired.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.35.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.wired.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.wired.com",
+      "name": "styled-components",
+      "stacklens": "",
+      "wappalyzer": "6.3.8",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://techcrunch.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.38.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://techcrunch.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.theverge.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "2.5.7",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.theverge.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.3.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.163.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.40.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.sohu.com",
+      "name": "Vue.js",
+      "stacklens": "2.7.16",
+      "wappalyzer": "",
+      "kind": "wa-missing"
+    },
+    {
+      "url": "https://www.thepaper.cn",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.51.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.thepaper.cn",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "14.2.35",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://wordpress.org",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.drupal.org",
+      "name": "Varnish",
+      "stacklens": "",
+      "wappalyzer": "1.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.joomla.org",
+      "name": "Font Awesome",
+      "stacklens": "6.7.2",
+      "wappalyzer": "",
+      "kind": "wa-missing"
+    },
+    {
+      "url": "https://www.joomla.org",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://substack.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://dev.to",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://dev.to",
+      "name": "Varnish",
+      "stacklens": "",
+      "wappalyzer": "1.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.typecho.org",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "UA",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.typecho.org",
+      "name": "Typecho",
+      "stacklens": "",
+      "wappalyzer": "1.2.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.halo.run",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.gov.cn",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.32.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.gov.cn",
+      "name": "Swiper",
+      "stacklens": "2.7.6",
+      "wappalyzer": "",
+      "kind": "wa-missing"
+    },
+    {
+      "url": "https://www.whitehouse.gov",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.usa.gov",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.un.org",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.beijing.gov.cn",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.32.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.beijing.gov.cn",
+      "name": "Swiper",
+      "stacklens": "3.4.2",
+      "wappalyzer": "",
+      "kind": "wa-missing"
+    },
+    {
+      "url": "https://www.ndrc.gov.cn",
+      "name": "Swiper",
+      "stacklens": "4.4.6",
+      "wappalyzer": "",
+      "kind": "wa-missing"
+    },
+    {
+      "url": "https://www.notion.so",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.45.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.notion.so",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.notion.so",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.4.6",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.figma.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "15.5.24",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.airtable.com",
+      "name": "Marketo",
+      "stacklens": "",
+      "wappalyzer": "165",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.airtable.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.4.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://stripe.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.6.5",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://stripe.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "14.2.32",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.intercom.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.47.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.intercom.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.4.6",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.hubspot.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.25.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.hubspot.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://slack.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.dropbox.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.45.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.atlassian.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "2.6.12",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.netlify.com",
+      "name": "Astro",
+      "stacklens": "",
+      "wappalyzer": "7.3.8",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.netlify.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.cloudflare.com",
+      "name": "Astro",
+      "stacklens": "",
+      "wappalyzer": "6.3.7",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.datadoghq.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.32.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.datadoghq.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.datadoghq.com",
+      "name": "Marketo",
+      "stacklens": "",
+      "wappalyzer": "165",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://mixpanel.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.32.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://mixpanel.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://segment.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.32.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://segment.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://segment.com",
+      "name": "jQuery",
+      "stacklens": "1.12.4-aem",
+      "wappalyzer": "1.12.4",
+      "kind": "differ"
+    },
+    {
+      "url": "https://segment.com",
+      "name": "Marketo",
+      "stacklens": "",
+      "wappalyzer": "165",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://segment.com",
+      "name": "Segment",
+      "stacklens": "",
+      "wappalyzer": "5.2.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.coursera.org",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.22.8",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.edx.org",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "15.2.9",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.edx.org",
+      "name": "Segment",
+      "stacklens": "",
+      "wappalyzer": "5.2.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.udemy.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.tsinghua.edu.cn",
+      "name": "GSAP",
+      "stacklens": "",
+      "wappalyzer": ".",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.mit.edu",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "2.5.3",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.mit.edu",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.mit.edu",
+      "name": "Vue.js",
+      "stacklens": "2.5.13",
+      "wappalyzer": "",
+      "kind": "wa-missing"
+    },
+    {
+      "url": "https://www.stanford.edu",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.32.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.stanford.edu",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.stanford.edu",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.2.9",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.codecademy.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.32.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.codecademy.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.4.6",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.freecodecamp.org",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.51.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.freecodecamp.org",
+      "name": "Gatsby",
+      "stacklens": "",
+      "wappalyzer": "5.16.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.freecodecamp.org",
+      "name": "Stripe",
+      "stacklens": "",
+      "wappalyzer": "3",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.zhihu.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.49.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.reddit.com",
+      "name": "Varnish",
+      "stacklens": "",
+      "wappalyzer": "1.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://discourse.org",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.0.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://gitee.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "15.5.29",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.youtube.com",
+      "name": "Polymer",
+      "stacklens": "",
+      "wappalyzer": "3.5.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.bilibili.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.33.3",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.bilibili.com",
+      "name": "Vue.js",
+      "stacklens": "3.4.29",
+      "wappalyzer": "",
+      "kind": "wa-missing"
+    },
+    {
+      "url": "https://www.twitch.tv",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.42.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.twitch.tv",
+      "name": "styled-components",
+      "stacklens": "",
+      "wappalyzer": "6.1.24",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.spotify.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.50.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.spotify.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.spotify.com",
+      "name": "Varnish",
+      "stacklens": "",
+      "wappalyzer": "1.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.iqiyi.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.48.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.youku.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "2.6.12",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://vimeo.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "15.5.7",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://gitlab.com",
+      "name": "Vue.js",
+      "stacklens": "3.5.29",
+      "wappalyzer": "",
+      "kind": "wa-missing"
+    },
+    {
+      "url": "https://bitbucket.org",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "2.6.12",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://developer.mozilla.org",
+      "name": "Varnish",
+      "stacklens": "",
+      "wappalyzer": "1.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://docs.python.org",
+      "name": "Varnish",
+      "stacklens": "",
+      "wappalyzer": "1.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://nodejs.org",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.4.6",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://go.dev",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.rust-lang.org",
+      "name": "Varnish",
+      "stacklens": "",
+      "wappalyzer": "1.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://code.visualstudio.com",
+      "name": "Lenis",
+      "stacklens": "",
+      "wappalyzer": "1.3.26",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.jetbrains.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.32.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.jetbrains.com",
+      "name": "Google Analytics",
+      "stacklens": "",
+      "wappalyzer": "GA4",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.jetbrains.com",
+      "name": "Marketo",
+      "stacklens": "",
+      "wappalyzer": "165",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://replit.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.3.6",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://codesandbox.io",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "14.1.1",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.digitalocean.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.32.2",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.digitalocean.com",
+      "name": "Next.js",
+      "stacklens": "",
+      "wappalyzer": "16.4.6",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.heroku.com",
+      "name": "Core-js",
+      "stacklens": "",
+      "wappalyzer": "3.46.0",
+      "kind": "sl-missing"
+    },
+    {
+      "url": "https://www.heroku.com",
+      "name": "Elementor",
+      "stacklens": "",
+      "wappalyzer": "4.4.1",
+      "kind": "sl-missing"
+    }
+  ],
+  "perSite": [
+    {
+      "url": "https://www.amazon.com",
+      "category": "ecommerce",
+      "loaded": false,
+      "sl": 12,
+      "wa": 10,
+      "onlySl": ["Element Plus", "HTTP/2", "Lit", "OpenLayers", "Stimulus", "SuperMap", "Webflow", "webpack", "Vue.js"],
+      "onlyWa": ["Cart Functionality", "VideoJS", "Amazon Web Services", "Amazon Advertising", "jQuery", "Open Graph", "HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.ebay.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 6,
+      "wa": 3,
+      "onlySl": ["HTTP/2", "jQuery", "Tealium iQ", "Vite", "webpack"],
+      "onlyWa": ["Envoy", "React"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.walmart.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 9,
+      "wa": 9,
+      "onlySl": ["D3.js", "DOMPurify", "HTTP/2", "JSON-LD", "webpack"],
+      "onlyWa": ["Cart Functionality", "Priority Hints", "Partytown", "Akamai Bot Manager", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.target.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 17,
+      "wa": 21,
+      "onlySl": ["Adobe Experience Platform", "AntV G2", "HTTP/2", "JSON-LD", "OpenSearch", "Stencil", "webpack"],
+      "onlyWa": [
+        "Cart Functionality",
+        "Adobe Client Data Layer",
+        "DoubleVerify",
+        "Adobe Dynamic Media Classic",
+        "Pushly",
+        "Medallia",
+        "Adobe Experience Platform Identity Service",
+        "DoubleClick Floodlight",
+        "Attentive",
+        "Open Graph"
+      ],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.etsy.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 4,
+      "wa": 4,
+      "onlySl": ["HTTP/2"],
+      "onlyWa": ["HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.aliexpress.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 3,
+      "wa": 4,
+      "onlySl": ["HTTP/2", "Nginx"],
+      "onlyWa": ["Alibaba Cloud Verification Code", "Alibaba Cloud CDN", "Alimama"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.jd.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 6,
+      "wa": 7,
+      "onlySl": ["jQuery UI"],
+      "onlyWa": ["Cart Functionality", "Priority Hints"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.nike.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 22,
+      "wa": 31,
+      "onlySl": ["HTTP/2", "JSON-LD", "Mailchimp", "Vuetify", "webpack", "Vue.js"],
+      "onlyWa": [
+        "Cart Functionality",
+        "Radix UI",
+        "VideoJS",
+        "Amazon Web Services",
+        "Cloudflare",
+        "Google Ads",
+        "cdnjs",
+        "Yahoo Advertising",
+        "Kasada",
+        "Google Ads Conversion Tracking",
+        "Boomerang",
+        "Akamai mPulse",
+        "Google Analytics",
+        "Akamai Bot Manager",
+        "Open Graph"
+      ],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.apple.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 2,
+      "wa": 6,
+      "onlySl": ["HTTP/2", "JSON-LD"],
+      "onlyWa": ["Cart Functionality", "Apple MapKit JS", "Preact", "Adobe Analytics", "Open Graph", "ServiceNow"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.bestbuy.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 10,
+      "wa": 10,
+      "onlySl": ["HTTP/2", "SystemJS", "webpack"],
+      "onlyWa": ["Redux", "Underscore.js", "HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.samsung.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 18,
+      "wa": 18,
+      "onlySl": ["Bing UET", "Core-js", "Criteo", "HTTP/2", "JSON-LD", "Meta Pixel", "Stencil", "styled-components", "TikTok Pixel", "webpack"],
+      "onlyWa": ["Cart Functionality", "Java", "Brightcove", "Priority Hints", "crypto-js", "Boomerang", "Akamai mPulse", "Beusable", "Open Graph", "HTTP/3"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.shopify.com",
+      "category": "ecommerce",
+      "loaded": false,
+      "sl": 13,
+      "wa": 13,
+      "onlySl": ["HTTP/2", "Next.js", "Shopify", "Snapchat Pixel", "Tealium iQ", "React"],
+      "onlyWa": ["Cart Functionality", "Tailwind CSS", "Priority Hints", "Preact", "Google Analytics", "Open Graph", "HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.magento.com",
+      "category": "ecommerce",
+      "loaded": true,
+      "sl": 7,
+      "wa": 9,
+      "onlySl": ["HTTP/2", "JSON-LD", "Parcel"],
+      "onlyWa": ["Priority Hints", "Adobe Experience Platform Launch", "Akamai Bot Manager", "Open Graph", "HTTP/3"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.ibm.com",
+      "category": "enterprise",
+      "loaded": false,
+      "sl": 28,
+      "wa": 16,
+      "onlySl": [
+        "Bing UET",
+        "Carbon Design System",
+        "DOMPurify",
+        "Google Ads",
+        "Google Ads Conversion",
+        "Google AdSense",
+        "Google Analytics",
+        "Google Tag Manager",
+        "HTTP/2",
+        "JSON-LD",
+        "LinkedIn Insight",
+        "LinkedIn Insight Tag",
+        "Lit",
+        "Marketo",
+        "Microsoft Clarity",
+        "Snapchat Pixel",
+        "Tealium iQ",
+        "TrustArc",
+        "Universal Analytics",
+        "webpack"
+      ],
+      "onlyWa": ["Java", "IBM Carbon Design System", "Adobe Client Data Layer", "ID5", "Priority Hints", "Adobe Target", "Kaltura", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.oracle.com",
+      "category": "enterprise",
+      "loaded": true,
+      "sl": 7,
+      "wa": 16,
+      "onlySl": ["HTTP/2", "Tealium iQ", "webpack"],
+      "onlyWa": [
+        "Java",
+        "VideoJS",
+        "Oracle WebLogic Server",
+        "Eloqua",
+        "Boomerang",
+        "Akamai mPulse",
+        "Adobe Experience Platform Identity Service",
+        "Adobe Analytics",
+        "Kaltura",
+        "Open Graph",
+        "ServiceNow",
+        "Oracle Dynamic Monitoring Service"
+      ],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.salesforce.com",
+      "category": "enterprise",
+      "loaded": true,
+      "sl": 12,
+      "wa": 22,
+      "onlySl": ["DPlayer", "HTTP/2", "JSON-LD", "Salesforce", "Stencil", "styled-components", "Vidyard", "Vite"],
+      "onlyWa": [
+        "WordPress",
+        "Contentful",
+        "Sentry",
+        "MySQL",
+        "PHP",
+        "Salesforce Experience Cloud",
+        "Bitmovin",
+        "GSAP",
+        "React",
+        "Google Analytics",
+        "WordPress Multisite",
+        "Salesforce Audience Studio",
+        "Google Font API",
+        "Qualified",
+        "Framer Motion",
+        "Boomerang",
+        "Akamai mPulse",
+        "Open Graph"
+      ],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.sap.com",
+      "category": "enterprise",
+      "loaded": true,
+      "sl": 10,
+      "wa": 20,
+      "onlySl": ["HTTP/2", "Lit"],
+      "onlyWa": [
+        "Java",
+        "Schema App",
+        "Handlebars",
+        "Adobe Client Data Layer",
+        "Priority Hints",
+        "Loadable-Components",
+        "Hammer.js",
+        "Adobe Experience Platform Launch",
+        "Adobe Experience Platform Identity Service",
+        "Adobe Analytics",
+        "Open Graph",
+        "ServiceNow"
+      ],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.cisco.com",
+      "category": "enterprise",
+      "loaded": true,
+      "sl": 16,
+      "wa": 15,
+      "onlySl": ["HTTP/2", "Inter", "JSON-LD", "Lit", "Stencil", "styled-components", "webpack"],
+      "onlyWa": ["Java", "Adobe Client Data Layer", "Boomerang", "Akamai mPulse", "AOS", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.intel.com",
+      "category": "enterprise",
+      "loaded": true,
+      "sl": 17,
+      "wa": 15,
+      "onlySl": ["DOMPurify", "HTTP/2", "JSON-LD", "Microsoft Clarity", "Segment", "Stencil", "styled-components", "Vuetify", "Vue.js"],
+      "onlyWa": ["Java", "Linkedin Insight Tag", "Adobe Dynamic Media Classic", "Adobe Experience Platform Launch", "Akamai Bot Manager", "Open Graph", "HTTP/3"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.dell.com",
+      "category": "enterprise",
+      "loaded": true,
+      "sl": 21,
+      "wa": 23,
+      "onlySl": [
+        "Bing UET",
+        "Core-js",
+        "Google Ads",
+        "HTTP/2",
+        "JSON-LD",
+        "LinkedIn Insight",
+        "LinkedIn Insight Tag",
+        "Meta Pixel",
+        "Owl Carousel",
+        "Reddit Pixel",
+        "Roboto",
+        "Snapchat Pixel",
+        "Stimulus",
+        "TikTok Pixel",
+        "X Pixel"
+      ],
+      "onlyWa": [
+        "Cart Functionality",
+        "Bootstrap",
+        "Brightcove",
+        "Amazon Web Services",
+        "Amazon Advertising",
+        "Oracle Infinity",
+        "Priority Hints",
+        "Akamai mPulse",
+        "Qualtrics",
+        "Eloqua",
+        "Boomerang",
+        "Adobe Target",
+        "Adobe Experience Platform Identity Service",
+        "Adobe Analytics",
+        "Open Graph",
+        "ServiceNow",
+        "HTTP/3"
+      ],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.huawei.com",
+      "category": "enterprise",
+      "loaded": true,
+      "sl": 21,
+      "wa": 19,
+      "onlySl": ["Baidu Tongji", "Element Plus", "Element UI", "JSON-LD", "Tealium iQ", "webpack", "Vue.js"],
+      "onlyWa": ["Microsoft ASP.NET", "GSAP", "Tealium", "Hammer.js", "Open Graph"],
+      "versionConflicts": 4
+    },
+    {
+      "url": "https://www.alibabagroup.com",
+      "category": "enterprise",
+      "loaded": true,
+      "sl": 5,
+      "wa": 7,
+      "onlySl": ["HTTP/2", "Nginx"],
+      "onlyWa": ["Animate.css", "React", "Loadable-Components", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.tencent.com",
+      "category": "enterprise",
+      "loaded": true,
+      "sl": 12,
+      "wa": 15,
+      "onlySl": ["HTTP/2", "JSON-LD", "webpack"],
+      "onlyWa": ["Yoast SEO", "GSAP", "Priority Hints", "Select2", "Open Graph", "HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.lenovo.com",
+      "category": "enterprise",
+      "loaded": true,
+      "sl": 22,
+      "wa": 34,
+      "onlySl": ["Google Ads", "Google Ads Conversion", "Google AdSense", "HTTP/2"],
+      "onlyWa": [
+        "Cart Functionality",
+        "Java",
+        "Element UI",
+        "VideoJS",
+        "Adobe Client Data Layer",
+        "Pinia",
+        "Nagich",
+        "Adform",
+        "Swiper",
+        "Priority Hints",
+        "Adobe Dynamic Media Classic",
+        "CrownPeak Universal Consent Platform",
+        "Boomerang",
+        "Akamai mPulse",
+        "Adobe Target",
+        "Open Graph"
+      ],
+      "versionConflicts": 3
+    },
+    {
+      "url": "https://www.bbc.com",
+      "category": "news",
+      "loaded": true,
+      "sl": 15,
+      "wa": 22,
+      "onlySl": ["Fastly", "Google Ad Manager", "HTTP/2", "JSON-LD", "Segment", "Stencil", "Stimulus", "Varnish"],
+      "onlyWa": [
+        "Shopify",
+        "CUE",
+        "Fourthwall",
+        "Turbopack",
+        "Amazon Web Services",
+        "Kaltura",
+        "AdRoll",
+        "Amazon Advertising",
+        "Piano",
+        "Cxense",
+        "Integral Ad Science",
+        "Font Awesome",
+        "mParticle",
+        "Google Tag Manager",
+        "Open Graph"
+      ],
+      "versionConflicts": 3
+    },
+    {
+      "url": "https://www.cnn.com",
+      "category": "news",
+      "loaded": false,
+      "sl": 13,
+      "wa": 27,
+      "onlySl": ["Element Plus", "Element UI", "HTTP/2", "JSON-LD", "webpack", "Vue.js"],
+      "onlyWa": [
+        "Google Sign-in",
+        "Amazon Web Services",
+        "ID5",
+        "AppNexus",
+        "Wunderkind",
+        "PubSubJS",
+        "Prebid",
+        "Nativo",
+        "Google Tag Manager",
+        "Chartbeat",
+        "Adobe Experience Platform Launch",
+        "Kaltura",
+        "Rubicon Project",
+        "Quantcast Measure",
+        "Piano",
+        "Integral Ad Science",
+        "DoubleClick Floodlight",
+        "Open Graph",
+        "Permutive",
+        "HTTP/3"
+      ],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.nytimes.com",
+      "category": "news",
+      "loaded": true,
+      "sl": 15,
+      "wa": 24,
+      "onlySl": ["Emotion", "Envoy", "Fastly", "HTTP/2", "JSON-LD", "webpack"],
+      "onlyWa": [
+        "Google Sign-in",
+        "Google Pay",
+        "React",
+        "Iterate",
+        "PubMatic",
+        "TripleLift",
+        "Index Exchange",
+        "Rubicon Project",
+        "Prebid",
+        "Priority Hints",
+        "Statsig",
+        "Media.net",
+        "DoubleClick Floodlight",
+        "Amazon Advertising",
+        "Open Graph"
+      ],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.theguardian.com",
+      "category": "news",
+      "loaded": true,
+      "sl": 7,
+      "wa": 10,
+      "onlySl": ["HTTP/2", "webpack"],
+      "onlyWa": ["Cart Functionality", "Priority Hints", "Adjust", "Polyfill", "HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.reuters.com",
+      "category": "news",
+      "loaded": true,
+      "sl": 3,
+      "wa": 3,
+      "onlySl": ["HTTP/2"],
+      "onlyWa": ["Amazon Web Services"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.wired.com",
+      "category": "news",
+      "loaded": false,
+      "sl": 31,
+      "wa": 44,
+      "onlySl": ["Google Ads", "Google Ads Conversion", "Google AdSense", "HTTP/2", "JSON-LD", "Lit", "Segment", "Snap Pixel", "Snapchat Pixel", "Stencil", "webpack"],
+      "onlyWa": [
+        "Google Sign-in",
+        "Amazon Web Services",
+        "web-vitals",
+        "Firework",
+        "comScore",
+        "Priority Hints",
+        "Preact",
+        "Prebid",
+        "Parse.ly",
+        "Boomerang",
+        "Wunderkind",
+        "theTradeDesk",
+        "Treasure Data",
+        "Skimlinks",
+        "Rokt",
+        "Integral Ad Science",
+        "Gladly",
+        "DoubleClick Floodlight",
+        "Amazon Advertising",
+        "Sailthru",
+        "SWC",
+        "Open Graph",
+        "parcel",
+        "Permutive",
+        "HTTP/3"
+      ],
+      "versionConflicts": 3
+    },
+    {
+      "url": "https://techcrunch.com",
+      "category": "news",
+      "loaded": false,
+      "sl": 29,
+      "wa": 38,
+      "onlySl": ["Google Ads", "Google Ads Conversion", "Google AdSense", "HTTP/2", "JSON-LD", "Next.js", "Snapchat Pixel", "styled-components", "webpack", "React"],
+      "onlyWa": [
+        "Yoast SEO",
+        "WordPress VIP",
+        "Twitter Emoji (Twemoji)",
+        "PerimeterX",
+        "ip-api",
+        "LiveIntent",
+        "Amazon Advertising",
+        "Priority Hints",
+        "Preact",
+        "Parse.ly",
+        "Bidmatic",
+        "web-vitals",
+        "HubSpot",
+        "DoubleClick for Publishers (DFP)",
+        "DoubleClick Floodlight",
+        "comScore",
+        "Sailthru",
+        "Open Graph",
+        "Admiral",
+        "HTTP/3"
+      ],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.theverge.com",
+      "category": "news",
+      "loaded": true,
+      "sl": 14,
+      "wa": 31,
+      "onlySl": ["Fastly", "HTTP/2", "JSON-LD", "Varnish", "webpack"],
+      "onlyWa": [
+        "Vox Media",
+        "WordPress",
+        "Turbopack",
+        "Sentry",
+        "MySQL",
+        "PHP",
+        "Tailwind CSS",
+        "Headless UI",
+        "Amazon ALB",
+        "Amazon Web Services",
+        "Cloudflare",
+        "WordPress Multisite",
+        "Concert",
+        "Priority Hints",
+        "MobX",
+        "Google Analytics",
+        "comScore",
+        "DoubleClick for Publishers (DFP)",
+        "DoubleClick Floodlight",
+        "33Across",
+        "Amazon Advertising",
+        "Open Graph"
+      ],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.sina.com.cn",
+      "category": "news",
+      "loaded": true,
+      "sl": 6,
+      "wa": 3,
+      "onlySl": ["Alibaba Cloud CDN", "HTTP/2", "webpack", "Nginx"],
+      "onlyWa": ["Cart Functionality"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.163.com",
+      "category": "news",
+      "loaded": true,
+      "sl": 6,
+      "wa": 10,
+      "onlySl": ["HTTP/2", "webpack"],
+      "onlyWa": ["AMP", "reCAPTCHA", "Priority Hints", "Hammer.js", "web-vitals", "SWFObject"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.qq.com",
+      "category": "news",
+      "loaded": true,
+      "sl": 5,
+      "wa": 8,
+      "onlySl": ["webpack", "WeChat Open Login"],
+      "onlyWa": ["Swiper", "Hammer.js", "crypto-js", "Open Graph", "LottieFiles"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.sohu.com",
+      "category": "news",
+      "loaded": true,
+      "sl": 8,
+      "wa": 13,
+      "onlySl": [],
+      "onlyWa": ["Underscore.js", "Priority Hints", "Taboola", "ClientJS", "SWFObject"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.thepaper.cn",
+      "category": "news",
+      "loaded": true,
+      "sl": 10,
+      "wa": 5,
+      "onlySl": ["Alibaba Cloud Captcha", "Baidu Analytics", "Baidu Tongji", "HTTP/2", "JSON-LD", "Slick", "webpack"],
+      "onlyWa": ["Alibaba Cloud CDN", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://wordpress.org",
+      "category": "cms",
+      "loaded": true,
+      "sl": 10,
+      "wa": 11,
+      "onlySl": ["HTTP/2", "Inter", "JSON-LD", "Nginx"],
+      "onlyWa": ["Gutenberg", "Priority Hints", "Preact", "Twitter Emoji (Twemoji)", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.drupal.org",
+      "category": "cms",
+      "loaded": true,
+      "sl": 8,
+      "wa": 5,
+      "onlySl": ["Google Tag Manager", "HTTP/2", "jQuery"],
+      "onlyWa": [],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://ghost.org",
+      "category": "cms",
+      "loaded": true,
+      "sl": 7,
+      "wa": 7,
+      "onlySl": ["HTTP/2", "Inter", "JSON-LD", "Netlify Edge"],
+      "onlyWa": ["Tailwind CSS", "Plausible", "FirstPromoter", "Open Graph"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.joomla.org",
+      "category": "cms",
+      "loaded": true,
+      "sl": 12,
+      "wa": 16,
+      "onlySl": ["HTTP/2", "OpenSearch", "Universal Analytics"],
+      "onlyWa": ["Awesomplete", "Bootstrap", "LiteSpeed", "Priority Hints", "Pingdom RUM", "hCaptcha", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://medium.com",
+      "category": "blog",
+      "loaded": true,
+      "sl": 4,
+      "wa": 6,
+      "onlySl": ["HTTP/2"],
+      "onlyWa": ["Node.js", "AngularJS", "HTTP/3"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://substack.com",
+      "category": "blog",
+      "loaded": true,
+      "sl": 11,
+      "wa": 12,
+      "onlySl": ["Cloudflare", "Express", "HTTP/2", "OpenSearch", "Substack", "Node.js"],
+      "onlyWa": ["React", "Amazon Web Services", "React Router", "RxJS", "Priority Hints", "Lucide", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://dev.to",
+      "category": "blog",
+      "loaded": true,
+      "sl": 9,
+      "wa": 11,
+      "onlySl": ["HTTP/2", "OpenSearch"],
+      "onlyWa": ["Honeybadger", "InstantClick", "Ahoy", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.typecho.org",
+      "category": "cms",
+      "loaded": true,
+      "sl": 9,
+      "wa": 9,
+      "onlySl": ["HTTP/2", "Universal Analytics"],
+      "onlyWa": ["Bootstrap", "HTTP/3"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.halo.run",
+      "category": "cms",
+      "loaded": true,
+      "sl": 11,
+      "wa": 19,
+      "onlySl": ["Atom", "HTTP/2", "JSON-LD", "Lit", "Vite"],
+      "onlyWa": ["Halo", "Java", "UnoCSS", "Caddy", "Swiper", "Priority Hints", "MingCute", "Rybbit", "Partytown", "Google Tag Manager", "EdgeOne", "RSS", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.phpbb.com",
+      "category": "forum",
+      "loaded": true,
+      "sl": 3,
+      "wa": 3,
+      "onlySl": ["HTTP/2"],
+      "onlyWa": ["AngularJS"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.gov.cn",
+      "category": "government",
+      "loaded": true,
+      "sl": 4,
+      "wa": 4,
+      "onlySl": ["webpack"],
+      "onlyWa": ["Hammer.js"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.whitehouse.gov",
+      "category": "government",
+      "loaded": true,
+      "sl": 14,
+      "wa": 14,
+      "onlySl": ["HTTP/2", "JSON-LD", "Nginx", "Vuetify", "Vue.js"],
+      "onlyWa": ["Amazon Web Services", "Priority Hints", "Preact", "Parse.ly", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.usa.gov",
+      "category": "government",
+      "loaded": true,
+      "sl": 12,
+      "wa": 13,
+      "onlySl": ["HTTP/2", "JSON-LD", "Roboto", "webpack"],
+      "onlyWa": ["USWDS", "Amazon Web Services", "web-vitals", "Siteimprove", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://european-union.europa.eu",
+      "category": "government",
+      "loaded": true,
+      "sl": 10,
+      "wa": 8,
+      "onlySl": ["HTTP/2", "Inter", "JSON-LD", "Matomo", "Stimulus"],
+      "onlyWa": ["Animate.css", "Amazon Web Services", "Open Graph"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.un.org",
+      "category": "government",
+      "loaded": true,
+      "sl": 14,
+      "wa": 15,
+      "onlySl": ["Bootstrap", "HTTP/2", "Roboto", "Stencil", "styled-components"],
+      "onlyWa": ["Amazon ALB", "Amazon Web Services", "Drupal Multisite", "jQuery CDN", "Kaltura", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.beijing.gov.cn",
+      "category": "government",
+      "loaded": true,
+      "sl": 8,
+      "wa": 6,
+      "onlySl": ["JSON-LD", "Vuetify", "webpack", "Vue.js"],
+      "onlyWa": ["Hammer.js", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.ndrc.gov.cn",
+      "category": "government",
+      "loaded": true,
+      "sl": 4,
+      "wa": 3,
+      "onlySl": ["Baidu Tongji"],
+      "onlyWa": [],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.notion.so",
+      "category": "saas",
+      "loaded": true,
+      "sl": 19,
+      "wa": 22,
+      "onlySl": ["Cloudflare", "Google Ads", "Google Ads Conversion", "Google AdSense", "HTTP/2", "JSON-LD", "Microsoft Clarity", "Snapchat Pixel", "Vercel"],
+      "onlyWa": [
+        "Sentry",
+        "Turbopack",
+        "Python",
+        "Tailwind CSS",
+        "Amazon Web Services",
+        "Priority Hints",
+        "Transcend",
+        "Statsig",
+        "OpenAI Ads Measurement Pixel",
+        "DoubleClick Floodlight",
+        "Naver Analytics",
+        "Open Graph",
+        "PyScript"
+      ],
+      "versionConflicts": 3
+    },
+    {
+      "url": "https://www.figma.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 10,
+      "wa": 10,
+      "onlySl": ["Amazon CloudFront", "HTTP/2", "JSON-LD", "Netlify", "Netlify Edge", "webpack"],
+      "onlyWa": ["Sanity", "Sentry", "Priority Hints", "Statsig", "Framer Motion", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.airtable.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 11,
+      "wa": 20,
+      "onlySl": ["Amazon CloudFront", "Google Ads", "HTTP/2", "Slick", "Vercel"],
+      "onlyWa": ["Sanity", "Turbopack", "Sentry", "Python", "Tailwind CSS", "GSAP", "Priority Hints", "Lucide", "Airtable", "Transcend", "Framer Motion", "Qualified", "Open Graph", "PyScript"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://stripe.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 7,
+      "wa": 8,
+      "onlySl": ["HTTP/2", "JSON-LD", "Nginx", "webpack"],
+      "onlyWa": ["Cart Functionality", "Sentry", "Three.js", "Priority Hints", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.intercom.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 16,
+      "wa": 16,
+      "onlySl": ["Amazon CloudFront", "DOMPurify", "HTTP/2", "Inter", "Intercom Articles", "JSON-LD", "Vercel", "webpack"],
+      "onlyWa": ["Sanity", "Sentry", "Turbopack", "Base UI", "Brightcove", "Priority Hints", "Framer Motion", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.hubspot.com",
+      "category": "saas",
+      "loaded": false,
+      "sl": 16,
+      "wa": 24,
+      "onlySl": ["HTTP/2", "JSON-LD", "Snapchat Pixel", "styled-components", "webpack"],
+      "onlyWa": [
+        "Amazon Webstore",
+        "HubSpot CMS Hub",
+        "Podsights",
+        "Innovid Advertising Measurement",
+        "Impact",
+        "Amazon Advertising",
+        "Priority Hints",
+        "HubSpot Cookie Policy Banner",
+        "Goober",
+        "Preact",
+        "Intellimize",
+        "HubSpot Chat",
+        "HubSpot Analytics",
+        "Open Graph"
+      ],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://mailchimp.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 17,
+      "wa": 19,
+      "onlySl": ["Google Ads", "Google Ads Conversion", "Google AdSense", "HTTP/2", "JSON-LD", "Mailchimp", "Stencil", "styled-components", "webpack"],
+      "onlyWa": [
+        "Envoy",
+        "Amazon Web Services",
+        "DoubleClick Floodlight",
+        "Microsoft Advertising",
+        "Google Analytics",
+        "Priority Hints",
+        "BugSnag",
+        "Boomerang",
+        "Akamai mPulse",
+        "web-vitals",
+        "Open Graph"
+      ],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://zoom.us",
+      "category": "saas",
+      "loaded": true,
+      "sl": 6,
+      "wa": 12,
+      "onlySl": ["HTTP/2", "JSON-LD"],
+      "onlyWa": ["Cart Functionality", "GSAP", "Azure", "Priority Hints", "Optimizely", "Linkedin Insight Tag", "Open Graph", "HTTP/3"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://slack.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 20,
+      "wa": 23,
+      "onlySl": ["Google Ads", "Google Ads Conversion", "Google AdSense", "HTTP/2", "Pardot", "Snapchat Pixel", "Universal Analytics", "webpack"],
+      "onlyWa": [
+        "TechTarget",
+        "Salesforce",
+        "Envoy",
+        "Schema App",
+        "Salesforce Marketing Cloud Account Engagement",
+        "DoubleClick Floodlight",
+        "Demandbase",
+        "Contentsquare",
+        "Optimizely",
+        "Clearbit Reveal",
+        "Open Graph",
+        "HTTP/3"
+      ],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.dropbox.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 6,
+      "wa": 9,
+      "onlySl": ["gRPC-Web", "HTTP/2", "JSON-LD"],
+      "onlyWa": ["Sentry", "React", "PayPal", "Priority Hints", "Lenis", "HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.atlassian.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 14,
+      "wa": 20,
+      "onlySl": ["Confluence", "D3.js", "HTTP/2", "Intercom Articles", "JSON-LD", "Parcel", "webpack"],
+      "onlyWa": [
+        "Uniform Digital Experience",
+        "Atlassian Jira",
+        "Sentry",
+        "Algolia",
+        "Java",
+        "Amazon Web Services",
+        "React",
+        "Priority Hints",
+        "Statsig",
+        "Linkedin Insight Tag",
+        "Amazon S3",
+        "Open Graph",
+        "HTTP/3"
+      ],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://vercel.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 6,
+      "wa": 8,
+      "onlySl": ["HTTP/2", "JSON-LD", "Vercel", "Web App Manifest"],
+      "onlyWa": ["Sentry", "Radix UI", "Base UI", "Sift", "Rudderstack", "Vercel Analytics"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.netlify.com",
+      "category": "saas",
+      "loaded": false,
+      "sl": 25,
+      "wa": 22,
+      "onlySl": ["Google Ads", "Google Ads Conversion", "Google AdSense", "HTTP/2", "JSON-LD", "Netlify Edge", "Roboto", "Snapchat Pixel", "Vite", "webpack"],
+      "onlyWa": ["Amplitude", "Priority Hints", "Goober", "Preact", "PartnerStack", "HubSpot Analytics", "DoubleClick Floodlight", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.cloudflare.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 8,
+      "wa": 17,
+      "onlySl": ["Emotion", "HTTP/2", "JSON-LD"],
+      "onlyWa": ["Radix UI", "Tailwind CSS", "GSAP", "React", "Priority Hints", "Lucide", "Framer Motion", "Cloudflare Zaraz", "Google Analytics", "Linkedin Insight Tag", "Open Graph", "HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.datadoghq.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 33,
+      "wa": 37,
+      "onlySl": ["Element Plus", "Element UI", "Google Ads", "Google Ads Conversion", "Google AdSense", "HTTP/2", "JSON-LD", "Roboto", "Snapchat Pixel", "Universal Analytics", "Vue.js"],
+      "onlyWa": [
+        "Typesense",
+        "Python",
+        "Tailwind CSS",
+        "Amazon Web Services",
+        "Cloudflare",
+        "AdRoll CMP System",
+        "Transcend",
+        "Signals",
+        "Blotout EdgeTag",
+        "Quora Pixel",
+        "DoubleClick Floodlight",
+        "Demandbase",
+        "crypto-js",
+        "CaliberMind",
+        "PyScript",
+        "Open Graph"
+      ],
+      "versionConflicts": 3
+    },
+    {
+      "url": "https://mixpanel.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 26,
+      "wa": 24,
+      "onlySl": ["Framer", "Google Ads", "Google Ads Conversion", "Google AdSense", "Google Cloud CDN", "HTTP/2", "Inter", "JSON-LD", "Next.js", "Nginx", "Snapchat Pixel"],
+      "onlyWa": ["Framer Sites", "Onsen UI", "DoubleClick Floodlight", "6sense", "Priority Hints", "Qualified", "OpenAI Ads Measurement Pixel", "Framer Motion", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://segment.com",
+      "category": "saas",
+      "loaded": true,
+      "sl": 21,
+      "wa": 37,
+      "onlySl": ["Google Ads", "HTTP/2", "Snapchat Pixel"],
+      "onlyWa": [
+        "Adobe Experience Manager",
+        "Algolia",
+        "Java",
+        "Python",
+        "ZURB Foundation",
+        "Amazon Web Services",
+        "Yahoo Advertising",
+        "VWO",
+        "Sift",
+        "Salesloft",
+        "Adobe Target",
+        "Adobe Experience Platform Identity Service",
+        "StackAdapt",
+        "Silktide",
+        "Qualified",
+        "OpenAI Ads Measurement Pixel",
+        "DoubleClick Floodlight",
+        "6sense",
+        "Open Graph",
+        "PyScript"
+      ],
+      "versionConflicts": 5
+    },
+    {
+      "url": "https://www.coursera.org",
+      "category": "education",
+      "loaded": true,
+      "sl": 26,
+      "wa": 24,
+      "onlySl": [
+        "Amazon CloudFront",
+        "Apollo Client",
+        "D3.js",
+        "Envoy",
+        "Express",
+        "Google Ads",
+        "Google Ads Conversion",
+        "Google AdSense",
+        "HTTP/2",
+        "JSON-LD",
+        "Next.js",
+        "Snap Pixel",
+        "Snapchat Pixel",
+        "Node.js",
+        "React"
+      ],
+      "onlyWa": [
+        "TypeScript",
+        "GraphQL",
+        "JSS",
+        "Amazon Web Services",
+        "DoubleClick Floodlight",
+        "Priority Hints",
+        "Statsig",
+        "Quora Pixel",
+        "OpenAI Ads Measurement Pixel",
+        "Impact",
+        "Google Analytics",
+        "Apollo",
+        "Open Graph"
+      ],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.edx.org",
+      "category": "education",
+      "loaded": true,
+      "sl": 17,
+      "wa": 15,
+      "onlySl": ["Amazon CloudFront", "Cloudflare", "Element Plus", "Element UI", "HTTP/2", "Inter", "JSON-LD", "webpack", "Vue.js"],
+      "onlyWa": ["Tailwind CSS", "shadcn/ui", "Plyr", "Radix UI", "Priority Hints", "Lucide", "Linkedin Insight Tag", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.udemy.com",
+      "category": "education",
+      "loaded": true,
+      "sl": 20,
+      "wa": 10,
+      "onlySl": ["Amplitude", "Cloudflare", "Core-js", "Element Plus", "Element UI", "Google Ads", "HTTP/2", "JSON-LD", "Stencil", "styled-components", "Web App Manifest", "Vue.js"],
+      "onlyWa": ["Turbopack", "UpSellit"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.khanacademy.org",
+      "category": "education",
+      "loaded": true,
+      "sl": 4,
+      "wa": 3,
+      "onlySl": ["Apollo Client", "HTTP/2", "webpack"],
+      "onlyWa": ["Clever", "Amazon Web Services"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.tsinghua.edu.cn",
+      "category": "education",
+      "loaded": true,
+      "sl": 6,
+      "wa": 4,
+      "onlySl": ["HTTP/2", "Spring"],
+      "onlyWa": [],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.pku.edu.cn",
+      "category": "education",
+      "loaded": true,
+      "sl": 3,
+      "wa": 3,
+      "onlySl": [],
+      "onlyWa": [],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.mit.edu",
+      "category": "education",
+      "loaded": true,
+      "sl": 9,
+      "wa": 10,
+      "onlySl": ["SystemJS"],
+      "onlyWa": ["Open Graph", "Babel"],
+      "versionConflicts": 3
+    },
+    {
+      "url": "https://www.stanford.edu",
+      "category": "education",
+      "loaded": true,
+      "sl": 12,
+      "wa": 19,
+      "onlySl": ["Emotion", "HTTP/2", "Netlify Edge"],
+      "onlyWa": ["Shopify", "Storyblok", "Turbopack", "Tailwind CSS", "Headless UI", "Priority Hints", "Framer Motion", "Font Awesome", "Contentsquare", "Open Graph"],
+      "versionConflicts": 3
+    },
+    {
+      "url": "https://www.codecademy.com",
+      "category": "education",
+      "loaded": true,
+      "sl": 23,
+      "wa": 23,
+      "onlySl": ["Apollo Client", "Cloudflare", "HTTP/2", "JSON-LD", "Reddit Pixel", "Snapchat Pixel", "webpack"],
+      "onlyWa": ["Zone.js", "React Aria", "Sprig", "Quora Pixel", "Pepperjam", "Framer Motion", "Open Graph", "Prism"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.freecodecamp.org",
+      "category": "education",
+      "loaded": true,
+      "sl": 12,
+      "wa": 16,
+      "onlySl": ["HTTP/2", "Stencil", "styled-components"],
+      "onlyWa": ["Monaco Editor", "Tailwind CSS", "React", "Font Awesome", "Open Graph", "Prism", "HTTP/3"],
+      "versionConflicts": 3
+    },
+    {
+      "url": "https://www.zhihu.com",
+      "category": "community",
+      "loaded": true,
+      "sl": 11,
+      "wa": 10,
+      "onlySl": ["Baidu Tongji", "FileSaver", "HTTP/2", "Module Federation", "OpenSearch", "webpack"],
+      "onlyWa": ["Sentry", "React Native for Web", "Hammer.js", "Open Graph", "HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.douban.com",
+      "category": "community",
+      "loaded": true,
+      "sl": 6,
+      "wa": 4,
+      "onlySl": ["HTTP/2", "Matomo", "Matomo Tag Manager", "Module Federation", "webpack"],
+      "onlyWa": ["Matomo Analytics", "Google Analytics", "Douban"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.reddit.com",
+      "category": "community",
+      "loaded": true,
+      "sl": 2,
+      "wa": 4,
+      "onlySl": ["HTTP/2"],
+      "onlyWa": ["Reddit", "Python", "Tailwind CSS"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://news.ycombinator.com",
+      "category": "community",
+      "loaded": true,
+      "sl": 3,
+      "wa": 2,
+      "onlySl": ["HTTP/2"],
+      "onlyWa": [],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://stackoverflow.com",
+      "category": "community",
+      "loaded": true,
+      "sl": 12,
+      "wa": 2,
+      "onlySl": ["Google Analytics", "Google Identity", "Google Tag Manager", "HTTP/2", "jQuery", "JSON-LD", "OneTrust", "OpenSearch", "Stimulus", "Svelte", "webpack"],
+      "onlyWa": ["X-Clacks-Overhead"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://discourse.org",
+      "category": "community",
+      "loaded": true,
+      "sl": 13,
+      "wa": 16,
+      "onlySl": ["Google Ads", "HTTP/2", "Inter", "JSON-LD", "styled-components"],
+      "onlyWa": ["Ruby", "Amazon Web Services", "Priority Hints", "Lucide", "Plausible", "Ahrefs", "Open Graph", "HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.v2ex.com",
+      "category": "community",
+      "loaded": true,
+      "sl": 3,
+      "wa": 4,
+      "onlySl": ["HTTP/2"],
+      "onlyWa": ["AngularJS", "HTTP/3"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://gitee.com",
+      "category": "community",
+      "loaded": true,
+      "sl": 6,
+      "wa": 6,
+      "onlySl": ["Ant Design", "Ant Design Vue", "JSON-LD", "Vue.js"],
+      "onlyWa": ["Sentry", "Turbopack", "Swiper", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.youtube.com",
+      "category": "video",
+      "loaded": true,
+      "sl": 6,
+      "wa": 9,
+      "onlySl": ["HTTP/2", "OpenSearch", "Roboto"],
+      "onlyWa": ["YouTube", "XRegExp", "Hammer.js", "DoubleClick Floodlight", "Open Graph", "HTTP/3"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.bilibili.com",
+      "category": "video",
+      "loaded": true,
+      "sl": 8,
+      "wa": 7,
+      "onlySl": ["HTTP/2", "Lit", "webpack"],
+      "onlyWa": ["Element UI", "crypto-js"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.netflix.com",
+      "category": "video",
+      "loaded": true,
+      "sl": 9,
+      "wa": 8,
+      "onlySl": ["HTTP/2", "Stencil", "styled-components", "webpack"],
+      "onlyWa": ["Jscrambler", "Zipkin", "Open Graph"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.twitch.tv",
+      "category": "video",
+      "loaded": true,
+      "sl": 8,
+      "wa": 8,
+      "onlySl": ["HTTP/2", "Inter", "JSON-LD", "OpenSearch", "Stencil", "webpack"],
+      "onlyWa": ["React", "React Router", "Amazon Advertising", "Kasada", "comScore", "Open Graph"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.spotify.com",
+      "category": "video",
+      "loaded": true,
+      "sl": 12,
+      "wa": 18,
+      "onlySl": ["HTTP/2", "OpenSearch", "Universal Analytics"],
+      "onlyWa": ["Sentry", "React", "React Router", "Spotify Widgets", "React Aria", "Goober", "Snap Pixel", "Spotify Web API", "Open Graph"],
+      "versionConflicts": 3
+    },
+    {
+      "url": "https://www.iqiyi.com",
+      "category": "video",
+      "loaded": true,
+      "sl": 7,
+      "wa": 6,
+      "onlySl": ["HTTP/2", "JSON-LD", "webpack"],
+      "onlyWa": ["Alibaba Cloud Object Storage Service", "FingerprintJS"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.youku.com",
+      "category": "video",
+      "loaded": true,
+      "sl": 8,
+      "wa": 10,
+      "onlySl": ["Django", "HTTP/2", "Nginx", "Python"],
+      "onlyWa": ["Envoy", "React", "Tanx", "Swiper", "Alibaba Cloud CDN", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://vimeo.com",
+      "category": "video",
+      "loaded": true,
+      "sl": 12,
+      "wa": 7,
+      "onlySl": ["Cloudflare", "DOMPurify", "Google Cloud CDN", "Google Fonts", "HTTP/2", "OpenSearch", "Stencil", "styled-components", "webpack"],
+      "onlyWa": ["Transcend", "Salesforce Marketing Cloud Account Engagement", "Google Tag Manager", "Elfsight"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://github.com",
+      "category": "developer",
+      "loaded": true,
+      "sl": 9,
+      "wa": 9,
+      "onlySl": ["GitHub Pages", "HTTP/2", "Lit", "OpenSearch", "Stimulus", "webpack"],
+      "onlyWa": ["Three.js", "React", "React Router", "GSAP", "Priority Hints", "Open Graph"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://gitlab.com",
+      "category": "developer",
+      "loaded": true,
+      "sl": 25,
+      "wa": 16,
+      "onlySl": [
+        "Atom",
+        "Cloudflare",
+        "Core-js",
+        "Google Ads",
+        "Google Ads Conversion",
+        "Google AdSense",
+        "Hotjar",
+        "HTTP/2",
+        "JSON-LD",
+        "Microsoft Clarity",
+        "Snapchat Pixel",
+        "Stencil",
+        "styled-components",
+        "Universal Analytics",
+        "Vimeo",
+        "Vite"
+      ],
+      "onlyWa": ["Sentry", "GitLab", "Ruby", "Ruby on Rails", "Qualified", "Optimizely", "Contentsquare", "Dreamdata"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://bitbucket.org",
+      "category": "developer",
+      "loaded": true,
+      "sl": 12,
+      "wa": 15,
+      "onlySl": ["Confluence", "D3.js", "HTTP/2", "Intercom Articles", "JSON-LD", "Parcel"],
+      "onlyWa": ["Uniform Digital Experience", "Sentry", "Algolia", "Amazon Web Services", "Priority Hints", "Statsig", "Linkedin Insight Tag", "Amazon S3", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.npmjs.com",
+      "category": "developer",
+      "loaded": true,
+      "sl": 3,
+      "wa": 3,
+      "onlySl": ["HTTP/2"],
+      "onlyWa": ["AngularJS"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://pypi.org",
+      "category": "developer",
+      "loaded": true,
+      "sl": 10,
+      "wa": 9,
+      "onlySl": ["HTTP/2", "OpenSearch", "Statuspage", "Stimulus"],
+      "onlyWa": ["Plausible", "EthicalAds", "Open Graph"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://developer.mozilla.org",
+      "category": "developer",
+      "loaded": true,
+      "sl": 13,
+      "wa": 11,
+      "onlySl": ["Google Cloud CDN", "HTTP/2", "Inter", "Lit", "OpenSearch", "webpack"],
+      "onlyWa": ["Google Cloud Load Balancing", "Google Cloud", "Priority Hints", "Google Cloud Trace"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://docs.python.org",
+      "category": "developer",
+      "loaded": true,
+      "sl": 6,
+      "wa": 7,
+      "onlySl": ["highlight.js", "HTTP/2", "OpenSearch"],
+      "onlyWa": ["Sphinx", "Plausible", "Pygments", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://nodejs.org",
+      "category": "developer",
+      "loaded": true,
+      "sl": 6,
+      "wa": 8,
+      "onlySl": ["Cloudflare", "HTTP/2", "Vercel"],
+      "onlyWa": ["Turbopack", "Tailwind CSS", "Radix UI", "Priority Hints", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.php.net",
+      "category": "developer",
+      "loaded": true,
+      "sl": 9,
+      "wa": 4,
+      "onlySl": ["Atom", "Docusaurus", "Font Awesome", "HTTP/2", "Matomo", "Matomo Tag Manager", "OpenSearch", "Bootstrap"],
+      "onlyWa": ["Bunny", "RSS", "Open Graph"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://go.dev",
+      "category": "developer",
+      "loaded": true,
+      "sl": 7,
+      "wa": 7,
+      "onlySl": ["HTTP/2", "Material Icons", "Universal Analytics"],
+      "onlyWa": ["Google Cloud Load Balancing", "Google Cloud", "Google Cloud Trace"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.rust-lang.org",
+      "category": "developer",
+      "loaded": true,
+      "sl": 5,
+      "wa": 6,
+      "onlySl": ["HTTP/2"],
+      "onlyWa": ["Highlight.js", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://code.visualstudio.com",
+      "category": "developer",
+      "loaded": true,
+      "sl": 11,
+      "wa": 7,
+      "onlySl": ["Atom", "HTTP/2", "jQuery", "JSON-LD", "Stimulus", "Vuetify", "webpack", "Vue.js"],
+      "onlyWa": ["Azure", "Azure Monitor", "RSS", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://www.jetbrains.com",
+      "category": "developer",
+      "loaded": true,
+      "sl": 24,
+      "wa": 27,
+      "onlySl": ["Amazon CloudFront", "Google Ads", "Google Ads Conversion", "Google AdSense", "HTTP/2", "JSON-LD", "Nginx", "Snapchat Pixel", "Stimulus", "webpack"],
+      "onlyWa": [
+        "Amazon Webstore",
+        "Sentry",
+        "Python",
+        "React",
+        "React Router",
+        "Amazon Web Services",
+        "DoubleClick Floodlight",
+        "Amazon S3",
+        "Priority Hints",
+        "Quora Pixel",
+        "OpenAI Ads Measurement Pixel",
+        "Amazon Advertising",
+        "PyScript",
+        "Open Graph"
+      ],
+      "versionConflicts": 3
+    },
+    {
+      "url": "https://replit.com",
+      "category": "developer",
+      "loaded": true,
+      "sl": 14,
+      "wa": 13,
+      "onlySl": ["Apollo Client", "Cloudflare", "Element Plus", "Element UI", "Express", "HTTP/2", "JSON-LD", "Roboto", "Node.js", "Vue.js"],
+      "onlyWa": ["Sentry", "Turbopack", "Tailwind CSS", "React Aria", "Statsig", "Framer Motion", "Datadog", "JazzHR", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://codesandbox.io",
+      "category": "developer",
+      "loaded": true,
+      "sl": 8,
+      "wa": 7,
+      "onlySl": ["Cloudflare", "Emotion", "Google Cloud CDN", "HTTP/2", "webpack"],
+      "onlyWa": ["Stitches", "Priority Hints", "Goober", "Open Graph"],
+      "versionConflicts": 1
+    },
+    {
+      "url": "https://aws.amazon.com",
+      "category": "developer",
+      "loaded": true,
+      "sl": 10,
+      "wa": 15,
+      "onlySl": ["Adobe Experience Platform", "HTTP/2", "JSON-LD", "Parcel", "webpack"],
+      "onlyWa": [
+        "Adobe Experience Manager",
+        "Java",
+        "Python",
+        "Amazon Web Services",
+        "Snowplow Analytics",
+        "Adobe Experience Platform Identity Service",
+        "Adobe Analytics",
+        "Open Graph",
+        "ServiceNow",
+        "PyScript"
+      ],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://cloud.google.com",
+      "category": "developer",
+      "loaded": true,
+      "sl": 5,
+      "wa": 6,
+      "onlySl": ["Google Analytics", "HTTP/2", "Roboto"],
+      "onlyWa": ["PayPal", "Priority Hints", "Closure Library", "Open Graph"],
+      "versionConflicts": 0
+    },
+    {
+      "url": "https://www.digitalocean.com",
+      "category": "developer",
+      "loaded": true,
+      "sl": 21,
+      "wa": 14,
+      "onlySl": ["Cloudflare", "Google Ads", "HTTP/2", "Inter", "JSON-LD", "Snapchat Pixel", "Stencil", "styled-components", "webpack"],
+      "onlyWa": ["Sentry", "Schema App", "Pocus"],
+      "versionConflicts": 2
+    },
+    {
+      "url": "https://www.heroku.com",
+      "category": "developer",
+      "loaded": true,
+      "sl": 23,
+      "wa": 23,
+      "onlySl": ["HTTP/2", "JSON-LD", "Stencil", "styled-components", "webpack"],
+      "onlyWa": ["Cloudflare", "Priority Hints", "Parse.ly", "Masonry", "Open Graph"],
+      "versionConflicts": 2
+    }
+  ]
+}
