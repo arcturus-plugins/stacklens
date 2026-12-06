@@ -1,0 +1,10 @@
+node_modules
+.wxt
+.output
+.verify
+.tmp
+.playwright-profile
+.workbuddy
+stats.html
+*.log
+.DS_Store
