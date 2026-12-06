@@ -160,3 +160,7 @@ src/signatures/              the signature database, one JSON file per domain
 ```
 
 ![Popup](docs/preview.png)
+
+## Licence
+
+MIT — see [LICENSE](LICENSE). The signature database is original work released under the same terms: no rule was copied from another fingerprint project, only written from vendor documentation, published headers, package metadata and direct observation of live pages. Bundled assets keep their own licences — simple-icons is CC0 1.0, the Victor Mono subset is SIL OFL 1.1, and the dependency set is listed in [docs/licenses.md](docs/licenses.md).

@@ -41,4 +41,4 @@ Overlapping names with the earlier sections were removed mechanically before mer
 
 ## Database licence
 
-The signature database in `src/signatures/*.json` is original work distributed with the extension under the project licence. No third-party fingerprint dataset is bundled.
+The signature database in `src/signatures/*.json` is original work distributed with the extension under the MIT licence. No third-party fingerprint dataset is bundled.
