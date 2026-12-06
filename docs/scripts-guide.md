@@ -12,19 +12,19 @@
 
 ### 1. 日常与发布
 
-| 命令              | 脚本                   | 读 → 写                                                                     | 联网 / 浏览器 |
-| ----------------- | ---------------------- | --------------------------------------------------------------------------- | ------------- |
-| `pnpm test`       | `run-tests.mjs`        | `tests/*.test.ts` → 打包到 `.tmp/` 后运行，打印通过数，失败退出码 1         | 否            |
-| `pnpm bench`      | `run-bench.mjs`        | `tests/bench.ts` → 同上，打印各场景耗时（毫秒）                             | 否            |
-| `pnpm icons`      | `make-icons.mjs`       | `assets/icon.png` → `public/icon/*.png`（16/32/48/96/128）                  | 否            |
+| 命令              | 脚本                   | 读 → 写                                                                          | 联网 / 浏览器 |
+| ----------------- | ---------------------- | -------------------------------------------------------------------------------- | ------------- |
+| `pnpm test`       | `run-tests.mjs`        | `tests/*.test.ts` → 打包到 `.tmp/` 后运行，打印通过数，失败退出码 1              | 否            |
+| `pnpm bench`      | `run-bench.mjs`        | `tests/bench.ts` → 同上，打印各场景耗时（毫秒）                                  | 否            |
+| `pnpm icons`      | `make-icons.mjs`       | `assets/icon.png` → `public/icon/*.png`（16/32/48/96/128）                       | 否            |
 | `pnpm tech-icons` | `build-tech-icons.mjs` | `src/signatures/data` 里的名称 + `simple-icons` 包 → `public/tech-icons.json.gz` | 否            |
-| `pnpm licenses`   | `licenses.mjs`         | `package.json` + 已安装依赖 → `docs/licenses.md`                            | 否            |
+| `pnpm licenses`   | `licenses.mjs`         | `package.json` + 已安装依赖 → `docs/licenses.md`                                 | 否            |
 
 ### 2. 改规则时的检查和取证
 
 | 命令                             | 脚本                                    | 读 → 写                                                                                                           | 联网 / 浏览器              |
 | -------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| `pnpm audit`                     | `audit-db.mjs` + `check-signatures.mjs` | `src/signatures/data/*.json` → 只打印：结构、正则、重名、悬空 implies、覆盖率；有问题退出码 1                          | 否                         |
+| `pnpm audit`                     | `audit-db.mjs` + `check-signatures.mjs` | `src/signatures/data/*.json` → 只打印：结构、正则、重名、悬空 implies、覆盖率；有问题退出码 1                     | 否                         |
 | `pnpm verify`                    | `verify-live.mjs`                       | 硬编码的站点列表 → 用普通 HTTP 抓页面，打印命中了什么，顺带写 `.tmp/live-check.json`                              | 联网，无浏览器             |
 | `pnpm candidates <signals.json>` | `find-candidates.mjs`                   | 一份 `PageSignals`（结构见 `src/engine/types.ts`）→ 打印数据库里没有的脚本域名/全局变量/cookie，可 `--out` 存队列 | 否                         |
 | `pnpm probe:globals <url...>`    | `probe-globals.mjs`                     | 真实页面 → 打印 window 上候选全局变量的实际值，用来给新规则找证据                                                 | 联网 + 无头 Edge，不写文件 |
