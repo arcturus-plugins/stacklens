@@ -6,6 +6,7 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { keysFor as aliasKeys } from "./aliases.ts";
+import { argValue as parseArg } from "./lib/args.ts";
 import type { AuditDetection, AuditFile } from "./lib/audit.ts";
 import { detectionsOf } from "./lib/audit.ts";
 import type { DiffReport, DiffSiteRow, DiffVersionRow, VersionKind } from "./lib/reports.ts";
@@ -14,10 +15,7 @@ import { jsonText, readJson } from "./lib/json.ts";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // Usage: node scripts/audit-analysis.ts [--in docs/live-audit-raw.json] [--suffix ""]
 const args = process.argv.slice(2);
-const argValue = (flag: string, fallback: string): string => {
-  const at = args.indexOf(flag);
-  return at >= 0 && args[at + 1] !== undefined ? args[at + 1] : fallback;
-};
+const argValue = (flag: string, fallback: string): string => parseArg(args, flag, fallback);
 const rawPath = join(ROOT, argValue("--in", "docs/live-audit-raw.json"));
 const suffix = argValue("--suffix", "");
 const mdPath = join(ROOT, `docs/live-audit-report${suffix}.md`);

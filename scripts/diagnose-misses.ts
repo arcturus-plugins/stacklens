@@ -11,6 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { TechnologyDefinition } from "../src/engine/types.ts";
 import { keysFor } from "./aliases.ts";
+import { argValue as parseArg } from "./lib/args.ts";
 import type { AuditFile, WappalyzerHit } from "./lib/audit.ts";
 import type { DiagnosisReport, DiffMissCase, DiagnosisTech, MissCause } from "./lib/reports.ts";
 import { detectionsOf } from "./lib/audit.ts";
@@ -18,10 +19,7 @@ import { isObject, jsonText, readJson } from "./lib/json.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-const argValue = (flag: string, fallback: string): string => {
-  const at = args.indexOf(flag);
-  return at >= 0 && args[at + 1] !== undefined ? args[at + 1] : fallback;
-};
+const argValue = (flag: string, fallback: string): string => parseArg(args, flag, fallback);
 const rawPath = join(ROOT, argValue("--in", "docs/live-audit-raw.json"));
 const suffix = argValue("--suffix", "");
 const outJson = join(ROOT, `docs/live-audit-diagnosis${suffix}.json`);

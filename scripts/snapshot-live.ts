@@ -12,6 +12,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 import { build } from "vite";
 import type { Database, Detection, PageSignals } from "../src/engine/types.ts";
+import { argValue as parseArg } from "./lib/args.ts";
 import { errorText, jsonText } from "./lib/json.ts";
 
 /** The two entry points tests/harness.ts re-exports from the engine. */
@@ -39,10 +40,7 @@ interface Fixture {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-const arg = (name: string, fallback: string): string => {
-  const i = args.indexOf(`--${name}`);
-  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
-};
+const arg = (name: string, fallback: string): string => parseArg(args, `--${name}`, fallback);
 
 const sitesFile = join(ROOT, arg("sites", "tests/sites/live-sites.json"));
 const limit = Number(arg("limit", "0")) || Infinity;
@@ -98,7 +96,7 @@ interface Collected {
 }
 
 function collect(html: string, cookieNames: string[], response: Response): Collected {
-  const scriptSrc = [...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)].map((m) => decode(m[1])).slice(0, 120);
+  const scriptSrc = [...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)].map((m) => decode(m[1] ?? "")).slice(0, 120);
 
   const styleSrc = [...html.matchAll(/<link\b[^>]*>/gi)]
     .filter((m) => /rel\s*=\s*["'][^"']*stylesheet/i.test(m[0]))
@@ -115,12 +113,12 @@ function collect(html: string, cookieNames: string[], response: Response): Colle
   }
 
   const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc)[^>]*>([\s\S]*?)<\/script>/gi)]
-    .map((m) => stripTags(decode(m[1])).slice(0, 2000))
+    .map((m) => stripTags(decode(m[1] ?? "")).slice(0, 2000))
     .filter((body) => body.length > 8)
     .slice(0, 20);
 
   const comments = [...html.matchAll(/<!--([\s\S]*?)-->/g)]
-    .map((m) => stripTags(decode(m[1])).slice(0, 400))
+    .map((m) => stripTags(decode(m[1] ?? "")).slice(0, 400))
     .filter(Boolean)
     .slice(0, 20);
 

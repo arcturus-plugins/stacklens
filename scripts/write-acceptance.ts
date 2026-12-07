@@ -573,14 +573,15 @@ const phaseRows = (() => {
 
 if (phaseRows.length) {
   const LABEL: Record<string, string> = {
-    page: "页面信号采集（DOM/文本/CSS/注释）",
+    page: "页面信号采集（DOM/CSS/注释）",
     scripts: "外部脚本正文抓取",
     assetHeads: "脚本与样式头部抓取（4 KB）",
-    robots: "robots.txt",
+    robots: "robots.txt（已移除，仅历史数据）",
     database: "规则匹配（`analyze`）",
     dom: "DOM 选择器快照",
-    globals: "窗口全局读取",
-    runtime: "运行时版本读取",
+    main: "主世界读取（全局 + 运行时版本）",
+    globals: "窗口全局读取（已合并，仅历史数据）",
+    runtime: "运行时版本读取（已合并，仅历史数据）",
     cookies: "Cookie 读取",
     merge: "主机名缓存合并",
   };

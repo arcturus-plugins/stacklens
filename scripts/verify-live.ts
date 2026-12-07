@@ -108,7 +108,7 @@ interface Collected {
 }
 
 function collect(html: string, cookieNames: string[]): Collected {
-  const scriptSrc = [...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)].map((m) => decode(m[1]));
+  const scriptSrc = [...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)].map((m) => decode(m[1] ?? ""));
 
   const styleSrc = [...html.matchAll(/<link\b[^>]*>/gi)]
     .filter((m) => /rel\s*=\s*["'][^"']*stylesheet/i.test(m[0]))
@@ -123,7 +123,7 @@ function collect(html: string, cookieNames: string[]): Collected {
     (meta[name.toLowerCase()] ??= []).push(content.slice(0, 300));
   }
 
-  const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => stripTags(m[1]).slice(0, 2000)).filter((body) => body.length > 8);
+  const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => stripTags(m[1] ?? "").slice(0, 2000)).filter((body) => body.length > 8);
 
   const cookies: Record<string, string[]> = {};
   for (const name of cookieNames) cookies[name] = [""];

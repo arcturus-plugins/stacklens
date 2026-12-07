@@ -11,6 +11,7 @@
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
     "strict": true,
+    "noUncheckedIndexedAccess": true,
     "skipLibCheck": true
   },
   "include": ["scripts/**/*.ts"]

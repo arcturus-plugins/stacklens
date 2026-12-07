@@ -12,15 +12,13 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { AuditFile, AuditRecord } from "./lib/audit.ts";
 import { detectionsOf } from "./lib/audit.ts";
+import { argValue as parseArg } from "./lib/args.ts";
 import { jsonText, readJson } from "./lib/json.ts";
 import type { CompareReport, MoveRow } from "./lib/reports.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-const argValue = (flag: string, fallback: string): string => {
-  const at = args.indexOf(flag);
-  return at >= 0 && args[at + 1] !== undefined ? args[at + 1] : fallback;
-};
+const argValue = (flag: string, fallback: string): string => parseArg(args, flag, fallback);
 
 const beforePath = join(ROOT, argValue("--before", "docs/live-audit-raw.json"));
 const afterPath = join(ROOT, argValue("--after", "docs/live-audit-raw-after.json"));

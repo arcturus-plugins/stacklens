@@ -601,13 +601,15 @@ function readable(hex: string): string {
     const c = channel / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
-  const luminance = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+  // `noUncheckedIndexedAccess`: a channel read is `number | undefined`; the
+  // array always has three entries, but the fallback keeps the arithmetic honest.
+  const luminance = 0.2126 * (linear[0] ?? 0) + 0.7152 * (linear[1] ?? 0) + 0.0722 * (linear[2] ?? 0);
 
   if (1.05 / (luminance + 0.05) >= 1.55) return hex;
 
   const ink = [17, 24, 39];
   return channels
-    .map((channel, index) => Math.round(channel * 0.6 + ink[index] * 0.4))
+    .map((channel, index) => Math.round(channel * 0.6 + (ink[index] ?? 0) * 0.4))
     .map((channel) => channel.toString(16).padStart(2, "0"))
     .join("")
     .toUpperCase();

@@ -33,5 +33,9 @@ await build({
 });
 
 const run = spawnSync(process.execPath, [join(outdir, "engine.test.mjs")], { stdio: "inherit" });
+// Manifest checks read the built .output, so they run as their own process.
+// Exit 2 means "no build present" — a warning, not a failure; CI builds first.
+const manifest = spawnSync(process.execPath, [join(root, "scripts", "check-manifest.ts")], { stdio: "inherit", cwd: root });
 
+if (manifest.status !== 0 && manifest.status !== 2) process.exit(1);
 process.exit(run.status ?? 1);

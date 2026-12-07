@@ -115,7 +115,7 @@ if (!urls.length) {
 }
 
 const profile = mkdtempSync(join(tmpdir(), "stacklens-probe-"));
-const edgeBinary = EDGE.find((path) => existsSync(path)) ?? EDGE[0];
+const edgeBinary = EDGE.find((path) => existsSync(path)) ?? EDGE[0] ?? "msedge";
 
 const child = spawn(
   edgeBinary,

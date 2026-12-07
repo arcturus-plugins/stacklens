@@ -26,5 +26,38 @@ await build({
   },
 });
 
-const run = spawnSync(process.execPath, ["--expose-gc", join(outdir, "bench.mjs")], { stdio: "inherit" });
-process.exit(run.status ?? 1);
+const run = spawnSync(process.execPath, ["--expose-gc", join(outdir, "bench.mjs")], { encoding: "utf8" });
+process.stdout.write(run.stdout ?? "");
+process.stderr.write(run.stderr ?? "");
+
+if (run.status !== 0) process.exit(run.status ?? 1);
+
+// A regression gate, not a stopwatch: the numbers below are ~3x the values this
+// machine reports, so GC noise passes but a return to the 169 ms / 524 ms floor
+// does not. Override with BENCH_MAX_MS for a slower machine.
+const ceiling = Number(process.env.BENCH_MAX_MS ?? 150);
+const expectations: Array<{ scenario: string; max: number }> = [
+  { scenario: "typical", max: ceiling },
+  { scenario: "script urls only", max: ceiling },
+  { scenario: "dom only", max: 30 },
+];
+
+let failed = false;
+
+for (const { scenario, max } of expectations) {
+  const line = (run.stdout ?? "").split("\n").find((candidate) => candidate.startsWith(`${scenario}: `));
+  const average = Number(/avg ([\d.]+)ms/.exec(line ?? "")?.[1]);
+
+  if (!Number.isFinite(average)) {
+    console.error(`bench: no result for "${scenario}"`);
+    failed = true;
+    continue;
+  }
+
+  if (average > max) {
+    console.error(`bench: ${scenario} ${average.toFixed(1)}ms exceeds ${max}ms`);
+    failed = true;
+  }
+}
+
+if (failed) process.exit(1);

@@ -20,6 +20,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { AuditDetection, AuditRecord, AuditSide, WappalyzerRaw } from "./lib/audit.ts";
 import { summarize } from "./lib/audit.ts";
+import { argValue as parseArg } from "./lib/args.ts";
 import { jsonText, readJson } from "./lib/json.ts";
 
 /** A site list entry from tests/sites/live-sites.json. */
@@ -55,10 +56,7 @@ interface Pending {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-const arg = (name: string, fallback: string): string => {
-  const i = args.indexOf(`--${name}`);
-  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
-};
+const arg = (name: string, fallback: string): string => parseArg(args, `--${name}`, fallback);
 
 const EDGE = process.env.EDGE_PATH || "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const STACKLENS = join(ROOT, ".output", "chrome-mv3");
@@ -252,6 +250,8 @@ interface StackLensPayload {
       categories?: { name: string }[];
       versionEvidence?: { source: string }[];
       signals?: string[];
+      origins?: string[];
+      embedded?: boolean;
     }[];
   } | null;
 }
@@ -324,6 +324,8 @@ async function scanOne(slCdp: CDP, waCdp: CDP, site: SiteEntry): Promise<AuditRe
           categories: (d.categories || []).map((c) => c.name),
           versionEvidence: (d.versionEvidence || []).map((v) => v.source),
           signals: d.signals || [],
+          origins: d.origins ?? [],
+          embedded: d.embedded ?? false,
         })),
       };
     } else {
