@@ -12,13 +12,15 @@
 
 ### 1. 日常与发布
 
-| 命令              | 脚本                  | 读 → 写                                                                          | 联网 / 浏览器 |
-| ----------------- | --------------------- | -------------------------------------------------------------------------------- | ------------- |
-| `pnpm test`       | `run-tests.ts`        | `tests/*.test.ts` → 打包到 `.tmp/` 后运行，打印通过数，失败退出码 1              | 否            |
-| `pnpm bench`      | `run-bench.ts`        | `tests/bench.ts` → 同上，打印各场景耗时（毫秒）                                  | 否            |
-| `pnpm icons`      | `make-icons.ts`       | `assets/icon.png` → `public/icon/*.png`（16/32/48/96/128）                       | 否            |
-| `pnpm tech-icons` | `build-tech-icons.ts` | `src/signatures/data` 里的名称 + `simple-icons` 包 → `public/tech-icons.json.gz` | 否            |
-| `pnpm licenses`   | `licenses.ts`         | `package.json` + 已安装依赖 → `docs/licenses.md`                                 | 否            |
+| 命令                 | 脚本                                 | 读 → 写                                                                                                                                                   | 联网 / 浏览器 |
+| -------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `pnpm test`          | `run-tests.ts` + `check-manifest.ts` | `tests/*.test.ts` → 打包到 `.tmp/` 后运行；随后校验 `.output/*/manifest.json` 与 `package.json`、changelog、商店要求；失败退出码 1                        | 否            |
+| `pnpm bench`         | `run-bench.ts`                       | `tests/bench.ts` → 同上，打印各场景耗时（毫秒）；`typical`、`script urls only`、`dom only` 超过 `BENCH_MAX_MS`（默认 150）退出码 1                        | 否            |
+| `pnpm manifest`      | `check-manifest.ts`                  | `.output/chrome-mv3/manifest.json`、`.output/firefox-mv3/manifest.json`、`package.json`、`docs/changelog.md` → 只打印；`.output` 不存在时跳过（退出码 2） | 否            |
+| `pnpm check:release` | 组合命令                             | build 两个浏览器 → `check` → `manifest` → `bench` → 三个 zip                                                                                              | 否            |
+| `pnpm icons`         | `make-icons.ts`                      | `assets/icon.png` → `public/icon/*.png`（16/32/48/96/128）                                                                                                | 否            |
+| `pnpm tech-icons`    | `build-tech-icons.ts`                | `src/signatures/data` 里的名称 + `simple-icons` 包 → `public/tech-icons.json.gz`                                                                          | 否            |
+| `pnpm licenses`      | `licenses.ts`                        | `package.json` + 已安装依赖 → `docs/licenses.md`                                                                                                          | 否            |
 
 ### 2. 改规则时的检查和取证
 
@@ -29,8 +31,14 @@
 | `pnpm candidates <signals.json>` | `find-candidates.ts`                  | 一份 `PageSignals`（结构见 `src/engine/types.ts`）→ 打印数据库里没有的脚本域名/全局变量/cookie，可 `--out` 存队列 | 否                         |
 | `pnpm probe:globals <url...>`    | `probe-globals.ts`                    | 真实页面 → 打印 window 上候选全局变量的实际值，用来给新规则找证据                                                 | 联网 + 无头 Edge，不写文件 |
 | `pnpm updates`                   | `check-updates.ts`                    | npm registry → 打印依赖的上游最新版本，供人工比对                                                                 | 联网                       |
+| `pnpm rules:signals`             | `analyze-signals.ts`                  | 真实站点快照 → `docs/signal-gaps.md`，列出没有任何规则读取的响应头和 cookie                                       | 否                         |
+| `pnpm rules:discover`            | `discover-rules.ts`                   | jsDelivr 月榜 + npm 分类检索（浏览器/服务端两条通道）+ 各包 manifest/bundle → `docs/rule-candidates.json`         | 联网                       |
+| `pnpm rules:draft`               | `draft-rules.ts`                      | 候选队列 → `docs/rule-discovery.md`；加 `--apply` 才追加 `src/signatures/data/discovered.json`                    | 否                         |
+| `pnpm rules:monthly`             | 组合命令                              | signals → discover → draft `--apply` → 格式化新分片 → `pnpm run audit` → `pnpm test`                              | 联网                       |
 
 `candidates` 和 `probe:globals` 是一对：前者从一次真实扫描里找出"我们还没覆盖的信号"，后者去页面上确认这个信号是否真的存在。两者都不改任何文件，结论要靠人写进 `src/signatures/data`。
+
+`rules:*` 是另一条独立的入口：它不从扫描出发，而是从"这个月网页实际加载了哪些包、真实站点上有哪些没人解释的响应头"出发，自动补 CDN 路径类规则，并把后端侧的缺口单列成待取证清单。细节见 [规则库自动更新](./rules-automation.md)。
 
 ### 3. 对标 Wappalyzer 的验收流水线
 
