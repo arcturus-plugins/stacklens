@@ -1,11 +1,13 @@
 // Regression tests for the signature engine, run with `pnpm test`.
 // No test framework: a hand-rolled `expect` counts checks and sets the exit
 // code, and the last two calls pull in the fixture and live-snapshot suites.
-import { analyze, collectChains, collectSelectors, normalizeVersion } from "@/engine";
+import { analyze, collectChains, collectDomAttributes, collectDomProperties, collectDomText, collectSelectors, hostOf, normalizeVersion, parseRule, registrableDomain, resolveVersion } from "@/engine";
 import { loadDatabase } from "@/engine";
 import type { Detection, PageSignals } from "@/engine";
 import { runIntegrationChecks } from "./integration.test";
 import { runLiveRegressionChecks } from "./live-regression.test";
+import { runBackgroundChecks } from "./background.test";
+import { runScanChecks } from "./scan.test";
 
 const database = loadDatabase();
 let failures = 0;
@@ -59,11 +61,39 @@ function expectVersion(title: string, detections: Detection[], tech: string, ver
   expectVersion("runtime", result, "Vue.js", "3.5.46");
 }
 
+// 2b. core-js publishes no `.version`; the running version sits one level down
+// in the store's `versions` array, which the chain reader descends on its own.
+{
+  const result = analyze(signals({ js: { "__core-js_shared__.versions.version": "3.33.3" } }), database);
+  expectVersion("core-js versions path", result, "Core-js", "3.33.3");
+
+  const present = analyze(signals({ js: { "__core-js_shared__": true } }), database);
+  const bare = find(present, "Core-js");
+  expect("core-js detected without a version", Boolean(bare) && bare?.version === "", bare?.version);
+}
+
+// 2c. Vite's build output carries no version, but plugin-legacy leaves a
+// marker in an inline script that still proves the build tool.
+{
+  const result = analyze(signals({ scripts: ['!function(){var e="__vite_is_modern_browser";}()'] }), database);
+  const vite = find(result, "Vite");
+  expect("vite detected from inline marker", Boolean(vite));
+  expect("vite marker carries no version", vite?.version === "", vite?.version);
+}
+
 // 3. Server headers expose versions.
 {
   const result = analyze(signals({ headers: { server: ["nginx/1.24.0"], "x-powered-by": ["PHP/8.2.1"] } }), database);
   expectVersion("headers", result, "Nginx", "1.24.0");
   expectVersion("headers", result, "PHP", "8.2.1");
+}
+
+// 3b. Google's gateway names itself; it publishes no version.
+{
+  const result = analyze(signals({ headers: { server: ["gws"], "alt-svc": ['h3=":443"; ma=2592000'] } }), database);
+  expect("gws server detected", Boolean(find(result, "Google Web Server")));
+  expect("gws carries no version", (find(result, "Google Web Server")?.version ?? "x") === "");
+  expect("gws page still reports H3", Boolean(find(result, "HTTP/3")));
 }
 
 // 4. Generator meta carries the platform version and implies its stack.
@@ -203,9 +233,97 @@ for (const result of [
   );
   expectVersion("ng-version", result, "Angular", "17.3.0");
   expect("ng-version does not claim AngularJS", !find(result, "AngularJS"));
+
+  // Google builds Angular from source, so every internal app reports the
+  // unreleased placeholder `ng-version="0.0.0"` (stitch.google.com does).
+  const placeholder = analyze(signals({ dom: { "[ng-version]": { attributes: { "ng-version": "0.0.0" }, text: "" } } }), database);
+  const angular = find(placeholder, "Angular");
+  expect("0.0.0 still proves Angular", Boolean(angular));
+  expect("0.0.0 is not reported as a version", angular?.version === "", angular?.version);
 }
 
-// 15. Injection lists stay unique and non-empty.
+// 15. A technology seen only in somebody else's file is flagged as embedded.
+{
+  // stitch.google.com is Angular, but loads a React widget off Google's CDN.
+  const foreign = analyze(
+    signals({
+      url: "https://stitch.google.com/",
+      scriptSrc: ["https://www.gstatic.com/_/mss/app.js"],
+      scripts: ["react.dev/errors/421;"],
+      scriptOrigins: ["www.gstatic.com"],
+    }),
+    database,
+  );
+  const react = find(foreign, "React");
+  expect("foreign script still detects React", Boolean(react));
+  expect("foreign script marks React embedded", react?.embedded === true);
+  expect("embedded keeps the host", react?.origins?.includes("www.gstatic.com") === true, JSON.stringify(react?.origins));
+
+  // bilibili.com serves its own bundles from s1.hdslb.com: another registrable
+  // domain, but the same delivery setup, so nothing is embedded.
+  const own = analyze(
+    signals({
+      url: "https://www.bilibili.com/video/BV1",
+      scriptSrc: ["https://s1.hdslb.com/a.js", "https://s1.hdslb.com/b.js", "https://s1.hdslb.com/c.js"],
+      scripts: ["window.__vite_is_modern_browser = true"],
+      scriptOrigins: ["s1.hdslb.com"],
+    }),
+    database,
+  );
+  expect("site CDN still detects Vite", Boolean(find(own, "Vite")));
+  expect("site CDN is not embedded", find(own, "Vite")?.embedded === false);
+
+  // Evidence from the document itself always outweighs a foreign file.
+  const mixed = analyze(
+    signals({
+      url: "https://example.com/",
+      js: { __VUE__: true },
+      scriptSrc: ["https://cdn.example-widget.com/w.js"],
+      scripts: ["window.__vite_is_modern_browser = true"],
+      scriptOrigins: ["cdn.example-widget.com"],
+    }),
+    database,
+  );
+  expect("own global is not embedded", find(mixed, "Vue.js")?.embedded === false);
+}
+
+// 15b. Host helpers keep multi-label suffixes intact.
+{
+  expect("co.uk registrable domain", registrableDomain("shop.example.co.uk") === "example.co.uk", registrableDomain("shop.example.co.uk"));
+  expect("plain host", registrableDomain("www.bilibili.com") === "bilibili.com", registrableDomain("www.bilibili.com"));
+  expect("relative url has no host", hostOf("/app.js", "https://example.com/") === "");
+  expect("absolute url host", hostOf("https://cdn.jsdelivr.net/x.js", "https://example.com/") === "cdn.jsdelivr.net");
+}
+
+// 15c. A URL and a host that happen to be the same string must not share a cache.
+{
+  // `adobedc.net` appears both as a bare scriptSrc value (a relative path) and as
+  // an XHR hostname. The relative path is same-origin, the XHR host is not; one
+  // shared key space answered "own" for both and hid the embedded badge.
+  const result = analyze(
+    signals({
+      url: "https://example.com/",
+      scriptSrc: ["adobedc.net"],
+      xhr: ["adobedc.net"],
+    }),
+    database,
+  );
+  const aep = find(result, "Adobe Experience Platform");
+  expect("relative script value still detects the technology", Boolean(aep));
+  // The relative script really is same-origin, so the technology is not embedded
+  // outright — but the XHR host must still show up as foreign evidence.
+  expect("a same-named XHR host is still foreign", aep?.origins?.includes("adobedc.net") === true, JSON.stringify(aep?.origins));
+}
+
+// 15d. The dom snapshot asks only for what the database reads.
+{
+  const attrs = collectDomAttributes(database);
+  expect("ng-version is the only attribute worth reading", attrs["[ng-version]"]?.includes("ng-version") === true, JSON.stringify(attrs));
+  expect("no dom rule reads element text", collectDomText(database).length === 0, collectDomText(database).join(","));
+  expect("property map stays a map", typeof collectDomProperties(database) === "object");
+}
+
+// 15c. Injection lists stay unique and non-empty.
 {
   const chains = collectChains(database);
   const selectors = collectSelectors(database);
@@ -381,11 +499,32 @@ for (const result of [
   expect("runtime evidence ranks first", app?.versionEvidence?.[0]?.source.startsWith("runtime") === true);
 }
 
+// 19b. Escaped quantifier characters stay literal; `\*` must not become `{0,250}`.
+{
+  const star = parseRule("(\\d+\\.\\d+\\.\\d+)\\*beta\\;version:\\1");
+  expect("escaped star matches a literal asterisk", star.regex?.test("3.4.1*beta") === true);
+  expect("escaped star rejects a missing asterisk", star.regex?.test("3.4.1beta") === false);
+  expect("escaped star resolves the version", resolveVersion(star, "3.4.1*beta") === "3.4.1");
+
+  const plus = parseRule("q\\+v");
+  expect("escaped plus stays literal", plus.regex?.test("q+v") === true);
+  expect("escaped plus is not bounded", plus.regex?.test("q{1,250}v") === false);
+
+  const bare = parseRule("x*y");
+  expect("bare star is bounded and still matches", bare.regex?.test("xxy") === true);
+}
+
 // 20. Reproducible page-signal fixtures cover the main stacks.
 runIntegrationChecks(expect, expectVersion);
 
 // 21. Frozen real-page snapshots must keep every previously detected technology.
 runLiveRegressionChecks(expect);
+
+// 22. A cached scan may only answer for the document it came from.
+await runBackgroundChecks(expect);
+
+// 23. The scan orchestration handles restricted pages, caching and navigation.
+await runScanChecks(expect);
 
 console.log(`${checks - failures}/${checks} checks passed, ${database.technologies.length} technologies`);
 process.exitCode = failures ? 1 : 0;
