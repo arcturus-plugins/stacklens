@@ -1,0 +1,3067 @@
+{
+  "generatedAt": "2026-12-07T14:13:48.196Z",
+  "queries": [
+    "keywords:react-component",
+    "keywords:vue-plugin",
+    "keywords:web-components",
+    "keywords:design-system",
+    "keywords:analytics",
+    "keywords:web-analytics",
+    "keywords:error-tracking",
+    "keywords:feature-flags",
+    "keywords:chat-widget",
+    "keywords:consent",
+    "keywords:ecommerce",
+    "keywords:payment",
+    "keywords:charts",
+    "keywords:data-visualization",
+    "keywords:map",
+    "keywords:carousel",
+    "keywords:rich-text-editor",
+    "keywords:captcha",
+    "keywords:video-player",
+    "keywords:webgl",
+    "keywords:static-site-generator",
+    "keywords:state-management",
+    "keywords:icons",
+    "keywords:animation",
+    "keywords:tag-manager",
+    "keywords:cms",
+    "keywords:search-ui",
+    "keywords:web-push"
+  ],
+  "serverQueries": [
+    "keywords:web-framework",
+    "keywords:http-server",
+    "keywords:server",
+    "keywords:reverse-proxy",
+    "keywords:api-gateway",
+    "keywords:rate-limiting",
+    "keywords:database",
+    "keywords:database-driver",
+    "keywords:orm",
+    "keywords:cache",
+    "keywords:redis",
+    "keywords:cdn",
+    "keywords:waf",
+    "keywords:hosting",
+    "keywords:paas",
+    "keywords:serverless",
+    "keywords:smtp",
+    "keywords:email-sender",
+    "keywords:graphql-server",
+    "keywords:authentication",
+    "keywords:oauth",
+    "keywords:observability",
+    "keywords:apm",
+    "keywords:search-engine",
+    "keywords:http-client"
+  ],
+  "scanned": {
+    "packages": 73,
+    "afterDownloads": 73,
+    "withBundle": 53,
+    "failedQueries": 0
+  },
+  "candidates": [
+    {
+      "package": "search-insights",
+      "version": "2.17.3",
+      "name": "Search Insights",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 2565840401,
+      "weeklyDownloads": 4242160,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/algolia/search-insights.js#readme",
+      "repository": "https://github.com/algolia/search-insights.js",
+      "description": "Library for reporting click, conversion and view metrics using the Algolia Insights API",
+      "keywords": [],
+      "bundle": {
+        "path": "/dist/search-insights.min.js",
+        "size": 12766,
+        "url": "https://cdn.jsdelivr.net/npm/search-insights@2.17.3/dist/search-insights.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/search-insights",
+        "https://www.jsdelivr.com/package/npm/search-insights",
+        "https://github.com/algolia/search-insights.js#readme",
+        "https://github.com/algolia/search-insights.js",
+        "https://cdn.jsdelivr.net/npm/search-insights@2.17.3/dist/search-insights.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/search-insights@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/search-insights@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/search-insights@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 1073,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "workbox-cdn",
+      "version": "5.1.4",
+      "name": "Workbox Cdn",
+      "categories": [
+        "pwa"
+      ],
+      "cdnHits": 4075759794,
+      "weeklyDownloads": 50866,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/nuxt-community/workbox-cdn#readme",
+      "repository": "https://github.com/nuxt-community/workbox-cdn",
+      "description": "Workbox Unofficial CDN",
+      "keywords": [
+        "workbox",
+        "workboxjs",
+        "sw",
+        "service-worker",
+        "pwa",
+        "cdn"
+      ],
+      "bundle": {
+        "path": "/workbox/workbox-window.dev.umd.js",
+        "size": 44220,
+        "url": "https://cdn.jsdelivr.net/npm/workbox-cdn@5.1.4/workbox/workbox-window.dev.umd.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/workbox-cdn",
+        "https://www.jsdelivr.com/package/npm/workbox-cdn",
+        "https://github.com/nuxt-community/workbox-cdn#readme",
+        "https://github.com/nuxt-community/workbox-cdn",
+        "https://cdn.jsdelivr.net/npm/workbox-cdn@5.1.4/workbox/workbox-window.dev.umd.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/workbox-cdn@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/workbox-cdn@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/workbox-cdn@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 1055,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "meta-capi-param-builder-clientjs",
+      "version": "1.3.3",
+      "name": "Meta Capi Param Builder Clientjs",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 3741052375,
+      "weeklyDownloads": 45123,
+      "publishedAt": "",
+      "license": "SEE LICENSE IN LICENSE",
+      "homepage": "https://github.com/facebook/capi-param-builder#readme",
+      "repository": "https://github.com/facebook/capi-param-builder",
+      "description": "Conversions API parameter builder for Client-side JavaScript",
+      "keywords": [],
+      "bundle": {
+        "path": "/dist/clientParamBuilder.bundle.js",
+        "size": 56559,
+        "url": "https://cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs@1.3.3/dist/clientParamBuilder.bundle.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/meta-capi-param-builder-clientjs",
+        "https://www.jsdelivr.com/package/npm/meta-capi-param-builder-clientjs",
+        "https://github.com/facebook/capi-param-builder#readme",
+        "https://github.com/facebook/capi-param-builder",
+        "https://cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs@1.3.3/dist/clientParamBuilder.bundle.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/meta-capi-param-builder-clientjs@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/meta-capi-param-builder-clientjs@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/meta-capi-param-builder-clientjs@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 1050,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess",
+        "the display name is long; check how the vendor writes it"
+      ]
+    },
+    {
+      "package": "prebid-universal-creative",
+      "version": "1.17.2",
+      "name": "Prebid Universal Creative",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 6581658219,
+      "weeklyDownloads": 1557,
+      "publishedAt": "",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/prebid/prebid-universal-creative#readme",
+      "repository": "https://github.com/prebid/prebid-universal-creative",
+      "description": "Universal creative for Prebid apps",
+      "keywords": [
+        "Prebid.js"
+      ],
+      "bundle": {
+        "path": "/dist/2088600fa2b5f5e3c29c.max.js",
+        "size": 93850,
+        "url": "https://cdn.jsdelivr.net/npm/prebid-universal-creative@1.17.2/dist/2088600fa2b5f5e3c29c.max.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/prebid-universal-creative",
+        "https://www.jsdelivr.com/package/npm/prebid-universal-creative",
+        "https://github.com/prebid/prebid-universal-creative#readme",
+        "https://github.com/prebid/prebid-universal-creative",
+        "https://cdn.jsdelivr.net/npm/prebid-universal-creative@1.17.2/dist/2088600fa2b5f5e3c29c.max.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/prebid-universal-creative@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/prebid-universal-creative@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/prebid-universal-creative@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 1046,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "@finsweet/attributes",
+      "version": "2.7.1",
+      "name": "Attributes",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 3665583747,
+      "weeklyDownloads": 466,
+      "publishedAt": "",
+      "license": "Apache-2.0",
+      "homepage": "https://finsweet.com/attributes",
+      "repository": "https://github.com/finsweet/attributes",
+      "description": "Finsweet Attributes V2",
+      "keywords": [
+        "webflow",
+        "attributes",
+        "no code"
+      ],
+      "bundle": {
+        "path": "/dist/src-AUC4K6LH.js",
+        "size": 498364,
+        "url": "https://cdn.jsdelivr.net/npm/@finsweet/attributes@2.7.1/dist/src-AUC4K6LH.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@finsweet/attributes",
+        "https://www.jsdelivr.com/package/npm/@finsweet/attributes",
+        "https://finsweet.com/attributes",
+        "https://github.com/finsweet/attributes",
+        "https://cdn.jsdelivr.net/npm/@finsweet/attributes@2.7.1/dist/src-AUC4K6LH.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@finsweet/attributes@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@finsweet/attributes@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@finsweet/attributes@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 1010,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "mealz-components",
+      "version": "3.3.4",
+      "name": "Mealz Components",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 2630098825,
+      "weeklyDownloads": 1753,
+      "publishedAt": "",
+      "license": "",
+      "homepage": "",
+      "repository": "",
+      "description": "The Mealz Components project leverages [Lit](https://lit.dev/) to provide server-side rendering web components.",
+      "keywords": [],
+      "bundle": {
+        "path": "/dist/recipe-pricing/recipe-pricing.spec.min.js",
+        "size": 141008,
+        "url": "https://cdn.jsdelivr.net/npm/mealz-components@3.3.4/dist/recipe-pricing/recipe-pricing.spec.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/mealz-components",
+        "https://www.jsdelivr.com/package/npm/mealz-components",
+        "https://cdn.jsdelivr.net/npm/mealz-components@3.3.4/dist/recipe-pricing/recipe-pricing.spec.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/mealz-components@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/mealz-components@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/mealz-components@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 1007,
+      "queries": [],
+      "warnings": [
+        "the registry lists no license",
+        "no homepage and no repository",
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "vanilla-lazyload",
+      "version": "19.1.3",
+      "name": "Vanilla Lazyload",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 1030313810,
+      "weeklyDownloads": 68668,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://www.andreaverlicchi.eu/vanilla-lazyload",
+      "repository": "https://github.com/verlok/vanilla-lazyload",
+      "description": "LazyLoad is a lightweight (2.4 kB) and flexible script that speeds up your web application by deferring the loading of your below-the-fold images, videos and iframes to when they will enter the viewport. It's written in plain \"vanilla\" JavaScript, it leve",
+      "keywords": [
+        "lazyload",
+        "vanilla",
+        "responsive",
+        "images",
+        "picture",
+        "srcset",
+        "sizes",
+        "native",
+        "SEO",
+        "intersectionObserver",
+        "progressive",
+        "performance",
+        "perfmatters",
+        "async",
+        "no-jquery"
+      ],
+      "bundle": {
+        "path": "/dist/lazyload.min.js",
+        "size": 7463,
+        "url": "https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/vanilla-lazyload",
+        "https://www.jsdelivr.com/package/npm/vanilla-lazyload",
+        "https://www.andreaverlicchi.eu/vanilla-lazyload",
+        "https://github.com/verlok/vanilla-lazyload",
+        "https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/vanilla-lazyload@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/vanilla-lazyload@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/vanilla-lazyload@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 998,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "@appmate/wishlist",
+      "version": "5.29.0",
+      "name": "Wishlist",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 2386574731,
+      "weeklyDownloads": 770,
+      "publishedAt": "",
+      "license": "UNLICENSED",
+      "homepage": "",
+      "repository": "",
+      "description": "Wishlist King SDK",
+      "keywords": [
+        "shopify",
+        "wishlist",
+        "app"
+      ],
+      "bundle": {
+        "path": "/wishlist-element.js",
+        "size": 60711,
+        "url": "https://cdn.jsdelivr.net/npm/@appmate/wishlist@5.29.0/wishlist-element.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@appmate/wishlist",
+        "https://www.jsdelivr.com/package/npm/@appmate/wishlist",
+        "https://cdn.jsdelivr.net/npm/@appmate/wishlist@5.29.0/wishlist-element.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@appmate/wishlist@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@appmate/wishlist@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@appmate/wishlist@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 996,
+      "queries": [],
+      "warnings": [
+        "no homepage and no repository"
+      ]
+    },
+    {
+      "package": "videojs-contrib-ads",
+      "version": "7.5.2",
+      "name": "Video.js Contrib Ads",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 984359079,
+      "weeklyDownloads": 65333,
+      "publishedAt": "",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/videojs/videojs-contrib-ads#readme",
+      "repository": "https://github.com/videojs/videojs-contrib-ads",
+      "description": "A framework that provides common functionality needed by video advertisement libraries working with video.js.",
+      "keywords": [
+        "videojs",
+        "videojs-plugin"
+      ],
+      "bundle": {
+        "path": "/dist/videojs.ads.min.js",
+        "size": 38445,
+        "url": "https://cdn.jsdelivr.net/npm/videojs-contrib-ads@7.5.2/dist/videojs.ads.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/videojs-contrib-ads",
+        "https://www.jsdelivr.com/package/npm/videojs-contrib-ads",
+        "https://github.com/videojs/videojs-contrib-ads#readme",
+        "https://github.com/videojs/videojs-contrib-ads",
+        "https://cdn.jsdelivr.net/npm/videojs-contrib-ads@7.5.2/dist/videojs.ads.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/videojs-contrib-ads@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/videojs-contrib-ads@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/videojs-contrib-ads@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 996,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "@zonos/elements",
+      "version": "1.5.5",
+      "name": "Elements",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 1460954991,
+      "weeklyDownloads": 4252,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/Zonos/zonos-elements-readme#readme",
+      "repository": "https://github.com/Zonos/zonos-elements-readme",
+      "description": "Zonos component UI for Stripe elements",
+      "keywords": [],
+      "bundle": {
+        "path": "/dist/esm-es5/index.js",
+        "size": 37111,
+        "url": "https://cdn.jsdelivr.net/npm/@zonos/elements@1.5.5/dist/esm-es5/index.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@zonos/elements",
+        "https://www.jsdelivr.com/package/npm/@zonos/elements",
+        "https://github.com/Zonos/zonos-elements-readme#readme",
+        "https://github.com/Zonos/zonos-elements-readme",
+        "https://cdn.jsdelivr.net/npm/@zonos/elements@1.5.5/dist/esm-es5/index.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@zonos/elements@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@zonos/elements@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@zonos/elements@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 989,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "@fingerprintjs/fingerprintjs",
+      "version": "5.3.0",
+      "name": "FingerprintJS",
+      "categories": [
+        "security"
+      ],
+      "cdnHits": 363000999,
+      "weeklyDownloads": 3068439,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/fingerprintjs/fingerprintjs",
+      "repository": "https://github.com/fingerprintjs/fingerprintjs",
+      "description": "Browser fingerprinting library with the highest accuracy and stability",
+      "keywords": [
+        "fraud",
+        "fraud detection",
+        "fraud prevention",
+        "browser",
+        "identification",
+        "fingerprint",
+        "fingerprinting",
+        "browser fingerprint",
+        "device fingerprint",
+        "privacy"
+      ],
+      "bundle": {
+        "path": "/dist/fp.umd.min.js",
+        "size": 37284,
+        "url": "https://cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@5.3.0/dist/fp.umd.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@fingerprintjs/fingerprintjs",
+        "https://www.jsdelivr.com/package/npm/@fingerprintjs/fingerprintjs",
+        "https://github.com/fingerprintjs/fingerprintjs",
+        "https://cdn.jsdelivr.net/npm/@fingerprintjs/fingerprintjs@5.3.0/dist/fp.umd.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@fingerprintjs/fingerprintjs@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@fingerprintjs/fingerprintjs@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@fingerprintjs/fingerprintjs@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 986,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "@wix/design-system",
+      "version": "1.359.0",
+      "name": "Design System",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 673471870,
+      "weeklyDownloads": 131202,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://www.wixdesignsystem.com",
+      "repository": "",
+      "description": "@wix/design-system",
+      "keywords": [],
+      "bundle": {
+        "path": "/dist/statics/design-system.umd.min.js",
+        "size": 2126852,
+        "url": "https://cdn.jsdelivr.net/npm/@wix/design-system@1.359.0/dist/statics/design-system.umd.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@wix/design-system",
+        "https://www.jsdelivr.com/package/npm/@wix/design-system",
+        "https://www.wixdesignsystem.com",
+        "https://cdn.jsdelivr.net/npm/@wix/design-system@1.359.0/dist/statics/design-system.umd.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@wix/design-system@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@wix/design-system@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@wix/design-system@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 985,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "@growthbook/growthbook",
+      "version": "2.2.0",
+      "name": "Growthbook",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 402612971,
+      "weeklyDownloads": 1778286,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/growthbook/growthbook#readme",
+      "repository": "https://github.com/growthbook/growthbook",
+      "description": "[GrowthBook](https://www.growthbook.io) is an open source Feature Flagging and Experimentation platform.",
+      "keywords": [],
+      "bundle": {
+        "path": "/dist/bundles/esm.min.js",
+        "size": 64004,
+        "url": "https://cdn.jsdelivr.net/npm/@growthbook/growthbook@2.2.0/dist/bundles/esm.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@growthbook/growthbook",
+        "https://www.jsdelivr.com/package/npm/@growthbook/growthbook",
+        "https://github.com/growthbook/growthbook#readme",
+        "https://github.com/growthbook/growthbook",
+        "https://cdn.jsdelivr.net/npm/@growthbook/growthbook@2.2.0/dist/bundles/esm.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@growthbook/growthbook@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@growthbook/growthbook@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@growthbook/growthbook@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 985,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "altcha",
+      "version": "3.8.0",
+      "name": "Altcha",
+      "categories": [
+        "security"
+      ],
+      "cdnHits": 135550486,
+      "weeklyDownloads": 406511,
+      "publishedAt": "2026-12-02T06:11:38.442Z",
+      "license": "MIT",
+      "homepage": "https://altcha.org",
+      "repository": "https://github.com/altcha-org/altcha",
+      "description": "Privacy-first CAPTCHA widget, compliant with global regulations (GDPR/HIPAA/CCPA/LGDP/DPDPA/PIPL) and WCAG accessible. No tracking, self-verifying.",
+      "keywords": [
+        "altcha",
+        "altcaptcha",
+        "captcha",
+        "captcha alternative",
+        "recaptcha",
+        "hcaptcha",
+        "antispam",
+        "anti-abuse",
+        "anti-bot",
+        "anti-ddos",
+        "anti-scraping",
+        "ddos",
+        "security",
+        "pow",
+        "proof-of-work",
+        "spam",
+        "spam filter",
+        "protection",
+        "svelte"
+      ],
+      "bundle": {
+        "path": "/dist/main/altcha.i18n.min.js",
+        "size": 182525,
+        "url": "https://cdn.jsdelivr.net/npm/altcha@3.8.0/dist/main/altcha.i18n.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/altcha",
+        "https://www.jsdelivr.com/package/npm/altcha",
+        "https://altcha.org",
+        "https://github.com/altcha-org/altcha",
+        "https://cdn.jsdelivr.net/npm/altcha@3.8.0/dist/main/altcha.i18n.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/altcha@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/altcha@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/altcha@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 985,
+      "queries": [
+        "keywords:captcha"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@covet-pics/covet-pics-widget",
+      "version": "0.180.0",
+      "name": "Covet Pics Widget",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 1121468449,
+      "weeklyDownloads": 4127,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/SpaceSquirrelApps/covet-pics-widget#readme",
+      "repository": "https://github.com/SpaceSquirrelApps/covet-pics-widget",
+      "description": "Covet.pics Widget System",
+      "keywords": [],
+      "bundle": {
+        "path": "/dist/cjs/a11y-BaxqETeA.js",
+        "size": 176096,
+        "url": "https://cdn.jsdelivr.net/npm/@covet-pics/covet-pics-widget@0.180.0/dist/cjs/a11y-BaxqETeA.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@covet-pics/covet-pics-widget",
+        "https://www.jsdelivr.com/package/npm/@covet-pics/covet-pics-widget",
+        "https://github.com/SpaceSquirrelApps/covet-pics-widget#readme",
+        "https://github.com/SpaceSquirrelApps/covet-pics-widget",
+        "https://cdn.jsdelivr.net/npm/@covet-pics/covet-pics-widget@0.180.0/dist/cjs/a11y-BaxqETeA.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@covet-pics/covet-pics-widget@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@covet-pics/covet-pics-widget@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@covet-pics/covet-pics-widget@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 977,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "videojs-ima",
+      "version": "2.6.0",
+      "name": "Video.js Ima",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 606887209,
+      "weeklyDownloads": 55634,
+      "publishedAt": "",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/googleads/videojs-ima#readme",
+      "repository": "https://github.com/googleads/videojs-ima",
+      "description": "[![Build Status](https://travis-ci.org/googleads/videojs-ima.svg?branch=main)](https://travis-ci.org/googleads/videojs-ima)",
+      "keywords": [
+        "videojs",
+        "videojs-plugin"
+      ],
+      "bundle": {
+        "path": "/dist/videojs.ima.min.js",
+        "size": 49688,
+        "url": "https://cdn.jsdelivr.net/npm/videojs-ima@2.6.0/dist/videojs.ima.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/videojs-ima",
+        "https://www.jsdelivr.com/package/npm/videojs-ima",
+        "https://github.com/googleads/videojs-ima#readme",
+        "https://github.com/googleads/videojs-ima",
+        "https://cdn.jsdelivr.net/npm/videojs-ima@2.6.0/dist/videojs.ima.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/videojs-ima@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/videojs-ima@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/videojs-ima@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 973,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "@sheerid/jslib",
+      "version": "2.321.0",
+      "name": "Jslib",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 865055483,
+      "weeklyDownloads": 6477,
+      "publishedAt": "",
+      "license": "Apache-2.0",
+      "homepage": "https://developer.sheerid.com",
+      "repository": "",
+      "description": "SheerID JavaScript Library",
+      "keywords": [
+        "verify",
+        "validate",
+        "identity",
+        "identify",
+        "gated"
+      ],
+      "bundle": {
+        "path": "/_mysheerid-preview.js",
+        "size": 139387,
+        "url": "https://cdn.jsdelivr.net/npm/@sheerid/jslib@2.321.0/_mysheerid-preview.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@sheerid/jslib",
+        "https://www.jsdelivr.com/package/npm/@sheerid/jslib",
+        "https://developer.sheerid.com",
+        "https://cdn.jsdelivr.net/npm/@sheerid/jslib@2.321.0/_mysheerid-preview.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@sheerid/jslib@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@sheerid/jslib@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@sheerid/jslib@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 970,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "vue-select",
+      "version": "3.20.4",
+      "name": "Vue Select",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 365642333,
+      "weeklyDownloads": 393070,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://vue-select.org",
+      "repository": "https://github.com/sagalbot/vue-select",
+      "description": "Everything you wish the HTML <select> element could do, wrapped up into a lightweight, extensible Vue component.",
+      "keywords": [],
+      "bundle": {
+        "path": "/dist/vue-select.js",
+        "size": 21300,
+        "url": "https://cdn.jsdelivr.net/npm/vue-select@3.20.4/dist/vue-select.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/vue-select",
+        "https://www.jsdelivr.com/package/npm/vue-select",
+        "https://vue-select.org",
+        "https://github.com/sagalbot/vue-select",
+        "https://cdn.jsdelivr.net/npm/vue-select@3.20.4/dist/vue-select.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/vue-select@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/vue-select@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/vue-select@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 968,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "vue-tel-input",
+      "version": "9.9.2",
+      "name": "Vue Tel Input",
+      "categories": [
+        "ui"
+      ],
+      "cdnHits": 361849528,
+      "weeklyDownloads": 411835,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://iamstevendao.com/vue-tel-input/",
+      "repository": "https://github.com/iamstevendao/vue-tel-input",
+      "description": "International Telephone Input with Vue",
+      "keywords": [
+        "vue",
+        "telephone",
+        "phone",
+        "vue-tel-input",
+        "phone input",
+        "telephone input",
+        "input",
+        "international phone"
+      ],
+      "bundle": {
+        "path": "/dist/index-z9l8C72U.js",
+        "size": 310435,
+        "url": "https://cdn.jsdelivr.net/npm/vue-tel-input@9.9.2/dist/index-z9l8C72U.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/vue-tel-input",
+        "https://www.jsdelivr.com/package/npm/vue-tel-input",
+        "https://iamstevendao.com/vue-tel-input/",
+        "https://github.com/iamstevendao/vue-tel-input",
+        "https://cdn.jsdelivr.net/npm/vue-tel-input@9.9.2/dist/index-z9l8C72U.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/vue-tel-input@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/vue-tel-input@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/vue-tel-input@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 968,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "@cap.js/wasm",
+      "version": "0.0.8",
+      "name": "WASM",
+      "categories": [
+        "security"
+      ],
+      "cdnHits": 548507017,
+      "weeklyDownloads": 37748,
+      "publishedAt": "",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/tiagozip/cap#readme",
+      "repository": "https://github.com/tiagozip/cap",
+      "description": "WASM solver for Cap, a lightweight, modern open-source CAPTCHA alternative designed using SHA-256 PoW.",
+      "keywords": [
+        "algorithm",
+        "anti-abuse",
+        "anti-automation",
+        "anti-bot",
+        "anti-ddos",
+        "anti-dos",
+        "anti-exploitation",
+        "anti-scraping",
+        "anti-spam",
+        "attack-mitigation",
+        "bots",
+        "captcha-alternative",
+        "client-server",
+        "complexity",
+        "computational-puzzle",
+        "crypto",
+        "cryptographic",
+        "cybersecurity",
+        "ddos",
+        "defense",
+        "detection",
+        "filtering",
+        "hashcash",
+        "hcaptcha",
+        "invisible",
+        "pow",
+        "prevention",
+        "proof-of-work",
+        "protection",
+        "protocol",
+        "puzzle",
+        "recaptcha",
+        "security",
+        "spam",
+        "turing-test",
+        "verification"
+      ],
+      "bundle": {
+        "path": "/browser/cap_wasm.js",
+        "size": 3446,
+        "url": "https://cdn.jsdelivr.net/npm/@cap.js/wasm@0.0.8/browser/cap_wasm.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@cap.js/wasm",
+        "https://www.jsdelivr.com/package/npm/@cap.js/wasm",
+        "https://github.com/tiagozip/cap#readme",
+        "https://github.com/tiagozip/cap",
+        "https://cdn.jsdelivr.net/npm/@cap.js/wasm@0.0.8/browser/cap_wasm.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@cap\\.js/wasm@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@cap\\.js/wasm@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@cap\\.js/wasm@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 965,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "@snowplow/javascript-tracker",
+      "version": "4.10.3",
+      "name": "Javascript Tracker",
+      "categories": [
+        "analytics"
+      ],
+      "cdnHits": 616783386,
+      "weeklyDownloads": 12715,
+      "publishedAt": "",
+      "license": "BSD-3-Clause",
+      "homepage": "http://bit.ly/sp-js",
+      "repository": "https://github.com/snowplow/snowplow-javascript-tracker",
+      "description": "Web analytics for Snowplow",
+      "keywords": [
+        "tracking",
+        "web analytics",
+        "events",
+        "open source"
+      ],
+      "bundle": {
+        "path": "/dist/sp.js",
+        "size": 84048,
+        "url": "https://cdn.jsdelivr.net/npm/@snowplow/javascript-tracker@4.10.3/dist/sp.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@snowplow/javascript-tracker",
+        "https://www.jsdelivr.com/package/npm/@snowplow/javascript-tracker",
+        "http://bit.ly/sp-js",
+        "https://github.com/snowplow/snowplow-javascript-tracker",
+        "https://cdn.jsdelivr.net/npm/@snowplow/javascript-tracker@4.10.3/dist/sp.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@snowplow/javascript-tracker@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@snowplow/javascript-tracker@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@snowplow/javascript-tracker@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 961,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "@trendyol/baklava",
+      "version": "3.6.0",
+      "name": "Baklava",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 721228326,
+      "weeklyDownloads": 5214,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://baklava.design",
+      "repository": "https://github.com/Trendyol/baklava",
+      "description": "Trendyol Baklava Design System",
+      "keywords": [
+        "web-components",
+        "typescript",
+        "lit"
+      ],
+      "bundle": {
+        "path": "/dist/chunk-37JK67QY.js",
+        "size": 23116,
+        "url": "https://cdn.jsdelivr.net/npm/@trendyol/baklava@3.6.0/dist/chunk-37JK67QY.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@trendyol/baklava",
+        "https://www.jsdelivr.com/package/npm/@trendyol/baklava",
+        "https://baklava.design",
+        "https://github.com/Trendyol/baklava",
+        "https://cdn.jsdelivr.net/npm/@trendyol/baklava@3.6.0/dist/chunk-37JK67QY.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@trendyol/baklava@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@trendyol/baklava@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@trendyol/baklava@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 960,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "cookieconsent",
+      "version": "3.1.1",
+      "name": "Cookieconsent",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 397796912,
+      "weeklyDownloads": 100489,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "http://cookieconsent.osano.com/",
+      "repository": "https://github.com/osano/cookieconsent",
+      "description": "Osano cookie consent tool.",
+      "keywords": [],
+      "bundle": {
+        "path": "/build/cookieconsent.min.js",
+        "size": 20693,
+        "url": "https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/cookieconsent",
+        "https://www.jsdelivr.com/package/npm/cookieconsent",
+        "http://cookieconsent.osano.com/",
+        "https://github.com/osano/cookieconsent",
+        "https://cdn.jsdelivr.net/npm/cookieconsent@3.1.1/build/cookieconsent.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/cookieconsent@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/cookieconsent@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/cookieconsent@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 960,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "yandex-metrica-watch",
+      "version": "1.460.0",
+      "name": "Yandex Metrica Watch",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 747224476,
+      "weeklyDownloads": 3037,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "",
+      "repository": "",
+      "description": "Yandex metrica browser code",
+      "keywords": [
+        "metrica",
+        "metrika"
+      ],
+      "bundle": {
+        "path": "/tag.js",
+        "size": 225142,
+        "url": "https://cdn.jsdelivr.net/npm/yandex-metrica-watch@1.460.0/tag.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/yandex-metrica-watch",
+        "https://www.jsdelivr.com/package/npm/yandex-metrica-watch",
+        "https://cdn.jsdelivr.net/npm/yandex-metrica-watch@1.460.0/tag.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/yandex-metrica-watch@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/yandex-metrica-watch@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/yandex-metrica-watch@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 957,
+      "queries": [],
+      "warnings": [
+        "no homepage and no repository"
+      ]
+    },
+    {
+      "package": "@finsweet/fs-components",
+      "version": "2.3.59",
+      "name": "Fs Components",
+      "categories": [
+        "ui"
+      ],
+      "cdnHits": 1024280211,
+      "weeklyDownloads": 309,
+      "publishedAt": "",
+      "license": "",
+      "homepage": "https://finsweet.com/components",
+      "repository": "https://github.com/finsweet/webflow-designer-extensions-playground",
+      "description": "Finsweet Components SDK.",
+      "keywords": [
+        "webflow",
+        "components",
+        "no code"
+      ],
+      "bundle": {
+        "path": "/dist/chunk-T2VXSWBI.js",
+        "size": 121366,
+        "url": "https://cdn.jsdelivr.net/npm/@finsweet/fs-components@2.3.59/dist/chunk-T2VXSWBI.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@finsweet/fs-components",
+        "https://www.jsdelivr.com/package/npm/@finsweet/fs-components",
+        "https://finsweet.com/components",
+        "https://github.com/finsweet/webflow-designer-extensions-playground",
+        "https://cdn.jsdelivr.net/npm/@finsweet/fs-components@2.3.59/dist/chunk-T2VXSWBI.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@finsweet/fs-components@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@finsweet/fs-components@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@finsweet/fs-components@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 951,
+      "queries": [],
+      "warnings": [
+        "the registry lists no license"
+      ]
+    },
+    {
+      "package": "disable-devtool",
+      "version": "0.3.9",
+      "name": "Disable Devtool",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 368160027,
+      "weeklyDownloads": 27269,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/theajack/disable-devtool#readme",
+      "repository": "https://github.com/theajack/disable-devtool",
+      "description": "Disable web developer tools from the f12 button, right-click and browser ",
+      "keywords": [
+        "disable-devtool",
+        "禁用F12",
+        "禁用开发者工具"
+      ],
+      "bundle": {
+        "path": "/disable-devtool.min.js",
+        "size": 17684,
+        "url": "https://cdn.jsdelivr.net/npm/disable-devtool@0.3.9/disable-devtool.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/disable-devtool",
+        "https://www.jsdelivr.com/package/npm/disable-devtool",
+        "https://github.com/theajack/disable-devtool#readme",
+        "https://github.com/theajack/disable-devtool",
+        "https://cdn.jsdelivr.net/npm/disable-devtool@0.3.9/disable-devtool.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/disable-devtool@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/disable-devtool@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/disable-devtool@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 945,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "@alma/widgets",
+      "version": "4.8.0",
+      "name": "Widgets",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 460257802,
+      "weeklyDownloads": 7126,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/alma/widgets#readme",
+      "repository": "https://github.com/alma/widgets",
+      "description": "Widgets to easily display information from Alma - https://getalma.eu",
+      "keywords": [],
+      "bundle": {
+        "path": "/dist/widgets.umd.js",
+        "size": 176716,
+        "url": "https://cdn.jsdelivr.net/npm/@alma/widgets@4.8.0/dist/widgets.umd.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@alma/widgets",
+        "https://www.jsdelivr.com/package/npm/@alma/widgets",
+        "https://github.com/alma/widgets#readme",
+        "https://github.com/alma/widgets",
+        "https://cdn.jsdelivr.net/npm/@alma/widgets@4.8.0/dist/widgets.umd.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@alma/widgets@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@alma/widgets@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@alma/widgets@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 943,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "@blotoutio/edgetag-sdk-browser",
+      "version": "1.78.1",
+      "name": "Edgetag SDK Browser",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 542979539,
+      "weeklyDownloads": 2648,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/blotoutio/edgetag-sdk",
+      "repository": "https://github.com/blotoutio/edgetag-sdk",
+      "description": "Browser SDK for EdgeTag",
+      "keywords": [],
+      "bundle": {
+        "path": "/index.js",
+        "size": 133056,
+        "url": "https://cdn.jsdelivr.net/npm/@blotoutio/edgetag-sdk-browser@1.78.1/index.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@blotoutio/edgetag-sdk-browser",
+        "https://www.jsdelivr.com/package/npm/@blotoutio/edgetag-sdk-browser",
+        "https://github.com/blotoutio/edgetag-sdk",
+        "https://cdn.jsdelivr.net/npm/@blotoutio/edgetag-sdk-browser@1.78.1/index.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@blotoutio/edgetag-sdk-browser@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@blotoutio/edgetag-sdk-browser@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@blotoutio/edgetag-sdk-browser@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 942,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "@id5io/id5-api.js",
+      "version": "1.0.104",
+      "name": "Id5 API JS",
+      "categories": [
+        "ads"
+      ],
+      "cdnHits": 538896948,
+      "weeklyDownloads": 1134,
+      "publishedAt": "",
+      "license": "Apache-2.0",
+      "homepage": "https://id5.io/",
+      "repository": "https://github.com/id5io/id5-api.js",
+      "description": "The ID5 API is designed to make accessing the ID5 Universal ID simple for publishers, advertisers, and their ad tech vendors. The ID5 Universal ID is a shared, neutral identifier that publishers, advertisers, and ad tech platforms can use to recognise use",
+      "keywords": [
+        "advertising",
+        "universal id"
+      ],
+      "bundle": {
+        "path": "/build/dist/esp.js",
+        "size": 126736,
+        "url": "https://cdn.jsdelivr.net/npm/@id5io/id5-api.js@1.0.104/build/dist/esp.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@id5io/id5-api.js",
+        "https://www.jsdelivr.com/package/npm/@id5io/id5-api.js",
+        "https://id5.io/",
+        "https://github.com/id5io/id5-api.js",
+        "https://cdn.jsdelivr.net/npm/@id5io/id5-api.js@1.0.104/build/dist/esp.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@id5io/id5-api\\.js@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@id5io/id5-api\\.js@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@id5io/id5-api\\.js@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 934,
+      "queries": [],
+      "warnings": []
+    },
+    {
+      "package": "@blotoutio/providers-blotout-wallet-sdk",
+      "version": "1.78.1",
+      "name": "Providers Blotout Wallet SDK",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 420235696,
+      "weeklyDownloads": 1877,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/blotoutio/edgetag-sdk",
+      "repository": "https://github.com/blotoutio/edgetag-sdk",
+      "description": "Blotout Wallet SDK for EdgeTag",
+      "keywords": [],
+      "bundle": {
+        "path": "/index.js",
+        "size": 85818,
+        "url": "https://cdn.jsdelivr.net/npm/@blotoutio/providers-blotout-wallet-sdk@1.78.1/index.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@blotoutio/providers-blotout-wallet-sdk",
+        "https://www.jsdelivr.com/package/npm/@blotoutio/providers-blotout-wallet-sdk",
+        "https://github.com/blotoutio/edgetag-sdk",
+        "https://cdn.jsdelivr.net/npm/@blotoutio/providers-blotout-wallet-sdk@1.78.1/index.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@blotoutio/providers-blotout-wallet-sdk@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@blotoutio/providers-blotout-wallet-sdk@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@blotoutio/providers-blotout-wallet-sdk@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 928,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess",
+        "the display name is long; check how the vendor writes it"
+      ]
+    },
+    {
+      "package": "@blotoutio/providers-facebook-sdk",
+      "version": "1.78.1",
+      "name": "Providers Facebook SDK",
+      "categories": [
+        "js-library"
+      ],
+      "cdnHits": 369324063,
+      "weeklyDownloads": 3543,
+      "publishedAt": "",
+      "license": "MIT",
+      "homepage": "https://github.com/blotoutio/edgetag-sdk",
+      "repository": "https://github.com/blotoutio/edgetag-sdk",
+      "description": "Facebook Browser SDK for EdgeTag",
+      "keywords": [],
+      "bundle": {
+        "path": "/index.js",
+        "size": 18495,
+        "url": "https://cdn.jsdelivr.net/npm/@blotoutio/providers-facebook-sdk@1.78.1/index.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@blotoutio/providers-facebook-sdk",
+        "https://www.jsdelivr.com/package/npm/@blotoutio/providers-facebook-sdk",
+        "https://github.com/blotoutio/edgetag-sdk",
+        "https://cdn.jsdelivr.net/npm/@blotoutio/providers-facebook-sdk@1.78.1/index.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@blotoutio/providers-facebook-sdk@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@blotoutio/providers-facebook-sdk@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@blotoutio/providers-facebook-sdk@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 928,
+      "queries": [],
+      "warnings": [
+        "the registry lists no keywords, so the category is a guess"
+      ]
+    },
+    {
+      "package": "launchdarkly-js-client-sdk",
+      "version": "3.9.7",
+      "name": "Launchdarkly JS Client SDK",
+      "categories": [
+        "analytics"
+      ],
+      "cdnHits": 20965164,
+      "weeklyDownloads": 3810283,
+      "publishedAt": "2026-11-20T22:54:41.506Z",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/launchdarkly/js-client-sdk#readme",
+      "repository": "git://github.com/launchdarkly/js-client-sdk",
+      "description": "LaunchDarkly SDK for JavaScript",
+      "keywords": [
+        "launchdarkly",
+        "analytics",
+        "client"
+      ],
+      "bundle": {
+        "path": "/dist/ldclient.min.js",
+        "size": 53755,
+        "url": "https://cdn.jsdelivr.net/npm/launchdarkly-js-client-sdk@3.9.7/dist/ldclient.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/launchdarkly-js-client-sdk",
+        "https://www.jsdelivr.com/package/npm/launchdarkly-js-client-sdk",
+        "https://github.com/launchdarkly/js-client-sdk#readme",
+        "https://cdn.jsdelivr.net/npm/launchdarkly-js-client-sdk@3.9.7/dist/ldclient.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/launchdarkly-js-client-sdk@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/launchdarkly-js-client-sdk@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/launchdarkly-js-client-sdk@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 923,
+      "queries": [
+        "keywords:analytics"
+      ],
+      "warnings": [
+        "the display name is long; check how the vendor writes it"
+      ]
+    },
+    {
+      "package": "vanilla-cookieconsent",
+      "version": "3.3.1",
+      "name": "Vanilla Cookieconsent",
+      "categories": [
+        "consent"
+      ],
+      "cdnHits": 23936388,
+      "weeklyDownloads": 843335,
+      "publishedAt": "2026-12-05T14:32:33.787Z",
+      "license": "MIT",
+      "homepage": "https://cookieconsent.orestbida.com",
+      "repository": "https://github.com/orestbida/cookieconsent",
+      "description": "🍪 Simple cross-browser cookie-consent plugin written in vanilla js.",
+      "keywords": [
+        "cookie",
+        "consent",
+        "gdpr",
+        "banner",
+        "vanilla"
+      ],
+      "bundle": {
+        "path": "/dist/cookieconsent.umd.js",
+        "size": 24355,
+        "url": "https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.1/dist/cookieconsent.umd.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/vanilla-cookieconsent",
+        "https://www.jsdelivr.com/package/npm/vanilla-cookieconsent",
+        "https://cookieconsent.orestbida.com",
+        "https://github.com/orestbida/cookieconsent",
+        "https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3.3.1/dist/cookieconsent.umd.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/vanilla-cookieconsent@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/vanilla-cookieconsent@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/vanilla-cookieconsent@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 916,
+      "queries": [
+        "keywords:consent"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "country-flag-icons",
+      "version": "1.6.20",
+      "name": "Country Flag Icons",
+      "categories": [
+        "icon"
+      ],
+      "cdnHits": 15038495,
+      "weeklyDownloads": 7744650,
+      "publishedAt": "2026-07-01T10:50:03.044Z",
+      "license": "MIT",
+      "homepage": "https://gitlab.com/catamphetamine/country-flag-icons#readme",
+      "repository": "https://gitlab.com/catamphetamine/country-flag-icons",
+      "description": "Vector (*.svg) country flag icons in 3x2 aspect ratio.",
+      "keywords": [
+        "country",
+        "flag",
+        "icons",
+        "vector",
+        "svg",
+        "react"
+      ],
+      "bundle": {
+        "path": "/string/1x1/index.js",
+        "size": 10655,
+        "url": "https://cdn.jsdelivr.net/npm/country-flag-icons@1.6.20/string/1x1/index.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/country-flag-icons",
+        "https://www.jsdelivr.com/package/npm/country-flag-icons",
+        "https://gitlab.com/catamphetamine/country-flag-icons#readme",
+        "https://gitlab.com/catamphetamine/country-flag-icons",
+        "https://cdn.jsdelivr.net/npm/country-flag-icons@1.6.20/string/1x1/index.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/country-flag-icons@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/country-flag-icons@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/country-flag-icons@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 908,
+      "queries": [
+        "keywords:icons"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "react-markdown",
+      "version": "10.1.0",
+      "name": "React Markdown",
+      "categories": [
+        "ui"
+      ],
+      "cdnHits": 12486970,
+      "weeklyDownloads": 64977867,
+      "publishedAt": "2025-03-07T10:32:53.222Z",
+      "license": "MIT",
+      "homepage": "https://github.com/remarkjs/react-markdown#readme",
+      "repository": "https://github.com/remarkjs/react-markdown",
+      "description": "React component to render markdown",
+      "keywords": [
+        "ast",
+        "commonmark",
+        "component",
+        "gfm",
+        "markdown",
+        "react",
+        "react-component",
+        "remark",
+        "unified"
+      ],
+      "bundle": {
+        "path": "/lib/index.js",
+        "size": 12802,
+        "url": "https://cdn.jsdelivr.net/npm/react-markdown@10.1.0/lib/index.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/react-markdown",
+        "https://www.jsdelivr.com/package/npm/react-markdown",
+        "https://github.com/remarkjs/react-markdown#readme",
+        "https://github.com/remarkjs/react-markdown",
+        "https://cdn.jsdelivr.net/npm/react-markdown@10.1.0/lib/index.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/react-markdown@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/react-markdown@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/react-markdown@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 894,
+      "queries": [
+        "keywords:react-component"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@mui/icons-material",
+      "version": "9.6.0",
+      "name": "Icons Material",
+      "categories": [
+        "icon"
+      ],
+      "cdnHits": 6372024,
+      "weeklyDownloads": 11381956,
+      "publishedAt": "2026-11-23T09:01:18.572Z",
+      "license": "MIT",
+      "homepage": "https://mui.com/material-ui/material-icons/",
+      "repository": "https://github.com/mui/material-ui",
+      "description": "Material Design icons distributed as SVG React components.",
+      "keywords": [
+        "react",
+        "react-component",
+        "mui",
+        "material-ui",
+        "material design",
+        "icons"
+      ],
+      "bundle": {
+        "path": "/index.js",
+        "size": 2364384,
+        "url": "https://cdn.jsdelivr.net/npm/@mui/icons-material@9.6.0/index.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@mui/icons-material",
+        "https://www.jsdelivr.com/package/npm/@mui/icons-material",
+        "https://mui.com/material-ui/material-icons/",
+        "https://github.com/mui/material-ui",
+        "https://cdn.jsdelivr.net/npm/@mui/icons-material@9.6.0/index.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@mui/icons-material@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@mui/icons-material@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@mui/icons-material@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 881,
+      "queries": [
+        "keywords:icons"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "d3-ease",
+      "version": "3.0.2",
+      "name": "D3 Ease",
+      "categories": [
+        "animation"
+      ],
+      "cdnHits": 3497073,
+      "weeklyDownloads": 107513572,
+      "publishedAt": "2026-11-03T04:52:25.088Z",
+      "license": "BSD-3-Clause",
+      "homepage": "https://d3js.org/d3-ease/",
+      "repository": "https://github.com/d3/d3-ease",
+      "description": "Easing functions for smooth animation.",
+      "keywords": [
+        "d3",
+        "d3-module",
+        "ease",
+        "easing",
+        "animation",
+        "transition"
+      ],
+      "bundle": {
+        "path": "/dist/d3-ease.min.js",
+        "size": 3080,
+        "url": "https://cdn.jsdelivr.net/npm/d3-ease@3.0.2/dist/d3-ease.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/d3-ease",
+        "https://www.jsdelivr.com/package/npm/d3-ease",
+        "https://d3js.org/d3-ease/",
+        "https://github.com/d3/d3-ease",
+        "https://cdn.jsdelivr.net/npm/d3-ease@3.0.2/dist/d3-ease.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/d3-ease@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/d3-ease@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/d3-ease@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 873,
+      "queries": [
+        "keywords:animation"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "d3-transition",
+      "version": "3.0.2",
+      "name": "D3 Transition",
+      "categories": [
+        "animation"
+      ],
+      "cdnHits": 3562610,
+      "weeklyDownloads": 61248740,
+      "publishedAt": "2026-11-03T07:24:52.973Z",
+      "license": "ISC",
+      "homepage": "https://d3js.org/d3-transition/",
+      "repository": "https://github.com/d3/d3-transition",
+      "description": "Animated transitions for D3 selections.",
+      "keywords": [
+        "d3",
+        "d3-module",
+        "dom",
+        "transition",
+        "animation"
+      ],
+      "bundle": {
+        "path": "/dist/d3-transition.min.js",
+        "size": 11632,
+        "url": "https://cdn.jsdelivr.net/npm/d3-transition@3.0.2/dist/d3-transition.min.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/d3-transition",
+        "https://www.jsdelivr.com/package/npm/d3-transition",
+        "https://d3js.org/d3-transition/",
+        "https://github.com/d3/d3-transition",
+        "https://cdn.jsdelivr.net/npm/d3-transition@3.0.2/dist/d3-transition.min.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/d3-transition@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/d3-transition@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/d3-transition@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 869,
+      "queries": [
+        "keywords:animation"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@adyen/adyen-web",
+      "version": "6.49.0",
+      "name": "Adyen Web",
+      "categories": [
+        "payment"
+      ],
+      "cdnHits": 4460341,
+      "weeklyDownloads": 901581,
+      "publishedAt": "2026-12-02T15:16:19.570Z",
+      "license": "MIT",
+      "homepage": "https://docs.adyen.com/checkout",
+      "repository": "https://github.com/Adyen/adyen-web",
+      "description": "[![npm](https://img.shields.io/npm/v/@adyen/adyen-web.svg)](https://www.npmjs.com/package/@adyen/adyen-web)",
+      "keywords": [
+        "adyen",
+        "adyen-web",
+        "checkout",
+        "payment",
+        "payments",
+        "components"
+      ],
+      "bundle": {
+        "path": "/dist/es-legacy/index.js",
+        "size": 5875,
+        "url": "https://cdn.jsdelivr.net/npm/@adyen/adyen-web@6.49.0/dist/es-legacy/index.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/@adyen/adyen-web",
+        "https://www.jsdelivr.com/package/npm/@adyen/adyen-web",
+        "https://docs.adyen.com/checkout",
+        "https://github.com/Adyen/adyen-web",
+        "https://cdn.jsdelivr.net/npm/@adyen/adyen-web@6.49.0/dist/es-legacy/index.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@adyen/adyen-web@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@adyen/adyen-web@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@adyen/adyen-web@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 844,
+      "queries": [
+        "keywords:payment"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "embla-carousel-autoplay",
+      "version": "8.6.0",
+      "name": "Embla Carousel Autoplay",
+      "categories": [
+        "ui"
+      ],
+      "cdnHits": 6065623,
+      "weeklyDownloads": 4781460,
+      "publishedAt": "2025-04-04T17:37:46.303Z",
+      "license": "MIT",
+      "homepage": "https://www.embla-carousel.com",
+      "repository": "https://github.com/davidjerleke/embla-carousel",
+      "description": "An autoplay plugin for Embla Carousel",
+      "keywords": [
+        "slider",
+        "carousel",
+        "slideshow",
+        "gallery",
+        "lightweight",
+        "touch",
+        "javascript",
+        "typescript",
+        "react",
+        "vue",
+        "svelte",
+        "solid"
+      ],
+      "bundle": {
+        "path": "/embla-carousel-autoplay.umd.js",
+        "size": 2451,
+        "url": "https://cdn.jsdelivr.net/npm/embla-carousel-autoplay@8.6.0/embla-carousel-autoplay.umd.js"
+      },
+      "sources": [
+        "https://www.npmjs.com/package/embla-carousel-autoplay",
+        "https://www.jsdelivr.com/package/npm/embla-carousel-autoplay",
+        "https://www.embla-carousel.com",
+        "https://github.com/davidjerleke/embla-carousel",
+        "https://cdn.jsdelivr.net/npm/embla-carousel-autoplay@8.6.0/embla-carousel-autoplay.umd.js"
+      ],
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/embla-carousel-autoplay@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/embla-carousel-autoplay@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/embla-carousel-autoplay@([\\d.]+)",
+          "version": 1
+        }
+      ],
+      "score": 841,
+      "queries": [
+        "keywords:carousel"
+      ],
+      "warnings": []
+    }
+  ],
+  "serverCandidates": [
+    {
+      "package": "mime-db",
+      "version": "1.54.0",
+      "name": "Mime DB",
+      "categories": [
+        "database"
+      ],
+      "weeklyDownloads": 466908005,
+      "publishedAt": "2025-03-18T15:06:44.354Z",
+      "license": "MIT",
+      "homepage": "https://github.com/jshttp/mime-db#readme",
+      "repository": "https://github.com/jshttp/mime-db",
+      "description": "Media Type Database",
+      "keywords": [
+        "mime",
+        "db",
+        "type",
+        "types",
+        "database",
+        "charset",
+        "charsets"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/mime-db",
+        "https://registry.npmjs.org/mime-db/latest",
+        "https://github.com/jshttp/mime-db#readme",
+        "https://github.com/jshttp/mime-db"
+      ],
+      "probes": [
+        "an error page or an admin endpoint; a database is rarely visible from a page"
+      ],
+      "queries": [
+        "keywords:database"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "fresh",
+      "version": "3.0.0",
+      "name": "Fresh",
+      "categories": [
+        "cache"
+      ],
+      "weeklyDownloads": 235520515,
+      "publishedAt": "2026-12-02T23:02:59.997Z",
+      "license": "MIT",
+      "homepage": "https://github.com/jshttp/fresh#readme",
+      "repository": "https://github.com/jshttp/fresh",
+      "description": "HTTP response freshness testing",
+      "keywords": [
+        "fresh",
+        "http",
+        "conditional",
+        "cache"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/fresh",
+        "https://registry.npmjs.org/fresh/latest",
+        "https://github.com/jshttp/fresh#readme",
+        "https://github.com/jshttp/fresh"
+      ],
+      "probes": [
+        "response headers such as X-Cache, Age, X-Served-By"
+      ],
+      "queries": [
+        "keywords:cache"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "send",
+      "version": "1.2.1",
+      "name": "Send",
+      "categories": [
+        "server"
+      ],
+      "weeklyDownloads": 238050495,
+      "publishedAt": "2025-12-15T19:36:11.862Z",
+      "license": "MIT",
+      "homepage": "https://github.com/pillarjs/send#readme",
+      "repository": "https://github.com/pillarjs/send",
+      "description": "Better streaming static file server with Range and conditional-GET support",
+      "keywords": [
+        "static",
+        "file",
+        "server"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/send",
+        "https://registry.npmjs.org/send/latest",
+        "https://github.com/pillarjs/send#readme",
+        "https://github.com/pillarjs/send"
+      ],
+      "probes": [
+        "the Server header or a vendor response header"
+      ],
+      "queries": [
+        "keywords:server"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "lru-cache",
+      "version": "11.5.4",
+      "name": "Lru Cache",
+      "categories": [
+        "cache"
+      ],
+      "weeklyDownloads": 866428324,
+      "publishedAt": "2026-11-29T03:28:34.994Z",
+      "license": "BlueOak-1.0.0",
+      "homepage": "https://github.com/isaacs/node-lru-cache#readme",
+      "repository": "ssh://git@github.com/isaacs/node-lru-cache",
+      "description": "A cache object that deletes the least-recently-used items.",
+      "keywords": [
+        "mru",
+        "lru",
+        "cache"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/lru-cache",
+        "https://registry.npmjs.org/lru-cache/latest",
+        "https://github.com/isaacs/node-lru-cache#readme"
+      ],
+      "probes": [
+        "response headers such as X-Cache, Age, X-Served-By"
+      ],
+      "queries": [
+        "keywords:cache"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "import-fresh",
+      "version": "4.0.1",
+      "name": "Import Fresh",
+      "categories": [
+        "cache"
+      ],
+      "weeklyDownloads": 196610262,
+      "publishedAt": "2026-09-25T18:26:48.005Z",
+      "license": "MIT",
+      "homepage": "https://github.com/sindresorhus/import-fresh#readme",
+      "repository": "https://github.com/sindresorhus/import-fresh",
+      "description": "Import a module while bypassing the cache",
+      "keywords": [
+        "import",
+        "require",
+        "cache",
+        "uncache",
+        "uncached",
+        "module",
+        "fresh",
+        "bypass"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/import-fresh",
+        "https://registry.npmjs.org/import-fresh/latest",
+        "https://github.com/sindresorhus/import-fresh#readme",
+        "https://github.com/sindresorhus/import-fresh"
+      ],
+      "probes": [
+        "response headers such as X-Cache, Age, X-Served-By"
+      ],
+      "queries": [
+        "keywords:cache"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@alloc/quick-lru",
+      "version": "5.3.0",
+      "name": "Quick Lru",
+      "categories": [
+        "maps"
+      ],
+      "weeklyDownloads": 102231721,
+      "publishedAt": "2026-08-31T17:27:30.730Z",
+      "license": "MIT",
+      "homepage": "https://github.com/aleclarson/quick-lru#readme",
+      "repository": "https://github.com/aleclarson/quick-lru",
+      "description": "Simple “Least Recently Used” (LRU) cache",
+      "keywords": [
+        "lru",
+        "quick",
+        "cache",
+        "caching",
+        "least",
+        "recently",
+        "used",
+        "fast",
+        "map",
+        "hash",
+        "buffer"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/@alloc/quick-lru",
+        "https://registry.npmjs.org/@alloc/quick-lru/latest",
+        "https://github.com/aleclarson/quick-lru#readme",
+        "https://github.com/aleclarson/quick-lru"
+      ],
+      "probes": [
+        "a response header, a cookie or a meta tag only this product emits"
+      ],
+      "queries": [
+        "keywords:cache"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "env-paths",
+      "version": "4.0.0",
+      "name": "Env Paths",
+      "categories": [
+        "cache"
+      ],
+      "weeklyDownloads": 155116648,
+      "publishedAt": "2026-01-24T14:29:07.374Z",
+      "license": "MIT",
+      "homepage": "https://github.com/sindresorhus/env-paths#readme",
+      "repository": "https://github.com/sindresorhus/env-paths",
+      "description": "Get paths for storing things like data, config, cache, etc",
+      "keywords": [
+        "common",
+        "user",
+        "paths",
+        "env",
+        "environment",
+        "directory",
+        "dir",
+        "appdir",
+        "path",
+        "data",
+        "config",
+        "cache",
+        "logs",
+        "temp",
+        "linux",
+        "unix"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/env-paths",
+        "https://registry.npmjs.org/env-paths/latest",
+        "https://github.com/sindresorhus/env-paths#readme",
+        "https://github.com/sindresorhus/env-paths"
+      ],
+      "probes": [
+        "response headers such as X-Cache, Age, X-Served-By"
+      ],
+      "queries": [
+        "keywords:cache"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "pg-pool",
+      "version": "3.14.0",
+      "name": "Pg Pool",
+      "categories": [
+        "database"
+      ],
+      "weeklyDownloads": 106522333,
+      "publishedAt": "2026-05-18T12:00:18.362Z",
+      "license": "MIT",
+      "homepage": "https://github.com/brianc/node-postgres/tree/master/packages/pg-pool#readme",
+      "repository": "git://github.com/brianc/node-postgres",
+      "description": "Connection pool for node-postgres",
+      "keywords": [
+        "pg",
+        "postgres",
+        "pool",
+        "database"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/pg-pool",
+        "https://registry.npmjs.org/pg-pool/latest",
+        "https://github.com/brianc/node-postgres/tree/master/packages/pg-pool#readme"
+      ],
+      "probes": [
+        "an error page or an admin endpoint; a database is rarely visible from a page"
+      ],
+      "queries": [
+        "keywords:database"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@supabase/auth-js",
+      "version": "2.120.0",
+      "name": "Auth JS",
+      "categories": [
+        "auth"
+      ],
+      "weeklyDownloads": 70478126,
+      "publishedAt": "2026-11-30T11:56:09.255Z",
+      "license": "MIT",
+      "homepage": "https://github.com/supabase/supabase-js/tree/master/packages/core/auth-js",
+      "repository": "https://github.com/supabase/supabase-js",
+      "description": "Official SDK for Supabase Auth",
+      "keywords": [
+        "auth",
+        "supabase",
+        "auth",
+        "authentication"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/@supabase/auth-js",
+        "https://registry.npmjs.org/@supabase/auth-js/latest",
+        "https://github.com/supabase/supabase-js/tree/master/packages/core/auth-js",
+        "https://github.com/supabase/supabase-js"
+      ],
+      "probes": [
+        "a redirect to the vendor's auth host, or a session cookie"
+      ],
+      "queries": [
+        "keywords:authentication"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "quick-lru",
+      "version": "8.0.0",
+      "name": "Quick Lru",
+      "categories": [
+        "maps"
+      ],
+      "weeklyDownloads": 65985646,
+      "publishedAt": "2026-11-14T19:44:20.811Z",
+      "license": "MIT",
+      "homepage": "https://github.com/sindresorhus/quick-lru#readme",
+      "repository": "https://github.com/sindresorhus/quick-lru",
+      "description": "Simple “Least Recently Used” (LRU) cache",
+      "keywords": [
+        "lru",
+        "quick",
+        "cache",
+        "caching",
+        "least",
+        "recently",
+        "used",
+        "fast",
+        "map",
+        "hash",
+        "buffer"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/quick-lru",
+        "https://registry.npmjs.org/quick-lru/latest",
+        "https://github.com/sindresorhus/quick-lru#readme",
+        "https://github.com/sindresorhus/quick-lru"
+      ],
+      "probes": [
+        "a response header, a cookie or a meta tag only this product emits"
+      ],
+      "queries": [
+        "keywords:cache"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@octokit/auth-token",
+      "version": "6.0.0",
+      "name": "Auth Token",
+      "categories": [
+        "auth"
+      ],
+      "weeklyDownloads": 52332292,
+      "publishedAt": "2025-05-20T06:25:24.426Z",
+      "license": "MIT",
+      "homepage": "https://github.com/octokit/auth-token.js#readme",
+      "repository": "https://github.com/octokit/auth-token.js",
+      "description": "GitHub API token authentication for browsers and Node.js",
+      "keywords": [
+        "github",
+        "octokit",
+        "authentication",
+        "api"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/@octokit/auth-token",
+        "https://registry.npmjs.org/@octokit/auth-token/latest",
+        "https://github.com/octokit/auth-token.js#readme",
+        "https://github.com/octokit/auth-token.js"
+      ],
+      "probes": [
+        "a redirect to the vendor's auth host, or a session cookie"
+      ],
+      "queries": [
+        "keywords:authentication"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "ioredis",
+      "version": "6.1.1",
+      "name": "Ioredis",
+      "categories": [
+        "cache"
+      ],
+      "weeklyDownloads": 48043766,
+      "publishedAt": "2026-12-02T10:59:26.342Z",
+      "license": "MIT",
+      "homepage": "https://github.com/redis/ioredis#readme",
+      "repository": "https://github.com/redis/ioredis",
+      "description": "A robust, performance-focused and full-featured Redis client for Node.js.",
+      "keywords": [
+        "redis",
+        "cluster",
+        "sentinel",
+        "pipelining"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/ioredis",
+        "https://registry.npmjs.org/ioredis/latest",
+        "https://github.com/redis/ioredis#readme",
+        "https://github.com/redis/ioredis"
+      ],
+      "probes": [
+        "response headers such as X-Cache, Age, X-Served-By"
+      ],
+      "queries": [
+        "keywords:redis"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@azure/msal-common",
+      "version": "16.18.0",
+      "name": "Msal Common",
+      "categories": [
+        "auth"
+      ],
+      "weeklyDownloads": 51392014,
+      "publishedAt": "2026-12-02T01:01:17.254Z",
+      "license": "MIT",
+      "homepage": "https://github.com/AzureAD/microsoft-authentication-library-for-js#readme",
+      "repository": "https://github.com/AzureAD/microsoft-authentication-library-for-js",
+      "description": "Microsoft Authentication Library for js",
+      "keywords": [
+        "implicit",
+        "authorization code",
+        "PKCE",
+        "js",
+        "AAD",
+        "msal",
+        "oauth"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/@azure/msal-common",
+        "https://registry.npmjs.org/@azure/msal-common/latest",
+        "https://github.com/AzureAD/microsoft-authentication-library-for-js#readme",
+        "https://github.com/AzureAD/microsoft-authentication-library-for-js"
+      ],
+      "probes": [
+        "a redirect to the vendor's auth host, or a session cookie"
+      ],
+      "queries": [
+        "keywords:oauth"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "keyv",
+      "version": "6.1.0",
+      "name": "Keyv",
+      "categories": [
+        "state"
+      ],
+      "weeklyDownloads": 241736023,
+      "publishedAt": "2026-10-06T22:49:46.579Z",
+      "license": "MIT",
+      "homepage": "https://github.com/jaredwray/keyv",
+      "repository": "https://github.com/jaredwray/keyv",
+      "description": "Simple key-value storage with support for multiple backends",
+      "keywords": [
+        "key",
+        "value",
+        "store",
+        "cache",
+        "ttl",
+        "key-value",
+        "storage",
+        "backend",
+        "adapter",
+        "redis",
+        "mongodb",
+        "sqlite",
+        "mysql",
+        "postgresql",
+        "memory",
+        "node-cache",
+        "lru-cache",
+        "lru",
+        "cache-manager"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/keyv",
+        "https://registry.npmjs.org/keyv/latest",
+        "https://github.com/jaredwray/keyv"
+      ],
+      "probes": [
+        "a response header, a cookie or a meta tag only this product emits"
+      ],
+      "queries": [
+        "keywords:cache",
+        "keywords:redis"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@electric-sql/pglite",
+      "version": "0.6.2",
+      "name": "Pglite",
+      "categories": [
+        "database"
+      ],
+      "weeklyDownloads": 45495754,
+      "publishedAt": "2026-12-07T09:37:47.616Z",
+      "license": "Apache-2.0",
+      "homepage": "https://pglite.dev",
+      "repository": "https://github.com/electric-sql/pglite",
+      "description": "PGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browser, Node.js and Bun, with no need to install any other dependencies. It is only 3.7mb gzipped.",
+      "keywords": [
+        "postgres",
+        "sql",
+        "database",
+        "wasm",
+        "client",
+        "pglite"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/@electric-sql/pglite",
+        "https://registry.npmjs.org/@electric-sql/pglite/latest",
+        "https://pglite.dev",
+        "https://github.com/electric-sql/pglite"
+      ],
+      "probes": [
+        "an error page or an admin endpoint; a database is rarely visible from a page"
+      ],
+      "queries": [
+        "keywords:database"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@jsonjoy.com/json-pack",
+      "version": "18.30.0",
+      "name": "JSON Pack",
+      "categories": [
+        "cache"
+      ],
+      "weeklyDownloads": 45255124,
+      "publishedAt": "2026-09-08T09:15:46.994Z",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/streamich/json-joy/packages/json-pack",
+      "repository": "https://github.com/streamich/json-joy",
+      "description": "High-performance JSON serialization library",
+      "keywords": [
+        "json",
+        "cbor",
+        "dag-json",
+        "dag-cbor",
+        "pack",
+        "msgpack",
+        "MessagePack",
+        "json-pack",
+        "ubjson",
+        "bencode",
+        "ion",
+        "amazon-ion",
+        "bson",
+        "resp",
+        "resp3",
+        "redis",
+        "resp-3",
+        "resp2"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/@jsonjoy.com/json-pack",
+        "https://registry.npmjs.org/@jsonjoy.com/json-pack/latest",
+        "https://github.com/streamich/json-joy/packages/json-pack",
+        "https://github.com/streamich/json-joy"
+      ],
+      "probes": [
+        "response headers such as X-Cache, Age, X-Served-By"
+      ],
+      "queries": [
+        "keywords:redis"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "drizzle-kit",
+      "version": "0.31.11",
+      "name": "Drizzle Kit",
+      "categories": [
+        "database"
+      ],
+      "weeklyDownloads": 44161303,
+      "publishedAt": "2026-09-21T10:06:58.727Z",
+      "license": "MIT",
+      "homepage": "https://orm.drizzle.team",
+      "repository": "https://github.com/drizzle-team/drizzle-orm",
+      "description": "Drizzle Kit is a CLI migrator tool for Drizzle ORM. It is probably the one and only tool that lets you completely automatically generate SQL migrations and covers ~95% of the common cases like deletions and renames by prompting user input. <https://github",
+      "keywords": [
+        "drizzle",
+        "orm",
+        "pg",
+        "mysql",
+        "singlestore",
+        "postgresql",
+        "postgres",
+        "sqlite",
+        "database",
+        "sql",
+        "typescript",
+        "ts",
+        "drizzle-kit",
+        "migrations",
+        "schema"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/drizzle-kit",
+        "https://registry.npmjs.org/drizzle-kit/latest",
+        "https://orm.drizzle.team",
+        "https://github.com/drizzle-team/drizzle-orm"
+      ],
+      "probes": [
+        "an error page or an admin endpoint; a database is rarely visible from a page"
+      ],
+      "queries": [
+        "keywords:database",
+        "keywords:orm"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@ioredis/commands",
+      "version": "2.4.0",
+      "name": "Commands",
+      "categories": [
+        "cache"
+      ],
+      "weeklyDownloads": 46403879,
+      "publishedAt": "2026-11-12T11:45:57.294Z",
+      "license": "MIT",
+      "homepage": "https://github.com/ioredis/commands",
+      "repository": "https://github.com/ioredis/commands",
+      "description": "Redis commands",
+      "keywords": [
+        "redis",
+        "commands",
+        "prefix"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/@ioredis/commands",
+        "https://registry.npmjs.org/@ioredis/commands/latest",
+        "https://github.com/ioredis/commands"
+      ],
+      "probes": [
+        "response headers such as X-Cache, Age, X-Served-By"
+      ],
+      "queries": [
+        "keywords:redis"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "postgres",
+      "version": "4.2.0",
+      "name": "Postgres",
+      "categories": [
+        "database"
+      ],
+      "weeklyDownloads": 41389756,
+      "publishedAt": "2026-11-29T23:14:51.144Z",
+      "license": "Unlicense",
+      "homepage": "https://github.com/porsager/postgres#readme",
+      "repository": "https://github.com/porsager/postgres",
+      "description": "Fastest full featured PostgreSQL client for Node.js, Bun and Cloudflare Workers",
+      "keywords": [
+        "postgres",
+        "postgresql",
+        "pg",
+        "client",
+        "driver",
+        "sql",
+        "database",
+        "cloudflare-workers"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/postgres",
+        "https://registry.npmjs.org/postgres/latest",
+        "https://github.com/porsager/postgres#readme",
+        "https://github.com/porsager/postgres"
+      ],
+      "probes": [
+        "an error page or an admin endpoint; a database is rarely visible from a page"
+      ],
+      "queries": [
+        "keywords:database"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "@azure/msal-node",
+      "version": "7.2.4",
+      "name": "Msal Node",
+      "categories": [
+        "auth"
+      ],
+      "weeklyDownloads": 34822674,
+      "publishedAt": "2026-12-02T01:00:44.478Z",
+      "license": "MIT",
+      "homepage": "https://github.com/AzureAD/microsoft-authentication-library-for-js#readme",
+      "repository": "https://github.com/AzureAD/microsoft-authentication-library-for-js",
+      "description": "Microsoft Authentication Library for Node",
+      "keywords": [
+        "js",
+        "ts",
+        "node",
+        "AAD",
+        "msal",
+        "oauth"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/@azure/msal-node",
+        "https://registry.npmjs.org/@azure/msal-node/latest",
+        "https://github.com/AzureAD/microsoft-authentication-library-for-js#readme",
+        "https://github.com/AzureAD/microsoft-authentication-library-for-js"
+      ],
+      "probes": [
+        "a redirect to the vendor's auth host, or a session cookie"
+      ],
+      "queries": [
+        "keywords:oauth"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "toad-cache",
+      "version": "3.7.4",
+      "name": "Toad Cache",
+      "categories": [
+        "server"
+      ],
+      "weeklyDownloads": 30755998,
+      "publishedAt": "2026-07-03T12:58:32.898Z",
+      "license": "MIT",
+      "homepage": "https://github.com/kibertoad/toad-cache",
+      "repository": "https://github.com/kibertoad/toad-cache",
+      "description": "LRU and FIFO caches for Client or Server",
+      "keywords": [
+        "LRU",
+        "FIFO",
+        "cache",
+        "client",
+        "server",
+        "least",
+        "recently",
+        "used",
+        "first",
+        "browser"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/toad-cache",
+        "https://registry.npmjs.org/toad-cache/latest",
+        "https://github.com/kibertoad/toad-cache"
+      ],
+      "probes": [
+        "the Server header or a vendor response header"
+      ],
+      "queries": [
+        "keywords:server"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "drizzle-orm",
+      "version": "0.45.4",
+      "name": "Drizzle Orm",
+      "categories": [
+        "database"
+      ],
+      "weeklyDownloads": 52978055,
+      "publishedAt": "2026-10-08T10:50:41.953Z",
+      "license": "Apache-2.0",
+      "homepage": "https://orm.drizzle.team",
+      "repository": "https://github.com/drizzle-team/drizzle-orm",
+      "description": "Drizzle ORM package for SQL databases",
+      "keywords": [
+        "drizzle",
+        "orm",
+        "pg",
+        "mysql",
+        "singlestore",
+        "postgresql",
+        "postgres",
+        "sqlite",
+        "database",
+        "sql",
+        "typescript",
+        "ts",
+        "drizzle-orm"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/drizzle-orm",
+        "https://registry.npmjs.org/drizzle-orm/latest",
+        "https://orm.drizzle.team",
+        "https://github.com/drizzle-team/drizzle-orm"
+      ],
+      "probes": [
+        "an error page or an admin endpoint; a database is rarely visible from a page"
+      ],
+      "queries": [
+        "keywords:database",
+        "keywords:orm"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "oauth4webapi",
+      "version": "3.8.9",
+      "name": "Oauth4webapi",
+      "categories": [
+        "auth"
+      ],
+      "weeklyDownloads": 30562928,
+      "publishedAt": "2026-11-20T12:11:56.936Z",
+      "license": "MIT",
+      "homepage": "https://github.com/panva/oauth4webapi",
+      "repository": "https://github.com/panva/oauth4webapi",
+      "description": "Low-Level OAuth 2 / OpenID Connect Client API for JavaScript Runtimes",
+      "keywords": [
+        "access token",
+        "auth",
+        "authentication",
+        "authorization",
+        "basic",
+        "browser",
+        "bun",
+        "certified",
+        "ciba",
+        "client",
+        "cloudflare",
+        "deno",
+        "edge",
+        "electron",
+        "fapi",
+        "javascript",
+        "jwt",
+        "netlify",
+        "next",
+        "nextjs",
+        "node",
+        "nodejs",
+        "oauth",
+        "oauth2",
+        "oidc",
+        "openid-connect",
+        "openid",
+        "vercel",
+        "workerd",
+        "workers"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/oauth4webapi",
+        "https://registry.npmjs.org/oauth4webapi/latest",
+        "https://github.com/panva/oauth4webapi"
+      ],
+      "probes": [
+        "a redirect to the vendor's auth host, or a session cookie"
+      ],
+      "queries": [
+        "keywords:authentication",
+        "keywords:oauth"
+      ],
+      "warnings": []
+    },
+    {
+      "package": "openid-client",
+      "version": "6.9.1",
+      "name": "Openid Client",
+      "categories": [
+        "auth"
+      ],
+      "weeklyDownloads": 28507976,
+      "publishedAt": "2026-11-20T12:26:33.695Z",
+      "license": "MIT",
+      "homepage": "https://github.com/panva/openid-client",
+      "repository": "https://github.com/panva/openid-client",
+      "description": "OAuth 2 / OpenID Connect Client API for JavaScript Runtimes",
+      "keywords": [
+        "access token",
+        "auth",
+        "authentication",
+        "authorization",
+        "basic",
+        "browser",
+        "bun",
+        "certified",
+        "ciba",
+        "client",
+        "cloudflare",
+        "deno",
+        "edge",
+        "electron",
+        "fapi",
+        "javascript",
+        "jwt",
+        "netlify",
+        "next",
+        "nextjs",
+        "node",
+        "nodejs",
+        "oauth",
+        "oauth2",
+        "oidc",
+        "openid-connect",
+        "openid",
+        "passport",
+        "strategy",
+        "vercel",
+        "workerd",
+        "workers"
+      ],
+      "sources": [
+        "https://www.npmjs.com/package/openid-client",
+        "https://registry.npmjs.org/openid-client/latest",
+        "https://github.com/panva/openid-client"
+      ],
+      "probes": [
+        "a redirect to the vendor's auth host, or a session cookie"
+      ],
+      "queries": [
+        "keywords:authentication",
+        "keywords:oauth"
+      ],
+      "warnings": []
+    }
+  ]
+}

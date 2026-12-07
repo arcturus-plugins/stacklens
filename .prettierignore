@@ -20,3 +20,9 @@ yarn.lock
 docs/coverage-report.md
 docs/technology-catalog.md
 docs/fingerprint-stats.md
+
+# Written by the monthly rule-discovery pass. Same reason: regenerated wholesale,
+# so formatting them would only add churn to the diff a reviewer reads.
+docs/rule-candidates.json
+docs/rule-discovery.md
+docs/signal-gaps.md
