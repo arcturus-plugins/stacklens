@@ -117,7 +117,7 @@ Each technology row shows the brand mark of the detected product, taken from [si
 
 ```
 assets/icon.png              source icon (cropped, transparent corners)
-public/fonts/                subsetted Victor Mono
+public/fonts/                subsetted Victor Mono + its OFL licence
 public/icon/                 generated PNG icons (toolbar and popup header)
 public/tech-icons.json.gz    brand marks for the popup, gzipped
 
@@ -164,4 +164,4 @@ src/signatures/              the signature library
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). The signature database is original work released under the same terms: no rule was copied from another fingerprint project, only written from vendor documentation, published headers, package metadata and direct observation of live pages. Bundled assets keep their own licences — simple-icons is CC0 1.0, the Victor Mono subset is SIL OFL 1.1, and the dependency set is listed in [docs/licenses.md](docs/licenses.md).
+MIT — see [LICENSE](LICENSE). The signature database is original work released under the same terms: no rule was copied from another fingerprint project, only written from vendor documentation, published headers, package metadata and direct observation of live pages. Bundled assets keep their own licences — simple-icons is CC0 1.0, the Victor Mono subset is SIL OFL 1.1 ([`public/fonts/OFL.txt`](public/fonts/OFL.txt), shipped alongside the `.woff2` in the build), and the dependency set is listed in [docs/licenses.md](docs/licenses.md).
