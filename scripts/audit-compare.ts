@@ -4,16 +4,20 @@
 //
 // Run: pnpm audit:compare → docs/live-audit<suffix>.md and the matching JSON.
 //
-// Usage: node scripts/audit-compare.mjs [--before docs/live-audit-raw.json]
+// Usage: node scripts/audit-compare.ts [--before docs/live-audit-raw.json]
 //                                      [--after docs/live-audit-raw-after.json]
 //                                      [--suffix -compare]
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { AuditFile, AuditRecord } from "./lib/audit.ts";
+import { detectionsOf } from "./lib/audit.ts";
+import { jsonText, readJson } from "./lib/json.ts";
+import type { CompareReport, MoveRow } from "./lib/reports.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-const argValue = (flag, fallback) => {
+const argValue = (flag: string, fallback: string): string => {
   const at = args.indexOf(flag);
   return at >= 0 && args[at + 1] !== undefined ? args[at + 1] : fallback;
 };
@@ -22,13 +26,23 @@ const beforePath = join(ROOT, argValue("--before", "docs/live-audit-raw.json"));
 const afterPath = join(ROOT, argValue("--after", "docs/live-audit-raw-after.json"));
 const suffix = argValue("--suffix", "-compare");
 
-const norm = (s) =>
+type Side = "stacklens" | "wappalyzer";
+type MoveKind = "fixed" | "broken" | "added" | "removed";
+
+/** One loaded audit file plus the lookup the comparison needs. */
+interface Run {
+  raw: AuditFile;
+  records: AuditRecord[];
+  byUrl: Map<string, AuditRecord>;
+}
+
+const norm = (s: string): string =>
   String(s || "")
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
 
-const load = (path) => {
-  const raw = JSON.parse(readFileSync(path, "utf8"));
+const load = (path: string): Run => {
+  const raw = readJson<AuditFile>(path);
   const records = (raw.records || []).filter((r) => r.ok);
   return { raw, records, byUrl: new Map(records.map((r) => [r.url, r])) };
 };
@@ -36,15 +50,15 @@ const load = (path) => {
 const before = load(beforePath);
 const after = load(afterPath);
 
-const names = (record, side) => new Set((record?.[side]?.detections || []).map((d) => norm(d.name)));
-const listNames = (record, side) => (record?.[side]?.detections || []).map((d) => d.name);
+const names = (record: AuditRecord | undefined, side: Side): Set<string> => new Set((record ? detectionsOf(record[side]) : []).map((d) => norm(d.name)));
+const listNames = (record: AuditRecord | undefined, side: Side): string[] => (record ? detectionsOf(record[side]) : []).map((d) => d.name);
 
 const sharedUrls = [...before.byUrl.keys()].filter((url) => after.byUrl.has(url));
 
-function totals(run) {
-  const sl = run.records.reduce((n, r) => n + (r.stacklens?.detections?.length || 0), 0);
-  const wa = run.records.reduce((n, r) => n + (r.wappalyzer?.detections?.length || 0), 0);
-  const elapsed = run.records.map((r) => r.stacklens?.elapsed).filter((n) => typeof n === "number");
+function totals(run: Run): { valid: number; slTotal: number; waTotal: number; slAvg: number; waAvg: number; slElapsedAvg: number } {
+  const sl = run.records.reduce((n, r) => n + detectionsOf(r.stacklens).length, 0);
+  const wa = run.records.reduce((n, r) => n + detectionsOf(r.wappalyzer).length, 0);
+  const elapsed = run.records.map((r) => r.stacklens?.elapsed).filter((n): n is number => typeof n === "number");
   return {
     valid: run.records.length,
     slTotal: sl,
@@ -56,8 +70,8 @@ function totals(run) {
 }
 
 // Per-technology, per-site movement across the overlapping URL set.
-const moves = new Map();
-function note(key, display, kind) {
+const moves = new Map<string, MoveRow>();
+function note(key: string, display: string, kind: MoveKind): void {
   const entry = moves.get(key) ?? { name: display, fixed: 0, broken: 0, added: 0, removed: 0 };
   entry[kind] += 1;
   moves.set(key, entry);
@@ -86,8 +100,8 @@ for (const url of sharedUrls) {
 
 const beforeTotals = totals(before);
 const afterTotals = totals(after);
-const sharedBefore = sharedUrls.reduce((n, url) => n + (before.byUrl.get(url).stacklens?.detections?.length || 0), 0);
-const sharedAfter = sharedUrls.reduce((n, url) => n + (after.byUrl.get(url).stacklens?.detections?.length || 0), 0);
+const sharedBefore = sharedUrls.reduce((n, url) => n + detectionsOf(before.byUrl.get(url)?.stacklens).length, 0);
+const sharedAfter = sharedUrls.reduce((n, url) => n + detectionsOf(after.byUrl.get(url)?.stacklens).length, 0);
 
 const rows = [...moves.values()].sort((a, b) => b.fixed + b.added + b.broken + b.removed - (a.fixed + a.added + a.broken + a.removed));
 
@@ -146,20 +160,16 @@ writeFileSync(outPath, `${lines.join("\n")}\n`, "utf8");
 const jsonPath = join(ROOT, `docs/live-audit${suffix}.json`);
 writeFileSync(
   jsonPath,
-  `${JSON.stringify(
-    {
-      generatedAt: new Date().toISOString(),
-      before: beforeTotals,
-      after: afterTotals,
-      sharedSites: sharedUrls.length,
-      sharedDetections: { before: sharedBefore, after: sharedAfter },
-      fixed: fixedRows,
-      removed: removedRows,
-      broken: brokenRows,
-    },
-    null,
-    2,
-  )}\n`,
+  jsonText({
+    generatedAt: new Date().toISOString(),
+    before: beforeTotals,
+    after: afterTotals,
+    sharedSites: sharedUrls.length,
+    sharedDetections: { before: sharedBefore, after: sharedAfter },
+    fixed: fixedRows,
+    removed: removedRows,
+    broken: brokenRows,
+  } satisfies CompareReport),
   "utf8",
 );
 

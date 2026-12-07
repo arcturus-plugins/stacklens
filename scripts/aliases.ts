@@ -41,13 +41,13 @@ const GROUPS = [
   ["adobetarget", "adobetargeting"],
 ];
 
-export const ALIASES = new Map();
+export const ALIASES = new Map<string, string[]>();
 for (const group of GROUPS) {
   for (const key of group) ALIASES.set(key, group);
 }
 
 /** All normalised names that should be treated as the same product. */
-export function keysFor(name) {
+export function keysFor(name: string): string[] {
   const key = String(name || "")
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
@@ -55,7 +55,7 @@ export function keysFor(name) {
 }
 
 /** Pick the equivalent name StackLens would use, if the baseline name differs. */
-export function aliasOf(name) {
+export function aliasOf(name: string): string[] | null {
   const keys = keysFor(name);
   return keys.length > 1 ? keys : null;
 }

@@ -4,62 +4,80 @@
 // Run: pnpm candidates <signals.json> [--out queue.json]
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { PageSignals } from "../src/engine/types.ts";
+import { asArray, errorText, isObject, readJson } from "./lib/json.ts";
 
 const [input, ...rest] = process.argv.slice(2);
 if (!input) {
-  console.error("Usage: node scripts/find-candidates.mjs <signals.json> [--out queue.json]");
+  console.error("Usage: node scripts/find-candidates.ts <signals.json> [--out queue.json]");
   process.exit(1);
 }
 
 const outIndex = rest.indexOf("--out");
 const output = outIndex >= 0 ? rest[outIndex + 1] : undefined;
 
-let parsed;
+// The signals file comes from the extension, so it is declared as PageSignals
+// rather than re-validated field by field; a wrong file fails loudly below.
+let parsed: unknown;
 try {
   parsed = JSON.parse(readFileSync(input, "utf8"));
 } catch (error) {
-  console.error(`Cannot read ${input}: ${error.message}`);
+  console.error(`Cannot read ${input}: ${errorText(error)}`);
   process.exit(1);
 }
-const pages = Array.isArray(parsed) ? parsed : [parsed];
+const pages: PageSignals[] = (Array.isArray(parsed) ? parsed : [parsed]) as PageSignals[];
 
-function collectPatterns() {
+/** A rule value worth matching observed signals against. */
+interface Pattern {
+  value: string;
+  /** Literal patterns are selectors or key names, not regexes. */
+  literal: boolean;
+}
+
+interface QueueItem {
+  kind: string;
+  value: string;
+  pages: number;
+}
+
+function collectPatterns(): { patterns: Pattern[]; knownKeys: Set<string> } {
   const dataDir = join(process.cwd(), "src", "signatures", "data");
-  const patterns = [];
-  const knownKeys = new Set();
-  const isNoise = (value) => {
+  const patterns: Pattern[] = [];
+  const knownKeys = new Set<string>();
+  const isNoise = (value: string): boolean => {
     const stripped = value.replace(/\[[^\]]*\]/g, "").replace(/[\\^$.*+?(){}|]/g, "");
     return !/[A-Za-z]{2}/.test(stripped);
   };
-  const push = (value, literal = false) => {
+  const push = (value: unknown, literal = false): void => {
     if (typeof value === "string" && value.length > 4 && (literal || !isNoise(value))) {
       patterns.push({ value, literal });
     } else if (Array.isArray(value)) {
       for (const item of value) push(item, literal);
-    } else if (typeof value?.pattern === "string" && value.pattern.length > 4 && !isNoise(value.pattern)) {
+    } else if (isObject(value) && typeof value.pattern === "string" && value.pattern.length > 4 && !isNoise(value.pattern)) {
       patterns.push({ value: value.pattern, literal });
     }
   };
 
   for (const file of readdirSync(dataDir).filter((name) => name.endsWith(".json"))) {
-    const json = JSON.parse(readFileSync(join(dataDir, file), "utf8"));
-    for (const tech of json.technologies ?? []) {
+    const shard = readJson<{ technologies?: Record<string, unknown>[] }>(join(dataDir, file));
+    for (const tech of shard.technologies ?? []) {
       for (const key of ["js", "runtime", "cookies", "headers", "meta", "scriptSrc", "styleSrc", "styleText", "scriptText", "scripts", "url", "protocol", "dom", "text", "css", "xhr"]) {
         const value = tech[key];
         if (value === undefined) continue;
         if (["js", "runtime", "cookies", "headers", "meta"].includes(key)) {
+          if (!isObject(value)) continue;
           for (const [name, rules] of Object.entries(value)) {
             if (name.length > 1) knownKeys.add(name.toLowerCase());
             push(name);
             push(rules);
           }
         } else if (key === "dom") {
-          for (const entry of value) {
+          for (const entry of asArray(value)) {
             if (typeof entry === "string") push(entry, true);
-            else {
+            else if (isObject(entry)) {
               push(entry.selector, true);
-              for (const rules of Object.values(entry.attributes ?? {})) push(rules);
-              for (const rules of Object.values(entry.properties ?? {})) push(rules);
+              for (const rules of Object.values(isObject(entry.attributes) ? entry.attributes : {})) push(rules);
+              for (const rules of Object.values(isObject(entry.properties) ? entry.properties : {})) push(rules);
               push(entry.text);
             }
           }
@@ -72,10 +90,11 @@ function collectPatterns() {
 
 const { patterns, knownKeys } = collectPatterns();
 
-const matchers = [];
+const matchers: ((candidate: string) => boolean)[] = [];
 for (const { value, literal } of patterns) {
   if (literal) {
-    matchers.push((candidate) => candidate.toLowerCase().includes(value.toLowerCase()));
+    const needle = value.toLowerCase();
+    matchers.push((candidate) => candidate.toLowerCase().includes(needle));
     continue;
   }
   try {
@@ -86,9 +105,9 @@ for (const { value, literal } of patterns) {
   }
 }
 
-const covered = (value) => matchers.some((test) => test(value));
+const covered = (value: string): boolean => matchers.some((test) => test(value));
 
-function hostOf(value) {
+function hostOf(value: unknown): string {
   if (typeof value !== "string") return "";
   try {
     return new URL(value, "https://example.invalid").hostname.toLowerCase();
@@ -115,8 +134,8 @@ const IGNORED = new Set([
   "connect.facebook.net",
 ]);
 
-const candidates = new Map();
-function add(kind, value) {
+const candidates = new Map<string, QueueItem>();
+function add(kind: string, value: string): void {
   if (!value || IGNORED.has(value.toLowerCase())) return;
   const lower = value.toLowerCase();
   if (knownKeys.has(lower)) return;
@@ -141,7 +160,7 @@ for (const page of pages) {
 }
 
 const queue = [...candidates.values()].sort((a, b) => b.pages - a.pages || a.value.localeCompare(b.value));
-const suggest = (item) => {
+const suggest = (item: QueueItem): Record<string, unknown> => {
   const escaped = item.value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").toLowerCase();
   if (item.kind === "js") return { js: { [item.value]: "" } };
   if (["header", "cookie", "meta"].includes(item.kind)) return { [item.kind]: { [item.value]: "" } };

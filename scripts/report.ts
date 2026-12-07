@@ -2,8 +2,18 @@
 // In: src/signatures/data/*.json. Out: docs/technology-catalog.md, docs/coverage-report.md,
 // docs/fingerprint-stats.md. No network.
 // Run: pnpm report (after adding technologies or categories).
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+//
+// The shards are the real authoring format, so they are typed as
+// TechnologyDefinition rather than re-validated here (audit-db does that).
+import { readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import type { TechnologyDefinition } from "../src/engine/types.ts";
+import { isObject, readJson } from "./lib/json.ts";
+
+interface Shard {
+  categories?: Record<string, { name?: string; priority?: number }>;
+  technologies?: TechnologyDefinition[];
+}
 
 const root = join(process.cwd());
 const DATA_DIR = join(root, "src", "signatures", "data");
@@ -12,10 +22,10 @@ const DOCS = join(root, "docs");
 mkdirSync(DOCS, { recursive: true });
 
 const files = readdirSync(DATA_DIR).filter((file) => file.endsWith(".json"));
-const technologies = [];
-const categories = {};
-const perFile = {};
-const seen = new Set();
+const technologies: TechnologyDefinition[] = [];
+const categories: Record<string, { name?: string; priority?: number }> = {};
+const perFile: Record<string, number> = {};
+const seen = new Set<string>();
 
 const SIGNAL_KEYS = [
   "js",
@@ -36,28 +46,34 @@ const SIGNAL_KEYS = [
   "xhr",
   "comments",
   "robots",
-];
+] as const;
+type SignalKey = (typeof SIGNAL_KEYS)[number];
 
-function countRules(tech) {
+/** Signal channel value, kept loose because each channel has its own shape. */
+function signal(tech: TechnologyDefinition, key: SignalKey): unknown {
+  return tech[key];
+}
+
+function countRules(tech: TechnologyDefinition): number {
   let total = 0;
-  const add = (value) => {
+  const add = (value: unknown): void => {
     if (value === undefined) return;
     if (typeof value === "string") total += 1;
     else if (Array.isArray(value)) for (const item of value) add(item);
-    else if (typeof value === "object") {
+    else if (isObject(value)) {
       if (typeof value.pattern === "string") total += 1;
       else for (const item of Object.values(value)) add(item);
     }
   };
   for (const key of SIGNAL_KEYS) {
-    const value = tech[key];
+    const value = signal(tech, key);
     if (value === undefined) continue;
     if (key === "dom") {
-      for (const entry of value) {
+      for (const entry of Array.isArray(value) ? value : []) {
         if (typeof entry === "string") total += 1;
-        else {
-          for (const rules of Object.values(entry.attributes ?? {})) add(rules);
-          for (const rules of Object.values(entry.properties ?? {})) add(rules);
+        else if (isObject(entry)) {
+          for (const rules of Object.values(isObject(entry.attributes) ? entry.attributes : {})) add(rules);
+          for (const rules of Object.values(isObject(entry.properties) ? entry.properties : {})) add(rules);
           add(entry.text);
         }
       }
@@ -66,18 +82,18 @@ function countRules(tech) {
   return total;
 }
 
-function versionCapable(tech) {
+function versionCapable(tech: TechnologyDefinition): boolean {
   if (tech.js || tech.runtime) return true;
-  for (const key of ["headers", "meta", "scriptSrc", "styleSrc", "scripts", "url"]) {
-    const value = tech[key];
-    const list = value === undefined ? [] : Array.isArray(value) ? value : typeof value === "string" ? [value] : Object.values(value).flat();
-    if (list.some((rule) => rule && typeof rule === "object" && (Array.isArray(rule) ? false : rule.version !== undefined))) return true;
+  for (const key of ["headers", "meta", "scriptSrc", "styleSrc", "scripts", "url"] as const) {
+    const value = signal(tech, key);
+    const list = value === undefined ? [] : Array.isArray(value) ? value : typeof value === "string" ? [value] : Object.values(value as Record<string, unknown>).flat();
+    if (list.some((rule) => isObject(rule) && rule.version !== undefined)) return true;
   }
   return false;
 }
 
 for (const file of files) {
-  const json = JSON.parse(readFileSync(join(DATA_DIR, file), "utf8"));
+  const json = readJson<Shard>(join(DATA_DIR, file));
   perFile[file] = json.technologies?.length ?? 0;
   for (const [id, value] of Object.entries(json.categories ?? {})) categories[id] ??= value;
   for (const tech of json.technologies ?? []) {
@@ -87,7 +103,7 @@ for (const file of files) {
   }
 }
 
-const byCategory = {};
+const byCategory: Record<string, TechnologyDefinition[]> = {};
 for (const tech of technologies) {
   for (const id of tech.categories ?? []) (byCategory[id] ??= []).push(tech);
 }
@@ -109,7 +125,7 @@ for (const [id, list] of groups) {
   catalog.push("| Technology | Signals | Version |");
   catalog.push("| --- | --- | --- |");
   for (const tech of [...list].sort((a, b) => a.name.localeCompare(b.name))) {
-    const signals = SIGNAL_KEYS.filter((key) => tech[key]).join(", ");
+    const signals = SIGNAL_KEYS.filter((key) => signal(tech, key)).join(", ");
     catalog.push(`| ${tech.name} | ${signals || "implied only"} | ${versionCapable(tech) ? "yes" : "no"} |`);
   }
   catalog.push("");
@@ -119,11 +135,11 @@ writeFileSync(join(DOCS, "technology-catalog.md"), `${catalog.join("\n")}\n`, "u
 
 // coverage-report.md
 const withVersion = technologies.filter(versionCapable);
-const impliedOnly = technologies.filter((tech) => !SIGNAL_KEYS.some((key) => tech[key]));
-const signalTotals = {};
+const impliedOnly = technologies.filter((tech) => !SIGNAL_KEYS.some((key) => signal(tech, key)));
+const signalTotals: Record<string, number> = {};
 for (const tech of technologies) {
   for (const key of SIGNAL_KEYS) {
-    if (!tech[key]) continue;
+    if (!signal(tech, key)) continue;
     signalTotals[key] = (signalTotals[key] ?? 0) + 1;
   }
 }
@@ -178,11 +194,12 @@ const explicitVersion = technologies.filter((tech) => {
 }).length;
 const withSources = technologies.filter((tech) => Array.isArray(tech.sources) && tech.sources.length > 0).length;
 const withEvidence = technologies.filter((tech) => tech.evidence).length;
-const verification = {};
+const verification: Record<string, number> = {};
 let samples = 0;
 for (const tech of technologies) {
   if (!tech.evidence) continue;
-  verification[tech.evidence.verification] = (verification[tech.evidence.verification] ?? 0) + 1;
+  const kind = tech.evidence.verification;
+  verification[kind] = (verification[kind] ?? 0) + 1;
   samples += (tech.evidence.positives?.length ?? 0) + (tech.evidence.negatives?.length ?? 0);
 }
 

@@ -8,7 +8,7 @@
 
 ## 硬性要求
 
-1. **每条新增技术必须带 `sources`**，至少两个可访问的 http(s) URL：厂商文档、厂商自己的站点，或真实使用该技术的页面。`sources` 会由 `pnpm run audit` 校验格式，由 `node scripts/check-signatures.mjs` 校验数量与信号质量。
+1. **每条新增技术必须带 `sources`**，至少两个可访问的 http(s) URL：厂商文档、厂商自己的站点，或真实使用该技术的页面。`sources` 会由 `pnpm run audit` 校验格式，由 `node scripts/check-signatures.ts` 校验数量与信号质量。
 2. **每条模式必须指向技术本身**：它自己的域名、自己命名的全局变量、cookie、meta、header、属性或 class。只写 `/v1/events` 这种通用路径、`class="form-panel"` 这种通用类名、`cee` 这种短变量名，都不接受。
 3. **不猜。** 只在真实站点或厂商文档里见过的字符串可以写。域名听起来像品牌不等于属于该品牌，写进去之前要核实归属（厂商文档、WHOIS 或厂商官网）。
 4. **先查重再新增。** 搜索技术名、域名、JS 全局变量、cookie 和 meta 值。若已有条目，扩展它而不是新建一条。本次检查就发现 `frontend-longtail.json` 的 "Hotwire Turbo" 与 `frontend.json` 已有的 "Turbo" 共用 `Turbo` 全局变量，最终合并进已有条目。
@@ -39,10 +39,10 @@
 规则库靠真实站点反哺，不靠一次性头脑风暴：
 
 1. 加载扩展，对目标站点执行扫描。
-2. 导出采集到的信号，运行 `node scripts/find-candidates.mjs <signals.json>`，得到未被现有规则覆盖的域名、全局变量、header、cookie 等待验证候选。
+2. 导出采集到的信号，运行 `node scripts/find-candidates.ts <signals.json>`，得到未被现有规则覆盖的域名、全局变量、header、cookie 等待验证候选。
 3. 对每个候选找证据：打开真实页面确认是谁在用，或查厂商文档、加载脚本地址。
 4. 按上面的硬性要求写规则，附 `sources`，一次一条提交。
-5. 运行 `pnpm run audit`、`node scripts/check-signatures.mjs`、`pnpm test`，全部通过后再合并。
+5. 运行 `pnpm run audit`、`node scripts/check-signatures.ts`、`pnpm test`，全部通过后再合并。
 6. 用 `pnpm verify` 确认该站点识别结果正确，且没有引入新的误报。
 
 ## 授权边界

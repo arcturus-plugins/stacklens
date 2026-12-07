@@ -3,7 +3,18 @@
 // for a human to review. Writes no files.
 // Run: pnpm updates
 // Queries public package registries and prints version candidates for review.
-const packages = [
+
+/** One row of the report: either a version/licence pair or a fetch error. */
+interface UpdateResult {
+  technology: string;
+  package: string;
+  version?: string;
+  license?: string;
+  error?: string;
+}
+
+/** [npm package, technology name as the database spells it] */
+const packages: [string, string][] = [
   ["vue", "Vue.js"],
   ["react", "React"],
   ["jquery", "jQuery"],
@@ -18,7 +29,13 @@ const packages = [
   ["grpc-web", "gRPC-Web"],
 ];
 
-const results = [];
+/** Subset of the registry document this script reads. */
+interface RegistryLatest {
+  version?: string;
+  license?: string;
+}
+
+const results: UpdateResult[] = [];
 for (const [name, technology] of packages) {
   try {
     const response = await fetch(`https://registry.npmjs.org/${encodeURIComponent(name)}/latest`, {
@@ -28,7 +45,7 @@ for (const [name, technology] of packages) {
       results.push({ technology, package: name, error: `HTTP ${response.status}` });
       continue;
     }
-    const json = await response.json();
+    const json = (await response.json()) as RegistryLatest;
     results.push({
       technology,
       package: name,

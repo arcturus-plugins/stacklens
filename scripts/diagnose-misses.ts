@@ -6,14 +6,19 @@
 // This reads the audit JSON only. Wappalyzer rule text is never copied; only
 // its own reported match type is used to explain a difference.
 // Run: pnpm audit:diagnose → docs/live-audit-diagnosis.md and .json.
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { keysFor } from "./aliases.mjs";
+import type { TechnologyDefinition } from "../src/engine/types.ts";
+import { keysFor } from "./aliases.ts";
+import type { AuditFile, WappalyzerHit } from "./lib/audit.ts";
+import type { DiagnosisReport, DiffMissCase, DiagnosisTech, MissCause } from "./lib/reports.ts";
+import { detectionsOf } from "./lib/audit.ts";
+import { isObject, jsonText, readJson } from "./lib/json.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-const argValue = (flag, fallback) => {
+const argValue = (flag: string, fallback: string): string => {
   const at = args.indexOf(flag);
   return at >= 0 && args[at + 1] !== undefined ? args[at + 1] : fallback;
 };
@@ -22,16 +27,39 @@ const suffix = argValue("--suffix", "");
 const outJson = join(ROOT, `docs/live-audit-diagnosis${suffix}.json`);
 const outMd = join(ROOT, `docs/live-audit-diagnosis${suffix}.md`);
 
-const raw = JSON.parse(readFileSync(rawPath, "utf8"));
-const records = (raw.records || []).filter((r) => r.ok);
+const raw = readJson<AuditFile>(rawPath);
+const records = (raw.records ?? []).filter((r) => r.ok);
+
+/** A database technology plus the shard file it came from. */
+type DbTechnology = TechnologyDefinition & { section: string };
+
+const RULE_CHANNELS = [
+  "js",
+  "runtime",
+  "cookies",
+  "headers",
+  "meta",
+  "scriptSrc",
+  "styleSrc",
+  "styleText",
+  "scriptText",
+  "scripts",
+  "url",
+  "protocol",
+  "dom",
+  "text",
+  "css",
+  "xhr",
+  "comments",
+  "robots",
+] as const;
 
 // StackLens database, keyed by normalised name.
 const dataDir = join(ROOT, "src", "signatures", "data");
-const { readdirSync } = await import("node:fs");
-const db = new Map();
+const db = new Map<string, DbTechnology>();
 for (const file of readdirSync(dataDir)) {
   if (!file.endsWith(".json")) continue;
-  const section = JSON.parse(readFileSync(join(dataDir, file), "utf8"));
+  const section = readJson<{ technologies?: TechnologyDefinition[] }>(join(dataDir, file));
   for (const tech of section.technologies || []) {
     const key = String(tech.name)
       .toLowerCase()
@@ -39,7 +67,7 @@ for (const file of readdirSync(dataDir)) {
     db.set(key, { ...tech, section: file });
   }
 }
-const norm = (s) =>
+const norm = (s: string): string =>
   String(s || "")
     .toLowerCase()
     .replace(/[^a-z0-9]/g, "");
@@ -68,47 +96,31 @@ const SL_CHANNELS = new Set([
 // Wappalyzer pattern types that StackLens has no collector for.
 const UNSUPPORTED = new Set(["dns", "certIssuer", "probe"]);
 
-const ruleChannels = (tech) => {
-  const keys = [];
-  for (const key of [
-    "js",
-    "runtime",
-    "cookies",
-    "headers",
-    "meta",
-    "scriptSrc",
-    "styleSrc",
-    "styleText",
-    "scriptText",
-    "scripts",
-    "url",
-    "protocol",
-    "dom",
-    "text",
-    "css",
-    "xhr",
-    "comments",
-    "robots",
-  ]) {
-    if (tech[key] && (Array.isArray(tech[key]) ? tech[key].length : Object.keys(tech[key]).length)) keys.push(key);
+/** Which signal channels a database entry actually carries rules for. */
+const ruleChannels = (tech: TechnologyDefinition): string[] => {
+  const keys: string[] = [];
+  for (const key of RULE_CHANNELS) {
+    const value: unknown = tech[key];
+    if (value && (Array.isArray(value) ? value.length : isObject(value) ? Object.keys(value).length : 0)) keys.push(key);
   }
   return keys;
 };
 
-const cases = [];
-const byType = new Map();
+const cases: DiffMissCase[] = [];
+const byType = new Map<string, number>();
 let impliedCount = 0;
 
 for (const r of records) {
-  const wa = r.wappalyzer?.detections || [];
-  const rawWa = [...(r.wappalyzerRaw?.tab || []), ...(r.wappalyzerRaw?.host || [])];
-  const rawByName = new Map();
+  const wa = detectionsOf(r.wappalyzer);
+  const rawWa: WappalyzerHit[] = [...(r.wappalyzerRaw?.tab ?? []), ...(r.wappalyzerRaw?.host ?? [])];
+  const rawByName = new Map<string, WappalyzerHit>();
   for (const d of rawWa) {
     const k = norm(d.name);
-    if (!rawByName.has(k) || (d.type && !rawByName.get(k).type)) rawByName.set(k, d);
+    const existing = rawByName.get(k);
+    if (!existing || (d.type && !existing.type)) rawByName.set(k, d);
   }
-  const slSet = new Set((r.stacklens?.detections || []).map((d) => norm(d.name)));
-  const slHas = (name) => keysFor(name).some((key) => slSet.has(key));
+  const slSet = new Set(detectionsOf(r.stacklens).map((d) => norm(d.name)));
+  const slHas = (name: string): boolean => keysFor(name).some((key) => slSet.has(key));
 
   for (const d of wa) {
     if (slHas(d.name)) continue;
@@ -116,11 +128,11 @@ for (const r of records) {
     const type = rawHit?.type || "";
     if (type) byType.set(type, (byType.get(type) || 0) + 1);
 
-    const dbTech =
+    const dbTech: DbTechnology | null =
       keysFor(d.name)
         .map((key) => db.get(key))
-        .find(Boolean) ?? null;
-    let cause;
+        .find((tech): tech is DbTechnology => tech !== undefined) ?? null;
+    let cause: MissCause;
     let detail = "";
     if (!type) {
       cause = "implied-by-wappalyzer";
@@ -151,16 +163,27 @@ for (const r of records) {
       cause,
       detail,
       stacklensChannels: dbTech ? ruleChannels(dbTech) : [],
-      stacklensSection: dbTech?.section || null,
+      stacklensSection: dbTech?.section ?? null,
     });
   }
 }
 
 // Aggregate by technology.
-const byTech = new Map();
+interface TechAggregate {
+  name: string;
+  count: number;
+  causes: Map<string, number>;
+  types: Map<string, number>;
+  examples: string[];
+}
+
+const byTech = new Map<string, TechAggregate>();
 for (const c of cases) {
-  if (!byTech.has(c.name)) byTech.set(c.name, { name: c.name, count: 0, causes: new Map(), types: new Map(), examples: [] });
-  const entry = byTech.get(c.name);
+  let entry = byTech.get(c.name);
+  if (!entry) {
+    entry = { name: c.name, count: 0, causes: new Map(), types: new Map(), examples: [] };
+    byTech.set(c.name, entry);
+  }
   entry.count += 1;
   entry.causes.set(c.cause, (entry.causes.get(c.cause) || 0) + 1);
   if (c.matchedType) entry.types.set(c.matchedType, (entry.types.get(c.matchedType) || 0) + 1);
@@ -168,10 +191,10 @@ for (const c of cases) {
 }
 
 const techRows = [...byTech.values()].sort((a, b) => b.count - a.count);
-const causeTotals = new Map();
+const causeTotals = new Map<string, number>();
 for (const c of cases) causeTotals.set(c.cause, (causeTotals.get(c.cause) || 0) + 1);
 
-const causeLabel = {
+const causeLabel: Record<MissCause, string> = {
   "missing-signature": "无签名（数据库里没有这项技术）",
   "rule-lacks-channel": "有签名，但没用上 Wappalyzer 命中的那条通道",
   "pattern-mismatch": "有签名且通道相同，但模式不匹配",
@@ -181,7 +204,7 @@ const causeLabel = {
 
 const typeTotals = [...byType.entries()].sort((a, b) => b[1] - a[1]);
 
-const lines = [];
+const lines: string[] = [];
 lines.push("# 漏报归因报告", "");
 lines.push(`数据源：${rawPath}`);
 lines.push(`有效站点：${records.length}；漏报条目：${cases.length}`, "");
@@ -192,7 +215,7 @@ lines.push("`implied-by-wappalyzer` 表示该技术是 Wappalyzer 通过 `implie
 lines.push("## 归因汇总（按条目）", "");
 lines.push("| 原因 | 条目数 |", "| --- | --- |");
 for (const [cause, count] of [...causeTotals.entries()].sort((a, b) => b[1] - a[1])) {
-  lines.push(`| ${causeLabel[cause] || cause} | ${count} |`);
+  lines.push(`| ${causeLabel[cause as MissCause] || cause} | ${count} |`);
 }
 lines.push("");
 
@@ -212,7 +235,7 @@ for (const t of techRows.slice(0, 50)) {
     .sort((a, b) => b[1] - a[1])
     .map(([k]) => k)
     .join(",");
-  lines.push(`| ${t.name} | ${t.count} | ${causeLabel[mainCause] || mainCause} | ${types || "—"} | ${t.examples[0]} |`);
+  lines.push(`| ${t.name} | ${t.count} | ${causeLabel[mainCause as MissCause] || mainCause} | ${types || "—"} | ${t.examples[0]} |`);
 }
 lines.push("");
 
@@ -238,26 +261,22 @@ lines.push("");
 writeFileSync(outMd, lines.join("\n"), "utf8");
 writeFileSync(
   outJson,
-  `${JSON.stringify(
-    {
-      generatedAt: new Date().toISOString(),
-      validSites: records.length,
-      totalMisses: cases.length,
-      impliedCount,
-      causeTotals: Object.fromEntries(causeTotals),
-      typeTotals: Object.fromEntries(typeTotals),
-      technologies: techRows.map((t) => ({
-        name: t.name,
-        count: t.count,
-        causes: Object.fromEntries(t.causes),
-        types: Object.fromEntries(t.types),
-        examples: t.examples,
-      })),
-      cases,
-    },
-    null,
-    2,
-  )}\n`,
+  jsonText({
+    generatedAt: new Date().toISOString(),
+    validSites: records.length,
+    totalMisses: cases.length,
+    impliedCount,
+    causeTotals: Object.fromEntries(causeTotals),
+    typeTotals: Object.fromEntries(typeTotals),
+    technologies: techRows.map((t) => ({
+      name: t.name,
+      count: t.count,
+      causes: Object.fromEntries(t.causes),
+      types: Object.fromEntries(t.types),
+      examples: t.examples,
+    })),
+    cases,
+  } satisfies DiagnosisReport),
   "utf8",
 );
 

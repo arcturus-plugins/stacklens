@@ -1,12 +1,16 @@
 // Static audit for the signature database: schema shape, regex health,
 // duplicate names, dangling references and coverage stats.
 // Reads src/signatures/data only, prints to stdout, writes nothing; exit code 1 on issues.
-// Run: pnpm audit (first half; check-signatures.mjs runs after it).
+// Run: pnpm audit (first half; check-signatures.ts runs after it).
+//
+// Everything below is validation, so the JSON is typed as `unknown` and narrowed
+// field by field: a validator that trusts its input would not validate anything.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { asArray, errorText, isObject, isString } from "./lib/json.ts";
 
 const DATA_DIR = join(process.cwd(), "src", "signatures", "data");
-const SIGNALS = new Set([
+const SIGNALS = [
   "js",
   "runtime",
   "cookies",
@@ -25,44 +29,69 @@ const SIGNALS = new Set([
   "xhr",
   "comments",
   "robots",
-]);
-const KEYS = new Set(["name", "categories", "sources", "evidence", ...SIGNALS, "implies", "excludes", "requires", "requiresCategory"]);
+] as const;
+const KEYS = new Set<string>(["name", "categories", "sources", "evidence", ...SIGNALS, "implies", "excludes", "requires", "requiresCategory"]);
+
+/** A technology as read from a shard, before anything is validated. */
+type RawTechnology = Record<string, unknown>;
+
+/** Rule counters shared by every `checkRule` call. */
+interface RuleBucket {
+  total: number;
+  versioned: number;
+}
+
+interface RawCategory {
+  name?: unknown;
+  priority?: unknown;
+  file: string;
+}
 
 const files = readdirSync(DATA_DIR).filter((file) => file.endsWith(".json"));
-const sections = [];
-const problems = [];
-const categories = {};
-const names = new Map();
+const sections: { file: string; tech: RawTechnology }[] = [];
+const problems: string[] = [];
+const categories: Record<string, RawCategory> = {};
+const names = new Map<string, string>();
 
-function bound(source) {
+function bound(source: string): string {
   return source.replace(/\//g, "\\/").replace(/\\\+/g, "__p__").replace(/\+/g, "{1,250}").replace(/\*/g, "{0,250}").replace(/__p__/g, "\\+");
 }
 
-function groupCount(source) {
+function groupCount(source: string): number {
   const regex = new RegExp(`${source}|`);
-  return regex.exec("").length - 1;
+  return (regex.exec("")?.length ?? 1) - 1;
 }
 
 for (const file of files) {
-  let json;
+  let json: unknown;
   try {
     json = JSON.parse(readFileSync(join(DATA_DIR, file), "utf8"));
   } catch (error) {
-    problems.push(`${file}: invalid JSON (${error.message})`);
+    problems.push(`${file}: invalid JSON (${errorText(error)})`);
+    continue;
+  }
+  if (!isObject(json)) {
+    problems.push(`${file}: shard is not an object`);
     continue;
   }
 
-  for (const [id, category] of Object.entries(json.categories ?? {})) {
-    if (!category?.name) problems.push(`${file}: category "${id}" has no name`);
-    categories[id] ??= { ...category, file };
+  const rawCategories = isObject(json.categories) ? json.categories : {};
+  for (const [id, category] of Object.entries(rawCategories)) {
+    const entry = isObject(category) ? category : {};
+    if (!entry.name) problems.push(`${file}: category "${id}" has no name`);
+    categories[id] ??= { ...entry, file };
   }
 
-  for (const tech of json.technologies ?? []) {
+  for (const tech of asArray(json.technologies)) {
+    if (!isObject(tech)) {
+      problems.push(`${file}: technology is not an object`);
+      continue;
+    }
     sections.push({ file, tech });
   }
 }
 
-function checkRule(where, rule, bucket) {
+function checkRule(where: string, rule: unknown, bucket: RuleBucket): void {
   const objects = typeof rule === "string" ? [{ pattern: rule }] : Array.isArray(rule) ? rule : [rule];
 
   for (const object of objects) {
@@ -70,60 +99,63 @@ function checkRule(where, rule, bucket) {
       bucket.total += 1;
       continue;
     }
+    const entry = isObject(object) ? object : {};
 
-    if (typeof object?.pattern !== "string") {
+    if (typeof entry.pattern !== "string") {
       problems.push(`${where}: rule without pattern`);
       continue;
     }
 
     bucket.total += 1;
-    if (object.version !== undefined) bucket.versioned += 1;
+    if (entry.version !== undefined) bucket.versioned += 1;
 
-    let source;
+    let source: string;
     try {
-      source = bound(object.pattern);
+      source = bound(entry.pattern);
       new RegExp(source, "i");
     } catch (error) {
-      problems.push(`${where}: bad regex /${object.pattern}/ (${error.message})`);
+      problems.push(`${where}: bad regex /${entry.pattern}/ (${errorText(error)})`);
       continue;
     }
 
-    if (object.version !== undefined) {
+    if (entry.version !== undefined) {
       const count = groupCount(source);
-      if (!Number.isInteger(object.version) || object.version < 1 || object.version > count) {
-        problems.push(`${where}: version group ${object.version} but pattern has ${count} capture group(s)`);
+      if (typeof entry.version !== "number" || !Number.isInteger(entry.version) || entry.version < 1 || entry.version > count) {
+        problems.push(`${where}: version group ${String(entry.version)} but pattern has ${count} capture group(s)`);
       }
     }
 
-    if (object.confidence !== undefined && (object.confidence < 0 || object.confidence > 100)) {
-      problems.push(`${where}: confidence ${object.confidence} out of range`);
+    if (entry.confidence !== undefined && (typeof entry.confidence !== "number" || entry.confidence < 0 || entry.confidence > 100)) {
+      problems.push(`${where}: confidence ${String(entry.confidence)} out of range`);
     }
   }
 }
 
-const rules = { total: 0, versioned: 0 };
-const versionable = new Set();
+const rules: RuleBucket = { total: 0, versioned: 0 };
+const versionable = new Set<string>();
 const evidence = { covered: 0, total: 0, links: 0, metadata: 0, reviewed: 0, samples: 0 };
 
 for (const { file, tech } of sections) {
-  const where = `${file}:${tech.name}`;
+  const where = `${file}:${String(tech.name)}`;
+  const name = tech.name;
 
-  if (!tech.name || typeof tech.name !== "string") {
+  if (!isString(name) || !name) {
     problems.push(`${file}: technology without name`);
     continue;
   }
 
-  if (names.has(tech.name)) {
-    problems.push(`${where}: duplicate name (also in ${names.get(tech.name)})`);
+  if (names.has(name)) {
+    problems.push(`${where}: duplicate name (also in ${names.get(name)})`);
   } else {
-    names.set(tech.name, file);
+    names.set(name, file);
   }
 
-  if (!Array.isArray(tech.categories) || tech.categories.length === 0) {
+  const techCategories = tech.categories;
+  if (!Array.isArray(techCategories) || techCategories.length === 0) {
     problems.push(`${where}: missing categories`);
   } else {
-    for (const id of tech.categories) {
-      if (!categories[id]) problems.push(`${where}: unknown category "${id}"`);
+    for (const id of techCategories) {
+      if (!isString(id) || !categories[id]) problems.push(`${where}: unknown category "${String(id)}"`);
     }
   }
 
@@ -137,6 +169,10 @@ for (const { file, tech } of sections) {
       evidence.covered += 1;
       evidence.links += tech.sources.length;
       for (const source of tech.sources) {
+        if (!isString(source)) {
+          problems.push(`${where}: source is not a string`);
+          continue;
+        }
         try {
           const url = new URL(source);
           if (url.protocol !== "http:" && url.protocol !== "https:") {
@@ -153,7 +189,7 @@ for (const { file, tech } of sections) {
     const entry = tech.evidence;
     evidence.metadata += 1;
 
-    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+    if (!isObject(entry)) {
       problems.push(`${where}: evidence must be an object`);
     } else {
       for (const field of ["author", "created", "license"]) {
@@ -161,7 +197,7 @@ for (const { file, tech } of sections) {
           problems.push(`${where}: evidence.${field} is missing`);
         }
       }
-      if (!["documented", "observed", "reviewed"].includes(entry.verification)) {
+      if (!["documented", "observed", "reviewed"].includes(String(entry.verification))) {
         problems.push(`${where}: evidence.verification is invalid`);
       }
       if (entry.verification === "reviewed") evidence.reviewed += 1;
@@ -192,9 +228,11 @@ for (const { file, tech } of sections) {
             rules.total += 1;
             continue;
           }
-          if (!entry?.selector) problems.push(`${where}: dom rule without selector`);
-          if (entry?.text !== undefined) checkRule(`${where}:dom[text]`, entry.text, rules);
-          for (const [attribute, attributeRules] of Object.entries(entry?.attributes ?? {})) {
+          const dom = isObject(entry) ? entry : {};
+          if (!dom.selector) problems.push(`${where}: dom rule without selector`);
+          if (dom.text !== undefined) checkRule(`${where}:dom[text]`, dom.text, rules);
+          const attributes = isObject(dom.attributes) ? dom.attributes : {};
+          for (const [attribute, attributeRules] of Object.entries(attributes)) {
             checkRule(`${where}:dom[${attribute}]`, attributeRules, rules);
           }
         }
@@ -202,7 +240,7 @@ for (const { file, tech } of sections) {
     }
 
     if (key === "js" || key === "runtime" || key === "cookies" || key === "headers" || key === "meta") {
-      if (!value || typeof value !== "object" || Array.isArray(value)) {
+      if (!isObject(value)) {
         problems.push(`${where}: ${key} must be an object`);
         continue;
       }
@@ -216,22 +254,22 @@ for (const { file, tech } of sections) {
     checkRule(`${where}:${key}`, value, rules);
   }
 
-  if (rules.versioned > before) versionable.add(tech.name);
+  if (rules.versioned > before) versionable.add(name);
 
-  for (const key of ["implies", "excludes", "requires"]) {
+  for (const key of ["implies", "excludes", "requires"] as const) {
     const targets = tech[key] ?? [];
     for (const target of Array.isArray(targets) ? targets : [targets]) {
-      const name = typeof target === "string" ? target : target?.name;
-      if (!names.has(name) && tech.name) {
+      const targetName = typeof target === "string" ? target : isObject(target) && isString(target.name) ? target.name : "";
+      if (!names.has(targetName) && tech.name) {
         // reported after the full pass so later files can satisfy the reference
-        problems.push(`__pending__${where}: ${key} "${name}" is not defined`);
+        problems.push(`__pending__${where}: ${key} "${targetName}" is not defined`);
       }
     }
   }
 
-  for (const id of tech.requiresCategory ?? []) {
-    if (!categories[id]) {
-      problems.push(`__pending__${where}: requiresCategory "${id}" is not defined`);
+  for (const id of asArray(tech.requiresCategory)) {
+    if (!isString(id) || !categories[id]) {
+      problems.push(`__pending__${where}: requiresCategory "${String(id)}" is not defined`);
     }
   }
 }
@@ -245,9 +283,11 @@ const dangling = unresolved.filter((line) => {
 
 const all = [...real, ...dangling.map((line) => line.replace("__pending__", ""))];
 
-const byCategory = {};
+const byCategory: Record<string, number> = {};
 for (const { tech } of sections) {
-  for (const id of tech.categories ?? []) byCategory[id] = (byCategory[id] ?? 0) + 1;
+  for (const id of asArray(tech.categories)) {
+    if (isString(id)) byCategory[id] = (byCategory[id] ?? 0) + 1;
+  }
 }
 
 console.log(`files           ${files.length}`);

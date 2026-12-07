@@ -6,6 +6,7 @@
 // that carries sources is held to the contribution standard.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { asArray, isObject, isString } from "./lib/json.ts";
 
 const DATA_DIR = join(process.cwd(), "src", "signatures", "data");
 const SIGNAL_KEYS = [
@@ -27,46 +28,60 @@ const SIGNAL_KEYS = [
   "xhr",
   "comments",
   "robots",
-];
+] as const;
 
-const technologies = [];
-for (const file of readdirSync(DATA_DIR).filter((name) => name.endsWith(".json"))) {
-  const json = JSON.parse(readFileSync(join(DATA_DIR, file), "utf8"));
-  for (const tech of json.technologies ?? []) technologies.push({ file, tech });
+/** A technology as authored in JSON, before validation. */
+type RawTechnology = Record<string, unknown>;
+
+/** One pattern value plus whether it is a signal *key* rather than a rule. */
+interface Candidate {
+  value: string;
+  key: boolean;
 }
 
-function patternsOf(tech) {
-  const out = [];
-  const push = (value, key = false) => {
+const technologies: { file: string; tech: RawTechnology }[] = [];
+for (const file of readdirSync(DATA_DIR).filter((name) => name.endsWith(".json"))) {
+  const json: unknown = JSON.parse(readFileSync(join(DATA_DIR, file), "utf8"));
+  const shard = isObject(json) ? json : {};
+  for (const tech of asArray(shard.technologies)) {
+    if (isObject(tech)) technologies.push({ file, tech });
+  }
+}
+
+function patternsOf(tech: RawTechnology): Candidate[] {
+  const out: { value: unknown; key: boolean }[] = [];
+  const push = (value: unknown, key = false): void => {
     if (typeof value === "string") out.push({ value, key });
     else if (Array.isArray(value)) for (const item of value) push(item, key);
-    else if (value?.pattern) out.push({ value: value.pattern, key });
+    else if (isObject(value) && value.pattern) out.push({ value: value.pattern, key });
   };
 
   for (const signal of SIGNAL_KEYS) {
     const value = tech[signal];
     if (value === undefined) continue;
-    if (["js", "runtime", "cookies", "headers", "meta"].includes(signal)) {
+    if (signal === "js" || signal === "runtime" || signal === "cookies" || signal === "headers" || signal === "meta") {
+      if (!isObject(value)) continue;
       for (const [name, rules] of Object.entries(value)) {
         out.push({ value: name, key: true });
         push(rules);
       }
     } else if (signal === "dom") {
-      for (const entry of value) {
-        if (typeof entry === "string") out.push({ value: entry, key: false });
+      for (const raw of asArray(value)) {
+        if (typeof raw === "string") out.push({ value: raw, key: false });
         else {
+          const entry = isObject(raw) ? raw : {};
           out.push({ value: entry.selector, key: false });
-          for (const rules of Object.values(entry.attributes ?? {})) push(rules);
-          for (const rules of Object.values(entry.properties ?? {})) push(rules);
+          for (const rules of Object.values(isObject(entry.attributes) ? entry.attributes : {})) push(rules);
+          for (const rules of Object.values(isObject(entry.properties) ? entry.properties : {})) push(rules);
           push(entry.text);
         }
       }
     } else push(value);
   }
-  return out.filter((entry) => typeof entry.value === "string" && entry.value.trim());
+  return out.filter((item): item is Candidate => isString(item.value) && item.value.trim().length > 0);
 }
 
-function specificEnough(entry) {
+function specificEnough(entry: Candidate): boolean {
   const pattern = entry.value;
   const core = pattern
     .replace(/\\;[^;]*$/, "")
@@ -80,34 +95,40 @@ function specificEnough(entry) {
 
 // Generic key names (generator, server, js globals) are shared by design;
 // only concrete pattern values count as a conflicting signature.
-const seen = new Map();
+const seen = new Map<string, Set<string>>();
 for (const { tech } of technologies) {
+  const name = String(tech.name);
   for (const entry of new Set(
     patternsOf(tech)
       .filter((item) => !item.key)
       .map((item) => item.value),
   )) {
     const key = entry.toLowerCase();
-    if (!seen.has(key)) seen.set(key, new Set());
-    seen.get(key).add(tech.name);
+    let owners = seen.get(key);
+    if (!owners) {
+      owners = new Set();
+      seen.set(key, owners);
+    }
+    owners.add(name);
   }
 }
 
-const errors = [];
-const notes = [];
+const errors: string[] = [];
+const notes: string[] = [];
 let sourced = 0;
 
 for (const { file, tech } of technologies) {
   if (tech.sources === undefined) continue;
   sourced += 1;
-  const where = `${file}:${tech.name}`;
+  const name = String(tech.name);
+  const where = `${file}:${name}`;
 
   if (!Array.isArray(tech.sources) || tech.sources.length < 2) {
     errors.push(`${where}: needs at least two source URLs`);
   }
 
   const patterns = patternsOf(tech);
-  const gated = Boolean(tech.requires?.length || tech.requiresCategory?.length);
+  const gated = Boolean(asArray(tech.requires).length || asArray(tech.requiresCategory).length);
   const hasStrong = patterns.some(specificEnough);
   // A technology with no patterns of its own is an implication target, for
   // example "Amazon Web Services" reached through CloudFront. It does not
@@ -120,7 +141,7 @@ for (const { file, tech } of technologies) {
     if (entry.key) continue;
     const owners = seen.get(entry.value.toLowerCase());
     if (owners && owners.size > 1) {
-      const others = [...owners].filter((name) => name !== tech.name);
+      const others = [...owners].filter((owner) => owner !== name);
       errors.push(`${where}: pattern "${entry.value}" is shared with ${others.join(", ")}`);
     }
   }

@@ -8,6 +8,24 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 import { build } from "vite";
+import type { Database, Detection, PageSignals } from "../src/engine/types.ts";
+import { errorText, jsonText } from "./lib/json.ts";
+
+/** The two entry points tests/harness.ts re-exports from the engine. */
+interface Harness {
+  analyze(input: Partial<PageSignals> & { url: string }, database: Database): Detection[];
+  loadDatabase(): Database;
+}
+
+/** One page in .tmp/live-check.json. */
+interface ScanRow {
+  url: string;
+  status?: number;
+  elapsed?: number;
+  htmlBytes?: number;
+  detections?: { name: string; version: string }[];
+  error?: string;
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outdir = join(root, ".tmp");
@@ -33,7 +51,7 @@ await build({
   },
 });
 
-const { analyze, loadDatabase } = await import(pathToFileURL(join(outdir, "harness.mjs")).href);
+const { analyze, loadDatabase } = (await import(pathToFileURL(join(outdir, "harness.mjs")).href)) as unknown as Harness;
 const database = loadDatabase();
 
 const sites = [
@@ -65,7 +83,7 @@ const sites = [
   "https://laravel.com",
 ];
 
-function decode(html) {
+function decode(html: string): string {
   return html
     .replace(/&amp;/g, "&")
     .replace(/&#x2F;/g, "/")
@@ -73,14 +91,23 @@ function decode(html) {
     .replace(/&#39;/g, "'");
 }
 
-function stripTags(value) {
+function stripTags(value: string): string {
   return value
     .replace(/<[^>]*>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-function collect(html, cookieNames) {
+/** Page network signals, the subset this script can collect without a browser. */
+interface Collected {
+  scriptSrc: string[];
+  styleSrc: string[];
+  meta: Record<string, string[]>;
+  scripts: string[];
+  cookies: Record<string, string[]>;
+}
+
+function collect(html: string, cookieNames: string[]): Collected {
   const scriptSrc = [...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)].map((m) => decode(m[1]));
 
   const styleSrc = [...html.matchAll(/<link\b[^>]*>/gi)]
@@ -88,7 +115,7 @@ function collect(html, cookieNames) {
     .map((m) => decode(/href\s*=\s*["']([^"']+)["']/i.exec(m[0])?.[1] ?? ""))
     .filter(Boolean);
 
-  const meta = {};
+  const meta: Record<string, string[]> = {};
   for (const tag of html.matchAll(/<meta\b[^>]*>/gi)) {
     const name = /name\s*=\s*["']([^"']+)["']/i.exec(tag[0])?.[1];
     const content = /content\s*=\s*["']([^"']*)["']/i.exec(tag[0])?.[1];
@@ -98,15 +125,15 @@ function collect(html, cookieNames) {
 
   const scripts = [...html.matchAll(/<script\b(?![^>]*\bsrc)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => stripTags(m[1]).slice(0, 2000)).filter((body) => body.length > 8);
 
-  const cookies = {};
+  const cookies: Record<string, string[]> = {};
   for (const name of cookieNames) cookies[name] = [""];
 
   return { scriptSrc, styleSrc, meta, scripts, cookies };
 }
 
-function normaliseHeaders(response) {
-  const headers = {};
-  const cookieNames = [];
+function normaliseHeaders(response: Response): { headers: Record<string, string[]>; cookieNames: string[] } {
+  const headers: Record<string, string[]> = {};
+  const cookieNames: string[] = [];
 
   for (const [key, value] of response.headers) {
     (headers[key.toLowerCase()] ??= []).push(value.slice(0, 400));
@@ -120,7 +147,7 @@ function normaliseHeaders(response) {
   return { headers, cookieNames };
 }
 
-const report = [];
+const report: ScanRow[] = [];
 let versioned = 0;
 let detections = 0;
 
@@ -170,11 +197,11 @@ for (const url of sites) {
       detections: result.map((entry) => ({ name: entry.name, version: entry.version })),
     });
   } catch (error) {
-    console.log(`\n${url}  FAILED  ${error.message}`);
-    report.push({ url, error: error.message });
+    console.log(`\n${url}  FAILED  ${errorText(error)}`);
+    report.push({ url, error: errorText(error) });
   }
 }
 
 console.log(`\n${report.filter((entry) => !entry.error).length}/${sites.length} pages scanned, ${detections} detections, ${versioned} with a version`);
 
-writeFileSync(join(outdir, "live-check.json"), `${JSON.stringify(report, null, 2)}\n`, "utf8");
+writeFileSync(join(outdir, "live-check.json"), jsonText(report), "utf8");

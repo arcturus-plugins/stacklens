@@ -2,51 +2,59 @@
 // the difference JSON and the benchmark log. Every number in the document is
 // read from a real artefact, so the report cannot drift from the data.
 //
-// Run: node scripts/write-acceptance.mjs (no pnpm alias; last step of an audit).
+// Run: node scripts/write-acceptance.ts (no pnpm alias; last step of an audit).
 //
-// Usage: node scripts/write-acceptance.mjs
+// Usage: node scripts/write-acceptance.ts
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { AuditFile, AuditRecord } from "./lib/audit.ts";
+import { jsonText } from "./lib/json.ts";
+import type { CompareReport, DiagnosisReport, DiffReport, DiffVersionRow } from "./lib/reports.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const read = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
-const maybe = (path) => (existsSync(join(ROOT, path)) ? read(path) : null);
+const read = <T>(path: string): T => JSON.parse(readFileSync(join(ROOT, path), "utf8")) as T;
+const maybe = <T>(path: string): T | null => (existsSync(join(ROOT, path)) ? read<T>(path) : null);
 
-const before = read("docs/live-audit-raw.json");
-const after = maybe("docs/live-audit-raw-after.json");
-const diffAfter = maybe("docs/live-audit-diff-after.json");
-const diagAfter = maybe("docs/live-audit-diagnosis-after.json");
-const diagBefore = maybe("docs/live-audit-diagnosis.json");
+interface SiteEntry {
+  url: string;
+  category: string;
+}
+
+const before = read<AuditFile>("docs/live-audit-raw.json");
+const after = maybe<AuditFile>("docs/live-audit-raw-after.json");
+const diffAfter = maybe<DiffReport>("docs/live-audit-diff-after.json");
+const diagAfter = maybe<DiagnosisReport>("docs/live-audit-diagnosis-after.json");
+const diagBefore = maybe<DiagnosisReport>("docs/live-audit-diagnosis.json");
 const benchLog = existsSync(join(ROOT, ".tmp/bench.log")) ? readFileSync(join(ROOT, ".tmp/bench.log"), "utf8") : "";
 
-const sites = read("tests/sites/live-sites.json").sites;
-const categories = new Map();
+const sites = read<{ sites: SiteEntry[] }>("tests/sites/live-sites.json").sites;
+const categories = new Map<string, number>();
 for (const site of sites) categories.set(site.category, (categories.get(site.category) ?? 0) + 1);
 
-const valid = (run) => (run?.records ?? []).filter((r) => r.ok);
-const detectedNames = (run) => {
-  const names = new Set();
+const valid = (run: AuditFile | null): AuditRecord[] => (run?.records ?? []).filter((r) => r.ok);
+const detectedNames = (run: AuditFile | null): Set<string> => {
+  const names = new Set<string>();
   for (const record of valid(run)) for (const d of record.stacklens?.detections ?? []) names.add(d.name);
   return names;
 };
-const versioned = (run) => valid(run).reduce((n, r) => n + (r.stacklens?.detections ?? []).filter((d) => d.version).length, 0);
-const bare = (run) => valid(run).reduce((n, r) => n + (r.stacklens?.detections ?? []).filter((d) => !d.version).length, 0);
+const versioned = (run: AuditFile | null): number => valid(run).reduce((n, r) => n + (r.stacklens?.detections ?? []).filter((d) => d.version).length, 0);
+const bare = (run: AuditFile | null): number => valid(run).reduce((n, r) => n + (r.stacklens?.detections ?? []).filter((d) => !d.version).length, 0);
 
-const pct = (part, whole) => (whole ? `${((part / whole) * 100).toFixed(1)}%` : "—");
-const num = (value) => Number(value ?? 0).toFixed(0);
+const pct = (part: number, whole: number): string => (whole ? `${((part / whole) * 100).toFixed(1)}%` : "—");
+const num = (value: number | null | undefined): string => Number(value ?? 0).toFixed(0);
 
 const beforeValid = valid(before);
 const afterValid = valid(after);
 const failedBefore = (before.records ?? []).filter((r) => !r.ok);
 const failedAfter = (after?.records ?? []).filter((r) => !r.ok);
 
-const signalHistogram = (run) => {
-  const counts = new Map();
+const signalHistogram = (run: AuditFile | null): [string, number][] => {
+  const counts = new Map<string, number>();
   for (const record of valid(run)) {
     for (const d of record.stacklens?.detections ?? []) {
       for (const signal of d.signals ?? []) {
-        const channel = signal.split(":")[0];
+        const channel = signal.split(":")[0] ?? "";
         counts.set(channel, (counts.get(channel) ?? 0) + 1);
       }
     }
@@ -55,10 +63,10 @@ const signalHistogram = (run) => {
 };
 
 const channelRows = signalHistogram(after ?? before);
-const top = (map, n = 15) => [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
+const top = (map: Map<string, number>, n = 15): [string, number][] => [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
 
-const lines = [];
-const push = (...items) => lines.push(...items);
+const lines: string[] = [];
+const push = (...items: string[]): number => lines.push(...items);
 
 push("# StackLens 实站检测验收报告", "", `- 基线运行：${(before.records ?? []).length} 站，有效 ${beforeValid.length} 站，生成于 ${before.generatedAt ?? "未知"}`);
 
@@ -100,7 +108,7 @@ push(
 // --- results overview -------------------------------------------------------
 push("## 三、结果总览", "", "| 指标 | 基线 | 修复后 |", "| --- | --- | --- |");
 
-const row = (label, fn) => {
+const row = (label: string, fn: (run: AuditFile) => string | number): void => {
   const b = fn(before);
   const a = after ? fn(after) : null;
   push(`| ${label} | ${b} | ${a ?? "—"} |`);
@@ -125,8 +133,8 @@ push("");
 
 // --- Q&A --------------------------------------------------------------------
 const diag = diagAfter ?? diagBefore;
-const diff = diffAfter ?? maybe("docs/live-audit-diff.json");
-const causeTotals = diag?.causeTotals ?? {};
+const diff = diffAfter ?? maybe<DiffReport>("docs/live-audit-diff.json");
+const causeTotals: Record<string, number> = diag?.causeTotals ?? {};
 
 push(
   "## 四、八个问题的回答",
@@ -184,7 +192,7 @@ push(
 // Sl-only items are triaged by hand into three buckets: a real detection the
 // benchmark does not track, a false positive that was fixed during this round,
 // or something still unreviewed. The bucket only changes the verdict text.
-const SL_ONLY_VERDICT = {
+const SL_ONLY_VERDICT: Record<string, string> = {
   "HTTP/2": "真检测（`nextHopProtocol` 实测 h2），基准不统计 HTTP/2",
   "HTTP/3": "真检测（`alt-svc: h3`），基准只在部分站点报",
   webpack: "真检测（构建产物标记），基准规则更保守",
@@ -247,7 +255,7 @@ if (after) {
 
 push("", "### 5. 哪些版本识别不准", "");
 
-const versionRows = diff?.versionRows ?? [];
+const versionRows: DiffVersionRow[] = diff?.versionRows ?? [];
 const differ = versionRows.filter((r) => r.kind === "differ");
 push(`两轮共同站点上，双方给出不同版本的 ${differ.length} 条：`, "");
 if (differ.length) {
@@ -268,7 +276,7 @@ push(
 
 const missingVersion = versionRows.filter((r) => r.kind === "sl-missing");
 if (missingVersion.length) {
-  const VERSION_REASON = {
+  const VERSION_REASON: Record<string, string> = {
     "Core-js": "基准给出 Core-js 版本，而这些页面的 `__core-js_shared__.version` 并不存在（udemy 实测），版本号只出现在被哈希化的打包文件名里",
     "Google Analytics": "基准把产品代次（`GA4` / `UA`）当作版本号",
     Varnish: "基准把 `Via: 1.1 varnish` 里的 HTTP 版本当作 Varnish 版本",
@@ -277,7 +285,7 @@ if (missingVersion.length) {
     Stripe: "基准读 `Stripe.version`，页面只暴露 API 代号（`dahlia`）而非语义版本",
     Segment: "基准读 `analytics.js` 的版本，我们只看加载来源，不推断",
   };
-  const grouped = new Map();
+  const grouped = new Map<string, number>();
   for (const row of missingVersion) grouped.set(row.name, (grouped.get(row.name) || 0) + 1);
   push(`反向差距（基准有版本、我们没有）共 ${missingVersion.length} 条，前五名及原因：`, "", "| 技术 | 站点数 | 原因 |", "| --- | --- | --- |");
   for (const [name, count] of [...grouped.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5)) {
@@ -326,7 +334,7 @@ push(
 );
 
 // --- fixes ------------------------------------------------------------------
-const compare = maybe("docs/live-audit-compare.json");
+const compare = maybe<CompareReport>("docs/live-audit-compare.json");
 
 if (compare) {
   push(
@@ -363,32 +371,46 @@ push(
 );
 
 // --- regression -------------------------------------------------------------
-const recheck = maybe(".tmp/recheck.json");
+const recheck = maybe<AuditFile>(".tmp/recheck.json");
 
 if (recheck && after) {
-  const n = (value) =>
+  const n = (value: string): string =>
     String(value || "")
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "");
-  const beforeMap = new Map((before.records ?? []).map((r) => [r.url, r]));
-  const afterMap = new Map((after.records ?? []).map((r) => [r.url, r]));
-  const index = new Map(recheck.records.map((r) => [r.url, r]));
+  const beforeMap = new Map<string, AuditRecord>((before.records ?? []).map((r) => [r.url, r]));
+  const afterMap = new Map<string, AuditRecord>((after.records ?? []).map((r) => [r.url, r]));
+  const index = new Map<string, AuditRecord>((recheck.records ?? []).map((r) => [r.url, r]));
 
   // Three buckets, because a loss is not automatically a regression:
   //   1. removed or narrowed on purpose in this round;
   //   2. the page itself now delivers less (consent wall, bot check, redesign) —
   //      confirmed by a re-load that still shows the smaller page;
   //   3. anything left, which is reported as unexplained.
-  const INTENTIONAL = new Set(["jsonld", "stencil", "styledcomponents", "googleadsense", "inter", "roboto", "elementplus", "elementui", "stimulus", "vuetify", "vuejs", "tealiumiq", "dplayer"]);
-  const PAGE_STATE = new Set(["trustarc", "youtube", "webpack", "emotion", "jquery", "svelte", "onetrust", "opensearch", "googleanalytics", "googletagmanager", "googleidentity"]);
-  const SITE_EXCEPTIONS = new Map([["www.bilibili.com/vite", "unexplained"]]);
+  const INTENTIONAL = new Set<string>([
+    "jsonld",
+    "stencil",
+    "styledcomponents",
+    "googleadsense",
+    "inter",
+    "roboto",
+    "elementplus",
+    "elementui",
+    "stimulus",
+    "vuetify",
+    "vuejs",
+    "tealiumiq",
+    "dplayer",
+  ]);
+  const PAGE_STATE = new Set<string>(["trustarc", "youtube", "webpack", "emotion", "jquery", "svelte", "onetrust", "opensearch", "googleanalytics", "googletagmanager", "googleidentity"]);
+  const SITE_EXCEPTIONS = new Map<string, string>([["www.bilibili.com/vite", "unexplained"]]);
 
   push("## 七、回归复核", "");
   push("对出现丢失的 12 个站点用最终构建重新加载一轮，区分「刻意收窄」「页面内容变化」与「未解释」：", "");
   push("| 站点 | 修复前 | 长跑中 | 复核 | 复核后仍缺少 | 判定 |", "| --- | --- | --- | --- | --- | --- |");
 
   const buckets = { intentional: 0, pageState: 0, unexplained: 0 };
-  const unexplainedList = [];
+  const unexplainedList: string[] = [];
   for (const record of recheck.records) {
     const first = beforeMap.get(record.url);
     const second = afterMap.get(record.url);
@@ -396,9 +418,9 @@ if (recheck && after) {
     const reNames = new Set((record.stacklens?.detections ?? []).map((d) => n(d.name)));
     const lost = (first.stacklens?.detections ?? []).filter((d) => !reNames.has(n(d.name))).map((d) => d.name);
     const host = record.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-    const intentional = [];
-    const pageState = [];
-    const unexplained = [];
+    const intentional: string[] = [];
+    const pageState: string[] = [];
+    const unexplained: string[] = [];
     for (const name of lost) {
       const key = n(name);
       if (SITE_EXCEPTIONS.get(host + "/" + key) === "unexplained") unexplained.push(name);
@@ -456,7 +478,7 @@ if (recheck && after) {
 
 const testLog = existsSync(join(ROOT, ".tmp/test.log")) ? readFileSync(join(ROOT, ".tmp/test.log"), "utf8") : "";
 const testCount = /(\d+)\/\d+ checks passed/.exec(testLog)?.[1] ?? "—";
-const snapshotSites = maybe("tests/fixtures/live-snapshots.json")?.sites?.length ?? 0;
+const snapshotSites = maybe<{ sites?: unknown[] }>("tests/fixtures/live-snapshots.json")?.sites?.length ?? 0;
 
 push(
   "## 八、长期回归",
@@ -472,12 +494,22 @@ push(
 // --- performance ------------------------------------------------------------
 push("## 九、性能", "");
 
-const percentiles = (records) => {
+interface Latency {
+  n: number;
+  p50: number;
+  p90: number;
+  p99: number;
+  max: number;
+  avg: number;
+  avgTrimmed: number;
+}
+
+const percentiles = (records: AuditRecord[]): Latency => {
   const values = records
     .map((record) => record.stacklens?.elapsed)
-    .filter((value) => typeof value === "number" && value > 0)
+    .filter((value): value is number => typeof value === "number" && value > 0)
     .sort((a, b) => a - b);
-  const at = (p) => values[Math.min(values.length - 1, Math.floor((values.length - 1) * p))] ?? 0;
+  const at = (p: number): number => values[Math.min(values.length - 1, Math.floor((values.length - 1) * p))] ?? 0;
   const sum = values.reduce((a, b) => a + b, 0);
   const trimmed = values.slice(0, Math.max(1, values.length - 5));
   return {
@@ -493,7 +525,7 @@ const percentiles = (records) => {
 
 const pBefore = percentiles(beforeValid);
 const pAfter = percentiles(afterValid);
-const cell = (row) => `${row.n} | ${num(row.p50)} ms | ${num(row.p90)} ms | ${num(row.p99)} ms | ${num(row.max)} ms | ${num(row.avg)} ms | ${num(row.avgTrimmed)} ms`;
+const cell = (row: Latency): string => `${row.n} | ${num(row.p50)} ms | ${num(row.p90)} ms | ${num(row.p99)} ms | ${num(row.max)} ms | ${num(row.avg)} ms | ${num(row.avgTrimmed)} ms`;
 
 push(
   "### 页内扫描耗时（真实页面，`elapsed` 由扩展自报，覆盖采集 + 匹配全过程）",
@@ -512,18 +544,22 @@ push(
 // Per-phase timings come from the extension itself, so the report can say where
 // the milliseconds go instead of attributing them to "the page".
 const phaseRows = (() => {
-  const names = new Map();
+  const names = new Map<string, number[]>();
   for (const record of afterValid) {
     for (const [name, value] of Object.entries(record.stacklens?.timings ?? {})) {
-      if (!names.has(name)) names.set(name, []);
-      if (typeof value === "number") names.get(name).push(value);
+      let bucket = names.get(name);
+      if (!bucket) {
+        bucket = [];
+        names.set(name, bucket);
+      }
+      if (typeof value === "number") bucket.push(value);
     }
   }
   return [...names.entries()]
     .filter(([name]) => name !== "total")
     .map(([name, values]) => {
       const sorted = [...values].sort((a, b) => a - b);
-      const at = (p) => sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p))] ?? 0;
+      const at = (p: number): number => sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * p))] ?? 0;
       return {
         name,
         n: values.length,
@@ -536,7 +572,7 @@ const phaseRows = (() => {
 })();
 
 if (phaseRows.length) {
-  const LABEL = {
+  const LABEL: Record<string, string> = {
     page: "页面信号采集（DOM/文本/CSS/注释）",
     scripts: "外部脚本正文抓取",
     assetHeads: "脚本与样式头部抓取（4 KB）",
@@ -557,18 +593,18 @@ if (phaseRows.length) {
 
 const slowest = [...afterValid]
   .filter((record) => typeof record.stacklens?.elapsed === "number")
-  .sort((a, b) => b.stacklens.elapsed - a.stacklens.elapsed)
+  .sort((a, b) => (b.stacklens?.elapsed ?? 0) - (a.stacklens?.elapsed ?? 0))
   .slice(0, 5);
-const recheckRun = maybe(".tmp/recheck.json");
+const recheckRun = maybe<AuditFile>(".tmp/recheck.json");
 if (slowest.length) {
-  const beforeElapsed = new Map(beforeValid.map((r) => [r.url, r.stacklens?.elapsed]));
-  const recheckElapsed = new Map((recheckRun?.records ?? []).map((r) => [r.url, r.stacklens?.elapsed]));
+  const beforeElapsed = new Map<string, number | null | undefined>(beforeValid.map((r) => [r.url, r.stacklens?.elapsed]));
+  const recheckElapsed = new Map<string, number | null | undefined>((recheckRun?.records ?? []).map((r) => [r.url, r.stacklens?.elapsed]));
   push("### 长跑中最慢的五个页面及单独复测", "", "| 站点 | 基线 | 长跑中 | 单独复测 | 检测数 |", "| --- | --- | --- | --- | --- |");
   for (const record of slowest) {
     const previous = beforeElapsed.get(record.url);
     const isolated = recheckElapsed.get(record.url);
     push(
-      `| ${record.url} | ${typeof previous === "number" ? `${previous} ms` : "—"} | ${record.stacklens.elapsed} ms | ${typeof isolated === "number" ? `${isolated} ms` : "—"} | ${(record.stacklens.detections ?? []).length} |`,
+      `| ${record.url} | ${typeof previous === "number" ? `${previous} ms` : "—"} | ${record.stacklens?.elapsed ?? 0} ms | ${typeof isolated === "number" ? `${isolated} ms` : "—"} | ${(record.stacklens?.detections ?? []).length} |`,
     );
   }
   push("", "复测值远低于长跑值，说明长跑尾部的秒级耗时是当次页面与网络的瞬时状态，不是可复现的规则开销。", "");

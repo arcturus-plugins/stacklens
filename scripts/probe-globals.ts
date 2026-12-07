@@ -5,7 +5,7 @@
 //
 // Run: pnpm probe:globals https://a.com https://b.com
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -81,21 +81,41 @@ const CANDIDATES = [
   "motion",
 ];
 
+/** A page target from the DevTools HTTP endpoint. */
+interface Target {
+  type: string;
+  webSocketDebuggerUrl?: string;
+}
+
+/** Result envelope of a DevTools protocol command. */
+interface CdpResult {
+  result?: { value?: unknown };
+}
+
+/** Values the probe expression reports for one page. */
+type ProbeGlobals = Record<string, unknown>;
+
+interface ProbeRecord {
+  url: string;
+  ok: boolean;
+  globals?: ProbeGlobals | null;
+  error?: string;
+  ms?: number;
+}
+
+interface Pending {
+  resolve: (value: CdpResult) => void;
+  reject: (error: Error) => void;
+}
+
 const urls = process.argv.slice(2);
 if (!urls.length) {
-  console.error("usage: node scripts/probe-globals.mjs <url> [url...]");
+  console.error("usage: node scripts/probe-globals.ts <url> [url...]");
   process.exit(1);
 }
 
 const profile = mkdtempSync(join(tmpdir(), "stacklens-probe-"));
-const edgeBinary =
-  EDGE.find((path) => {
-    try {
-      return require("node:fs").existsSync(path);
-    } catch {
-      return false;
-    }
-  }) ?? EDGE[0];
+const edgeBinary = EDGE.find((path) => existsSync(path)) ?? EDGE[0];
 
 const child = spawn(
   edgeBinary,
@@ -103,13 +123,13 @@ const child = spawn(
   { stdio: "ignore" },
 );
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function listTargets() {
+async function listTargets(): Promise<Target> {
   for (let attempt = 0; attempt < 60; attempt += 1) {
     try {
       const res = await fetch(`http://127.0.0.1:${PORT}/json/list`);
-      const list = await res.json();
+      const list = (await res.json()) as Target[];
       const page = list.find((t) => t.type === "page");
       if (page?.webSocketDebuggerUrl) return page;
     } catch {
@@ -120,46 +140,50 @@ async function listTargets() {
   throw new Error("browser did not expose a page target");
 }
 
+/** Minimal DevTools client: one socket, one message id counter. */
 class Cdp {
-  constructor(url) {
+  private socket: WebSocket;
+  private id = 0;
+  private pending = new Map<number, Pending>();
+  readonly opened: Promise<void>;
+
+  constructor(url: string) {
     this.socket = new WebSocket(url);
-    this.id = 0;
-    this.pending = new Map();
-    this.opened = new Promise((resolve, reject) => {
+    this.opened = new Promise<void>((resolve, reject) => {
       this.socket.addEventListener("open", () => resolve());
       this.socket.addEventListener("error", () => reject(new Error("socket error")));
     });
-    this.socket.addEventListener("message", (event) => {
-      const message = JSON.parse(event.data);
+    this.socket.addEventListener("message", (event: MessageEvent) => {
+      const message = JSON.parse(String(event.data)) as { id?: number; error?: { message?: string }; result?: CdpResult };
       if (!message.id) return;
       const entry = this.pending.get(message.id);
       if (!entry) return;
       this.pending.delete(message.id);
-      message.error ? entry.reject(new Error(message.error.message)) : entry.resolve(message.result);
+      message.error ? entry.reject(new Error(message.error.message ?? "cdp error")) : entry.resolve(message.result ?? {});
     });
   }
 
-  send(method, params = {}) {
+  send(method: string, params: Record<string, unknown> = {}): Promise<CdpResult> {
     this.id += 1;
     const id = this.id;
-    return new Promise((resolve, reject) => {
+    return new Promise<CdpResult>((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
       this.socket.send(JSON.stringify({ id, method, params }));
     });
   }
 
-  async evaluate(expression) {
+  async evaluate(expression: string): Promise<unknown> {
     const result = await this.send("Runtime.evaluate", {
       expression,
       awaitPromise: true,
       returnByValue: true,
       userGesture: true,
     });
-    return result?.result?.value;
+    return result.result?.value;
   }
 }
 
-function probeExpression() {
+function probeExpression(): string {
   return `(() => {
     const paths = ${JSON.stringify(CANDIDATES)};
     const read = (path) => {
@@ -191,16 +215,16 @@ function probeExpression() {
 }
 
 const page = await listTargets();
-const cdp = new Cdp(page.webSocketDebuggerUrl);
+const cdp = new Cdp(page.webSocketDebuggerUrl as string);
 await cdp.opened;
 await cdp.send("Page.enable");
 await cdp.send("Runtime.enable");
 
-const results = [];
+const results: ProbeRecord[] = [];
 
 for (const url of urls) {
   const started = Date.now();
-  const record = { url, ok: false };
+  const record: ProbeRecord = { url, ok: false };
   try {
     await cdp.send("Page.navigate", { url });
     for (let attempt = 0; attempt < 80; attempt += 1) {
@@ -210,7 +234,7 @@ for (const url of urls) {
     }
     await sleep(4500);
     const payload = await cdp.evaluate(probeExpression());
-    record.globals = payload ? JSON.parse(payload) : null;
+    record.globals = typeof payload === "string" ? (JSON.parse(payload) as ProbeGlobals) : null;
     record.ok = Boolean(record.globals);
   } catch (e) {
     record.error = String(e);
@@ -218,13 +242,14 @@ for (const url of urls) {
   record.ms = Date.now() - started;
   results.push(record);
   console.log(`\n=== ${url} (${record.ms}ms) ok=${record.ok}`);
-  const globals = record.globals || {};
+  const globals = record.globals ?? {};
   for (const [key, value] of Object.entries(globals)) {
     if (key === "__keys") continue;
     if (value === null) continue;
-    console.log(`  ${key.padEnd(34)} ${value}`);
+    console.log(`  ${key.padEnd(34)} ${String(value)}`);
   }
-  console.log(`  __keys: ${(globals.__keys || []).join(", ")}`);
+  const keys = globals.__keys;
+  console.log(`  __keys: ${Array.isArray(keys) ? keys.join(", ") : ""}`);
 }
 
 child.kill();

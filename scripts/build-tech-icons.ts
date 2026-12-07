@@ -4,17 +4,23 @@
 // Run: pnpm tech-icons (rerun after adding or renaming a technology).
 // Only the icons actually referenced by the database are emitted, as compact
 // `[path, hex]` pairs so the popup can render a 24x24 svg without any network.
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import * as simple from "simple-icons";
+import type { SimpleIcon } from "simple-icons";
+import { readJson } from "./lib/json.ts";
+
+// simple-icons exports one named constant per brand, so the namespace itself is
+// the lookup table; this record view is what `Object.keys` + index needs.
+const brands = simple as unknown as Record<string, SimpleIcon | undefined>;
 
 const root = join(process.cwd());
 const DATA_DIR = join(root, "src", "signatures", "data");
 const PUBLIC_DIR = join(root, "public");
 const OUT = join(PUBLIC_DIR, "tech-icons.json.gz");
 
-const ALIASES = {
+const ALIASES: Record<string, string> = {
   "Apache HTTP Server": "apache",
   "Apache Tomcat": "apachetomcat",
   "Apache Kafka": "apachekafka",
@@ -63,7 +69,6 @@ const ALIASES = {
   "Moment.js": "momentdotjs",
   "Day.js": "daydotjs",
   "Three.js": "threedotjs",
-  "D3.js": "d3dotjs",
   "Chart.js": "chartdotjs",
   "Video.js": "videodotjs",
   "Less.js": "less",
@@ -537,13 +542,10 @@ const ALIASES = {
   TypeScript: "typescript",
   Rspack: "rspack",
   Parcel: "parcel",
-  Sass: "sass",
-  PostCSS: "postcss",
   Autoprefixer: "autoprefixer",
   Stylelint: "stylelint",
   ESLint: "eslint",
   Prettier: "prettier",
-  Bun: "bun",
   pnpm: "pnpm",
   npm: "npm",
   Yarn: "yarn",
@@ -551,33 +553,32 @@ const ALIASES = {
   Polymer: "polymerproject",
   Lottie: "lottiefiles",
   "D3.js": "d3",
-  Zod: "zod",
 };
 
-function norm(value) {
+function norm(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
-const icons = new Map();
-const bySlug = new Map();
+const icons = new Map<string, SimpleIcon>();
+const bySlug = new Map<string, SimpleIcon>();
 
-for (const key of Object.keys(simple)) {
+for (const key of Object.keys(brands)) {
   if (!key.startsWith("si")) continue;
-  const icon = simple[key];
+  const icon = brands[key];
   if (!icon?.path || !icon?.slug) continue;
   icons.set(norm(icon.title), icon);
   bySlug.set(norm(icon.slug), icon);
 }
 
-const names = new Set();
+const names = new Set<string>();
 for (const file of readdirSync(DATA_DIR).filter((name) => name.endsWith(".json"))) {
-  const json = JSON.parse(readFileSync(join(DATA_DIR, file), "utf8"));
+  const json = readJson<{ technologies?: { name: string }[] }>(join(DATA_DIR, file));
   for (const tech of json.technologies ?? []) names.add(tech.name);
 }
 
-const result = {};
-const matched = [];
-const missed = [];
+const result: Record<string, [string, string]> = {};
+const matched: string[] = [];
+const missed: string[] = [];
 
 for (const name of names) {
   const alias = ALIASES[name];
@@ -593,9 +594,9 @@ for (const name of names) {
 }
 
 /** Some brands are near-white (Bun, Behance…); darken them to stay visible on the tile. */
-function readable(hex) {
+function readable(hex: string): string {
   const value = Number.parseInt(hex, 16);
-  const channels = [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+  const channels: number[] = [(value >> 16) & 255, (value >> 8) & 255, value & 255];
   const linear = channels.map((channel) => {
     const c = channel / 255;
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
