@@ -1,0 +1,396 @@
+{
+  "technologies": [
+    {
+      "name": "JavaScript Cookie",
+      "categories": ["js-library"],
+      "sources": [
+        "https://www.npmjs.com/package/js-cookie",
+        "https://www.jsdelivr.com/package/npm/js-cookie",
+        "https://github.com/js-cookie/js-cookie#readme",
+        "https://cdn.jsdelivr.net/npm/js-cookie@3.0.8/dist/js.cookie.min.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/js-cookie@3.0.8/dist/js.cookie.min.js"],
+        "negatives": ["a page that only mentions \"JavaScript Cookie\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/js-cookie@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/js-cookie@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/js-cookie@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Canvas Confetti",
+      "categories": ["animation"],
+      "sources": [
+        "https://www.npmjs.com/package/canvas-confetti",
+        "https://www.jsdelivr.com/package/npm/canvas-confetti",
+        "https://github.com/catdad/canvas-confetti#readme",
+        "https://github.com/catdad/canvas-confetti",
+        "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.js"],
+        "negatives": ["a page that only mentions \"Canvas Confetti\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/canvas-confetti@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/canvas-confetti@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/canvas-confetti@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Clerk JS",
+      "categories": ["js-library"],
+      "sources": [
+        "https://www.npmjs.com/package/@clerk/clerk-js",
+        "https://www.jsdelivr.com/package/npm/@clerk/clerk-js",
+        "https://clerk.com/",
+        "https://github.com/clerk/javascript",
+        "https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6.50.1/dist/clerk.browser.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/@clerk/clerk-js@6.50.1/dist/clerk.browser.js"],
+        "negatives": ["a page that only mentions \"Clerk JS\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@clerk/clerk-js@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@clerk/clerk-js@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@clerk/clerk-js@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "dotLottie Web",
+      "categories": ["video"],
+      "sources": [
+        "https://www.npmjs.com/package/@lottiefiles/dotlottie-web",
+        "https://www.jsdelivr.com/package/npm/@lottiefiles/dotlottie-web",
+        "https://docs.lottiefiles.com/en/runtimes/distributions/js?utm_source=npm&utm_medium=package",
+        "https://github.com/LottieFiles/dotlottie-web",
+        "https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.83.2/dist/index.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-web@0.83.2/dist/index.js"],
+        "negatives": ["a page that only mentions \"dotLottie Web\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@lottiefiles/dotlottie-web@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@lottiefiles/dotlottie-web@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@lottiefiles/dotlottie-web@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Intl Tel Input",
+      "categories": ["ui"],
+      "sources": [
+        "https://www.npmjs.com/package/intl-tel-input",
+        "https://www.jsdelivr.com/package/npm/intl-tel-input",
+        "https://intl-tel-input.com",
+        "https://github.com/jackocnr/intl-tel-input",
+        "https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/js/intlTelInputWithUtils.min.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.13/dist/js/intlTelInputWithUtils.min.js"],
+        "negatives": ["a page that only mentions \"Intl Tel Input\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/intl-tel-input@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/intl-tel-input@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/intl-tel-input@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Font Awesome Free",
+      "categories": ["icon"],
+      "sources": [
+        "https://www.npmjs.com/package/@fortawesome/fontawesome-free",
+        "https://www.jsdelivr.com/package/npm/@fortawesome/fontawesome-free",
+        "https://fontawesome.com",
+        "https://github.com/FortAwesome/Font-Awesome",
+        "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/js/all.min.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/js/all.min.js"],
+        "negatives": ["a page that only mentions \"Font Awesome Free\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/@fortawesome/fontawesome-free@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/@fortawesome/fontawesome-free@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/@fortawesome/fontawesome-free@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Simple Icons",
+      "categories": ["icon"],
+      "sources": [
+        "https://www.npmjs.com/package/simple-icons",
+        "https://www.jsdelivr.com/package/npm/simple-icons",
+        "https://simpleicons.org",
+        "https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/index.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/index.js"],
+        "negatives": ["a page that only mentions \"Simple Icons\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/simple-icons@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/simple-icons@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/simple-icons@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Ionicons",
+      "categories": ["icon"],
+      "sources": [
+        "https://www.npmjs.com/package/ionicons",
+        "https://www.jsdelivr.com/package/npm/ionicons",
+        "http://ionicons.com/",
+        "https://github.com/ionic-team/ionicons",
+        "https://cdn.jsdelivr.net/npm/ionicons@8.1.1/dist/cjs/index-4_Berl5e.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/ionicons@8.1.1/dist/cjs/index-4_Berl5e.js"],
+        "negatives": ["a page that only mentions \"Ionicons\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/ionicons@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/ionicons@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/ionicons@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Speech Rule Engine",
+      "categories": ["js-library"],
+      "sources": [
+        "https://www.npmjs.com/package/speech-rule-engine",
+        "https://www.jsdelivr.com/package/npm/speech-rule-engine",
+        "https://github.com/zorkow/speech-rule-engine",
+        "https://cdn.jsdelivr.net/npm/speech-rule-engine@4.1.5/js/index.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/speech-rule-engine@4.1.5/js/index.js"],
+        "negatives": ["a page that only mentions \"Speech Rule Engine\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/speech-rule-engine@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/speech-rule-engine@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/speech-rule-engine@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "Zoid",
+      "categories": ["ui"],
+      "sources": [
+        "https://www.npmjs.com/package/zoid",
+        "https://www.jsdelivr.com/package/npm/zoid",
+        "https://github.com/bluepnume/zoid#readme",
+        "https://github.com/bluepnume/zoid",
+        "https://cdn.jsdelivr.net/npm/zoid@11.0.1/dist/zoid.min.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/zoid@11.0.1/dist/zoid.min.js"],
+        "negatives": ["a page that only mentions \"Zoid\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/zoid@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/zoid@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/zoid@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "jQuery Validation",
+      "categories": ["js-library"],
+      "sources": [
+        "https://www.npmjs.com/package/jquery-validation",
+        "https://www.jsdelivr.com/package/npm/jquery-validation",
+        "https://jqueryvalidation.org/",
+        "https://cdn.jsdelivr.net/npm/jquery-validation@1.22.1/dist/jquery.validate.min.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/jquery-validation@1.22.1/dist/jquery.validate.min.js"],
+        "negatives": ["a page that only mentions \"jQuery Validation\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/jquery-validation@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/jquery-validation@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/jquery-validation@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    },
+    {
+      "name": "InstantSearch JS",
+      "categories": ["search"],
+      "sources": [
+        "https://www.npmjs.com/package/instantsearch.js",
+        "https://www.jsdelivr.com/package/npm/instantsearch.js",
+        "https://www.algolia.com/doc/guides/building-search-ui/what-is-instantsearch/js/",
+        "https://github.com/algolia/instantsearch",
+        "https://cdn.jsdelivr.net/npm/instantsearch.js@4.123.1/dist/instantsearch.production.min.js"
+      ],
+      "evidence": {
+        "author": "StackLens monthly discovery",
+        "created": "2026-12-07",
+        "license": "public package registry metadata",
+        "verification": "documented",
+        "positives": ["https://cdn.jsdelivr.net/npm/instantsearch.js@4.123.1/dist/instantsearch.production.min.js"],
+        "negatives": ["a page that only mentions \"InstantSearch JS\" in copy and loads no CDN asset"]
+      },
+      "scriptSrc": [
+        {
+          "pattern": "jsdelivr\\.net/npm/instantsearch\\.js@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "unpkg\\.com/instantsearch\\.js@([\\d.]+)",
+          "version": 1
+        },
+        {
+          "pattern": "esm\\.sh/instantsearch\\.js@([\\d.]+)",
+          "version": 1
+        }
+      ]
+    }
+  ]
+}

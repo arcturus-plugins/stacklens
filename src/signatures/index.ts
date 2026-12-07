@@ -6,6 +6,7 @@
 // stay reviewable and diffable on their own.
 import apps from "./data/apps.json";
 import cmsPlugins from "./data/cms-plugins.json";
+import discovered from "./data/discovered.json";
 import frontend from "./data/frontend.json";
 import frontend2 from "./data/frontend2.json";
 import frontendCn from "./data/frontend-cn.json";
@@ -46,4 +47,7 @@ export const sections = [
   frontendLongtail,
   frontendCn,
   observedAdditions,
+  // Last on purpose: the monthly discovery pass appends here, and an earlier shard's
+  // hand-written rule for the same name always wins over a generated one.
+  discovered,
 ] as SignatureSection[];
