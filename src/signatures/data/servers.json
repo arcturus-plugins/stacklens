@@ -330,6 +330,7 @@
       "categories": ["hosting"],
       "scriptSrc": ["firebaseapp\\.com", "gstatic\\.com/firebasejs"]
     },
+    { "name": "Google Web Server", "categories": ["server"], "headers": { "server": "^gws$" } },
     { "name": "HTTP/2", "categories": ["http"], "protocol": ["h2"] },
     { "name": "HTTP/3", "categories": ["http"], "protocol": ["h3"], "headers": { "alt-svc": "h3" } }
   ]
