@@ -18,6 +18,11 @@ const subtitle = computed(() =>
     .map((category) => category.name)
     .join(" · "),
 );
+
+// A detection that only comes from another site's files is not this page's
+// stack: an Angular app loading a React widget shows both, and the badge says
+// which one the page actually brought with it.
+const embeddedHint = computed(() => `Only found in code loaded from ${(props.item.origins ?? []).join(", ")}`);
 </script>
 
 <template>
@@ -35,8 +40,13 @@ const subtitle = computed(() =>
       <TechIcon :name="item.name" />
 
       <div class="flex min-w-0 flex-col">
-        <span class="truncate text-[13px] leading-4.5 font-medium text-foreground">
-          {{ item.name }}
+        <span class="flex min-w-0 items-center gap-1.5">
+          <span class="truncate text-[13px] leading-4.5 font-medium text-foreground">
+            {{ item.name }}
+          </span>
+          <span v-if="item.embedded" class="shrink-0 rounded border border-border bg-muted px-1.5 py-px text-[10px] leading-3.5 font-medium text-muted-foreground" :title="embeddedHint">
+            Embedded
+          </span>
         </span>
         <span v-if="subtitle" class="truncate text-[12px] leading-4 text-muted-foreground">
           {{ subtitle }}

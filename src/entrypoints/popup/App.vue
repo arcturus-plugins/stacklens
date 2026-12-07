@@ -1,9 +1,11 @@
 <script setup lang="ts">
 // Popup controller. Asks the worker for the active tab's scan, buckets the
 // detections by their primary category, and drives scanning | ready | error.
+// The popup also follows the browser: switching tabs or navigating the current
+// one re-queries the active tab instead of keeping the first result forever.
 // Template order: AppHeader → CategoryTabs → TechGroup/TechRow → AppFooter.
-import { computed, onMounted, ref } from "vue";
-import { call } from "@/platform/extension";
+import { computed, onMounted, onUnmounted, ref } from "vue";
+import { apiNamespace, call } from "@/platform/extension";
 import { loadTechIcons } from "./tech-icons";
 import type { Detection, ScanError, ScanResult } from "@/engine";
 import AppFooter from "./components/AppFooter.vue";
@@ -14,12 +16,18 @@ import TechGroup from "./components/TechGroup.vue";
 
 type ViewState = "scanning" | "ready" | "error";
 
+interface TabInfo {
+  id?: number;
+  url?: string;
+}
+
 const state = ref<ViewState>("scanning");
 const result = ref<ScanResult | null>(null);
 const failure = ref<ScanError | null>(null);
 const copied = ref(false);
 const signatures = ref<number | null>(null);
 const active = ref("all");
+const tabId = ref<number | null>(null);
 
 const detections = computed<Detection[]>(() => result.value?.detections ?? []);
 const hostname = computed(() => result.value?.hostname || "No active page");
@@ -71,17 +79,44 @@ const errorHint = computed(() =>
     : failure.value?.message || "Something went wrong while reading this page.",
 );
 
+/**
+ * The tab the user is looking at. `currentWindow` is wrong when the popup lives
+ * in its own window, so the last focused normal window wins, with the plain
+ * last-focused query as the fallback.
+ */
+async function currentTab(): Promise<TabInfo | null> {
+  try {
+    const host = await call<{ id?: number }>("windows.getLastFocused", { windowTypes: ["normal"] });
+    if (host?.id) {
+      const [tab] = await call<TabInfo[]>("tabs.query", { active: true, windowId: host.id });
+      if (tab?.id) return tab;
+    }
+  } catch {
+    // Fall through to the last focused window, whatever its type is.
+  }
+
+  const [tab] = await call<TabInfo[]>("tabs.query", { active: true, lastFocusedWindow: true }).catch(() => []);
+  return tab ?? null;
+}
+
+let scanning = false;
+let followQueued = false;
+
 async function runScan(force = false) {
+  if (scanning) {
+    followQueued = true;
+    return;
+  }
+
+  scanning = true;
   state.value = "scanning";
   failure.value = null;
 
   try {
-    const [tab] = await call<Array<{ id?: number }>>("tabs.query", {
-      active: true,
-      currentWindow: true,
-    });
+    const tab = await currentTab();
 
     if (!tab?.id) throw new Error("No active tab.");
+    tabId.value = tab.id;
 
     const response = await call<ScanResult | ScanError>("runtime.sendMessage", {
       type: force ? "stacklens:refresh" : "stacklens:scan",
@@ -106,7 +141,42 @@ async function runScan(force = false) {
       message: error instanceof Error ? error.message : "Scan failed.",
     };
     state.value = "error";
+  } finally {
+    scanning = false;
+
+    // A tab change that arrived mid-scan must not be lost.
+    if (followQueued) {
+      followQueued = false;
+      void followActiveTab();
+    }
   }
+}
+
+/** Re-scan when the user switches tabs or navigates the current one. */
+async function followActiveTab() {
+  if (scanning) {
+    followQueued = true;
+    return;
+  }
+
+  const tab = await currentTab().catch(() => null);
+  if (!tab?.id) return;
+  if (tab.id === tabId.value && tab.url === result.value?.url) return;
+
+  tabId.value = tab.id;
+  await runScan();
+}
+
+const disposers: Array<() => void> = [];
+
+function listen(namespace: string, event: string, handler: (...args: any[]) => void) {
+  const target = apiNamespace<Record<string, any>>(namespace);
+  const source = target?.[event];
+
+  if (typeof source?.addListener !== "function") return;
+
+  source.addListener(handler);
+  disposers.push(() => source.removeListener?.(handler));
 }
 
 async function copyAll() {
@@ -122,6 +192,23 @@ async function copyAll() {
 onMounted(async () => {
   void loadTechIcons();
 
+  // A popup stays open while the user browses around it; without these listeners
+  // it kept showing whichever tab was active when it opened.
+  listen("tabs", "onActivated", () => void followActiveTab());
+  listen("tabs", "onUpdated", (_tab: number, change?: { url?: string }) => {
+    if (change?.url) void followActiveTab();
+  });
+  listen("windows", "onFocusChanged", (windowId: number) => {
+    if (windowId !== -1) void followActiveTab();
+  });
+  listen("tabs", "onRemoved", (removed: number) => {
+    if (removed !== tabId.value) return;
+
+    tabId.value = null;
+    result.value = null;
+    void followActiveTab();
+  });
+
   try {
     const meta = await call<{ technologies: number }>("runtime.sendMessage", {
       type: "stacklens:meta",
@@ -132,6 +219,10 @@ onMounted(async () => {
   }
 
   await runScan();
+});
+
+onUnmounted(() => {
+  for (const dispose of disposers.splice(0)) dispose();
 });
 </script>
 
