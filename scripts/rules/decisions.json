@@ -1,0 +1,17 @@
+{
+  "rejected": {},
+  "promoted": {
+    "js-cookie": "2026-12-07",
+    "canvas-confetti": "2026-12-07",
+    "@clerk/clerk-js": "2026-12-07",
+    "@lottiefiles/dotlottie-web": "2026-12-07",
+    "intl-tel-input": "2026-12-07",
+    "@fortawesome/fontawesome-free": "2026-12-07",
+    "simple-icons": "2026-12-07",
+    "ionicons": "2026-12-07",
+    "speech-rule-engine": "2026-12-07",
+    "zoid": "2026-12-07",
+    "jquery-validation": "2026-12-07",
+    "instantsearch.js": "2026-12-07"
+  }
+}
