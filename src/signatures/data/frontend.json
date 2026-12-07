@@ -1618,7 +1618,7 @@
     {
       "name": "Vite",
       "categories": ["build"],
-      "scripts": ["__vite__mapDeps", "vite/modulepreload"],
+      "scripts": ["__vite__mapDeps", "vite/modulepreload", "__vite_is_modern_browser"],
       "scriptSrc": [
         "/@vite/client",
         {
@@ -1644,7 +1644,7 @@
       "categories": ["js-library"],
       "js": {
         "__core-js_shared__": "",
-        "__core-js_shared__.version": ""
+        "__core-js_shared__.versions.version": ""
       },
       "scriptSrc": [
         "core-js(?:@[\\d.]+)?/(?:client|index)",
