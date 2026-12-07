@@ -1,6 +1,6 @@
 # Technology catalogue
 
-935 technologies across 63 categories.
+948 technologies across 63 categories.
 
 Each entry lists the signals that can prove the technology is present.
 
@@ -67,7 +67,7 @@ Each entry lists the signals that can prove the technology is present.
 | Yii | cookies | no |
 | ZK Framework | scriptSrc | no |
 
-## UI framework (51)
+## UI framework (53)
 
 | Technology | Signals | Version |
 | --- | --- | --- |
@@ -89,6 +89,7 @@ Each entry lists the signals that can prove the technology is present.
 | ExtJS | js, scriptSrc | yes |
 | Framework7 | scriptSrc, dom | no |
 | Headless UI | scriptSrc | yes |
+| Intl Tel Input | scriptSrc | yes |
 | Ionic | scriptSrc, dom | no |
 | jQuery EasyUI | scriptSrc, dom | no |
 | Kendo UI | js, scriptSrc | yes |
@@ -122,8 +123,9 @@ Each entry lists the signals that can prove the technology is present.
 | WeUI | js, scriptSrc, styleSrc, dom | yes |
 | Wijmo | scriptSrc | no |
 | Zarm | styleSrc, dom | yes |
+| Zoid | scriptSrc | yes |
 
-## JavaScript library (116)
+## JavaScript library (120)
 
 | Technology | Signals | Version |
 | --- | --- | --- |
@@ -145,6 +147,7 @@ Each entry lists the signals that can prove the technology is present.
 | Choices.js | scriptSrc, dom | no |
 | CKEditor | js, dom | yes |
 | Cleave.js | js, scriptSrc | yes |
+| Clerk JS | scriptSrc | yes |
 | Clipboard.js | js, scriptSrc | yes |
 | CodeMirror | scriptSrc, dom | yes |
 | Core-js | js, scriptSrc | yes |
@@ -175,9 +178,11 @@ Each entry lists the signals that can prove the technology is present.
 | Immer | scriptSrc | no |
 | Immutable.js | js, scriptSrc | yes |
 | Inputmask | js, scriptSrc | yes |
+| JavaScript Cookie | scriptSrc | yes |
 | jQuery | js, scriptSrc, scriptText | yes |
 | jQuery Migrate | js, scriptSrc | yes |
 | jQuery UI | js, scriptSrc, scriptText | yes |
+| jQuery Validation | scriptSrc | yes |
 | jsPDF | js, scriptSrc | yes |
 | JSZip | js, scriptSrc | yes |
 | KaTeX | scriptSrc, dom | yes |
@@ -224,6 +229,7 @@ Each entry lists the signals that can prove the technology is present.
 | Slick | scriptSrc, scriptText, dom | yes |
 | Socket.IO | scriptSrc | yes |
 | SortableJS | js, scriptSrc | yes |
+| Speech Rule Engine | scriptSrc | yes |
 | Splide | scriptSrc, dom | yes |
 | Stencil | scriptSrc | no |
 | Stimulus | js, dom | yes |
@@ -348,7 +354,7 @@ Each entry lists the signals that can prove the technology is present.
 | WPML | scriptSrc | no |
 | Yoast SEO | scriptSrc, comments | no |
 
-## Web server (42)
+## Web server (43)
 
 | Technology | Signals | Version |
 | --- | --- | --- |
@@ -364,6 +370,7 @@ Each entry lists the signals that can prove the technology is present.
 | Deno | headers | yes |
 | Eclipse Jetty | headers | no |
 | Envoy | headers | no |
+| Google Web Server | headers | no |
 | Gunicorn | headers | no |
 | H2O | headers | yes |
 | HAProxy | headers | no |
@@ -812,7 +819,7 @@ Each entry lists the signals that can prove the technology is present.
 | Wordfence | scriptSrc | no |
 | WP Activity Log | scriptSrc | no |
 
-## Search (11)
+## Search (12)
 
 | Technology | Signals | Version |
 | --- | --- | --- |
@@ -821,6 +828,7 @@ Each entry lists the signals that can prove the technology is present.
 | Apache Solr | scriptSrc, url | no |
 | Coveo | scriptSrc | no |
 | Google Custom Search | scriptSrc | no |
+| InstantSearch JS | scriptSrc | yes |
 | Meilisearch | scriptSrc | no |
 | OpenSearch | dom | no |
 | Rank Math | scriptSrc | no |
@@ -969,7 +977,7 @@ Each entry lists the signals that can prove the technology is present.
 | TikTok Pixel | js, scriptSrc | yes |
 | X Pixel | js, scriptSrc | yes |
 
-## Video (25)
+## Video (26)
 
 | Technology | Signals | Version |
 | --- | --- | --- |
@@ -979,6 +987,7 @@ Each entry lists the signals that can prove the technology is present.
 | Brightcove | js, scriptSrc, scripts | yes |
 | Cloudflare Stream | scriptSrc | no |
 | dash.js | scriptSrc | yes |
+| dotLottie Web | scriptSrc | yes |
 | DPlayer | scriptSrc, dom | no |
 | flv.js | js, scriptSrc | yes |
 | hls.js | js, scriptSrc | yes |
@@ -1287,6 +1296,21 @@ Each entry lists the signals that can prove the technology is present.
 | HubSpot | js, scriptSrc | yes |
 | Salesforce | js, scriptSrc | yes |
 
+## Icon library (10)
+
+| Technology | Signals | Version |
+| --- | --- | --- |
+| Bootstrap Icons | styleSrc, dom | yes |
+| Font Awesome | styleSrc, styleText, dom | yes |
+| Font Awesome Free | scriptSrc | yes |
+| Fork Awesome | styleSrc, styleText | no |
+| Heroicons | scriptSrc, css | no |
+| Iconify | scriptSrc | yes |
+| Ionicons | scriptSrc | yes |
+| Material Icons | styleSrc, dom | no |
+| Phosphor Icons | scriptSrc, css | no |
+| Simple Icons | scriptSrc | yes |
+
 ## Social (9)
 
 | Technology | Signals | Version |
@@ -1301,17 +1325,17 @@ Each entry lists the signals that can prove the technology is present.
 | WeChat JS-SDK | scriptSrc | no |
 | WeCom JS-SDK | scriptSrc | no |
 
-## Icon library (7)
+## Animation (7)
 
 | Technology | Signals | Version |
 | --- | --- | --- |
-| Bootstrap Icons | styleSrc, dom | yes |
-| Font Awesome | styleSrc, styleText, dom | yes |
-| Fork Awesome | styleSrc, styleText | no |
-| Heroicons | scriptSrc, css | no |
-| Iconify | scriptSrc | yes |
-| Material Icons | styleSrc, dom | no |
-| Phosphor Icons | scriptSrc, css | no |
+| Canvas Confetti | scriptSrc | yes |
+| Framer Motion | js, scriptSrc | yes |
+| Lenis | js, scriptSrc | yes |
+| Locomotive Scroll | js, scriptSrc | yes |
+| Motion One | js, scriptSrc | yes |
+| ScrollMagic | js, scriptSrc | yes |
+| WOW.js | js, scriptSrc | yes |
 
 ## Comments (6)
 
@@ -1323,17 +1347,6 @@ Each entry lists the signals that can prove the technology is present.
 | Rating-Widget | scriptSrc | no |
 | Utterances | dom | no |
 | wpDiscuz | scriptSrc | no |
-
-## Animation (6)
-
-| Technology | Signals | Version |
-| --- | --- | --- |
-| Framer Motion | js, scriptSrc | yes |
-| Lenis | js, scriptSrc | yes |
-| Locomotive Scroll | js, scriptSrc | yes |
-| Motion One | js, scriptSrc | yes |
-| ScrollMagic | js, scriptSrc | yes |
-| WOW.js | js, scriptSrc | yes |
 
 ## PWA (3)
 

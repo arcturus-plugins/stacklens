@@ -2,11 +2,11 @@
 
 | Metric | Value |
 | --- | --- |
-| Technologies | 935 |
+| Technologies | 948 |
 | Categories | 63 |
-| Sections | 17 |
-| Technologies with a version channel | 376 (40.2%) |
-| Technologies with direct rules | 919 |
+| Sections | 18 |
+| Technologies with a version channel | 388 (40.9%) |
+| Technologies with direct rules | 932 |
 | Technologies only reachable through implications | 16 |
 
 ## Technologies per category
@@ -14,10 +14,10 @@
 | Category | Technologies |
 | --- | --- |
 | Framework | 58 |
-| UI framework | 51 |
-| JavaScript library | 116 |
+| UI framework | 53 |
+| JavaScript library | 120 |
 | CMS | 99 |
-| Web server | 42 |
+| Web server | 43 |
 | E-commerce | 25 |
 | CSS framework | 17 |
 | Programming language | 17 |
@@ -35,7 +35,7 @@
 | Monitoring | 20 |
 | Authentication | 19 |
 | Security | 15 |
-| Search | 11 |
+| Search | 12 |
 | Forum | 11 |
 | Documentation | 10 |
 | Build tool | 8 |
@@ -46,7 +46,7 @@
 | PaaS | 5 |
 | API gateway | 4 |
 | Advertising | 27 |
-| Video | 25 |
+| Video | 26 |
 | Live chat | 13 |
 | Consent manager | 13 |
 | Charting | 12 |
@@ -70,10 +70,10 @@
 | Business intelligence | 3 |
 | HTTP protocol | 2 |
 | CRM | 2 |
+| Icon library | 10 |
 | Social | 9 |
-| Icon library | 7 |
+| Animation | 7 |
 | Comments | 6 |
-| Animation | 6 |
 | PWA | 3 |
 | Font | 3 |
 
@@ -81,10 +81,10 @@
 
 | Signal | Technologies |
 | --- | --- |
-| scriptSrc | 665 |
+| scriptSrc | 677 |
 | js | 275 |
 | dom | 132 |
-| headers | 109 |
+| headers | 110 |
 | cookies | 47 |
 | meta | 47 |
 | styleSrc | 38 |
@@ -104,6 +104,7 @@
 | --- | --- |
 | apps.json | 56 |
 | cms-plugins.json | 70 |
+| discovered.json | 12 |
 | frontend-cn.json | 7 |
 | frontend-longtail.json | 27 |
 | frontend.json | 138 |
@@ -116,7 +117,7 @@
 | ops.json | 12 |
 | platforms.json | 77 |
 | security.json | 22 |
-| servers.json | 71 |
+| servers.json | 72 |
 | servers2.json | 47 |
 | services.json | 135 |
 

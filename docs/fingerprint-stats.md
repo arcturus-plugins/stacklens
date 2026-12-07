@@ -2,18 +2,18 @@
 
 | Metric | Value |
 | --- | --- |
-| Technologies | 935 |
+| Technologies | 948 |
 | Categories | 63 |
-| Sections | 17 |
-| Signal rules | 1879 |
-| Technologies with a version channel | 376 (40.2%) |
-| Technologies with an explicit capture rule | 157 |
-| Technologies with source URLs | 44 |
-| Technologies with full evidence metadata | 42 |
+| Sections | 18 |
+| Signal rules | 1917 |
+| Technologies with a version channel | 388 (40.9%) |
+| Technologies with an explicit capture rule | 169 |
+| Technologies with source URLs | 56 |
+| Technologies with full evidence metadata | 54 |
 | Reviewed against a real page (verification=reviewed) | 13 |
-| Documented only (verification=documented) | 27 |
+| Documented only (verification=documented) | 39 |
 | Observed only (verification=observed) | 2 |
-| Positive / negative samples recorded | 116 |
+| Positive / negative samples recorded | 140 |
 
 A version channel means the engine can extract a version from a bare global,
 runtime value or an explicit capture rule. It does not guarantee a version is
@@ -25,10 +25,10 @@ real page; everything else is documented but not yet field-verified.
 | Category | Technologies | With version channel |
 | --- | --- | --- |
 | Framework | 58 | 14 |
-| UI framework | 51 | 26 |
-| JavaScript library | 116 | 103 |
+| UI framework | 53 | 28 |
+| JavaScript library | 120 | 107 |
 | CMS | 99 | 15 |
-| Web server | 42 | 22 |
+| Web server | 43 | 22 |
 | E-commerce | 25 | 1 |
 | CSS framework | 17 | 10 |
 | Programming language | 17 | 8 |
@@ -46,7 +46,7 @@ real page; everything else is documented but not yet field-verified.
 | Monitoring | 20 | 14 |
 | Authentication | 19 | 6 |
 | Security | 15 | 3 |
-| Search | 11 | 1 |
+| Search | 12 | 2 |
 | Forum | 11 | 1 |
 | Documentation | 10 | 3 |
 | Build tool | 8 | 4 |
@@ -57,7 +57,7 @@ real page; everything else is documented but not yet field-verified.
 | PaaS | 5 | 0 |
 | API gateway | 4 | 1 |
 | Advertising | 27 | 15 |
-| Video | 25 | 11 |
+| Video | 26 | 12 |
 | Live chat | 13 | 7 |
 | Consent manager | 13 | 6 |
 | Charting | 12 | 7 |
@@ -81,10 +81,10 @@ real page; everything else is documented but not yet field-verified.
 | Business intelligence | 3 | 0 |
 | HTTP protocol | 2 | 0 |
 | CRM | 2 | 2 |
+| Icon library | 10 | 6 |
 | Social | 9 | 2 |
-| Icon library | 7 | 3 |
+| Animation | 7 | 7 |
 | Comments | 6 | 0 |
-| Animation | 6 | 6 |
 | PWA | 3 | 0 |
 | Font | 3 | 0 |
 
