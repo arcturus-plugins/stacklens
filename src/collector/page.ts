@@ -15,6 +15,8 @@ export interface RawPageSignals {
   css: string[];
   /** HTML comments, truncated and capped. */
   comments: string[];
+  /** Loading state at snapshot time; a second pass is only useful while loading. */
+  readyState: string;
 }
 
 /** Read everything the page exposes without touching the network. */
@@ -85,42 +87,13 @@ export function collectPageSignals(): RawPageSignals {
     styleSrc,
     scripts,
     protocol: readProtocol(),
-    text: collectVisibleText(),
+    // No signature rule consumes visible text; leaving it empty skips the
+    // TreeWalker and the per-node getComputedStyle that came with it.
+    text: "",
     css: collectCssRules(),
     comments: collectComments(),
+    readyState: document.readyState,
   };
-
-  function collectVisibleText(): string {
-    const MAX_VISIBLE = 25_000;
-    const SKIP = new Set(["script", "style", "noscript", "template", "title", "svg"]);
-    const body = document.body;
-    if (!body) return "";
-
-    let text = "";
-    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
-    let node: Node | null;
-
-    while ((node = walker.nextNode()) && text.length < MAX_VISIBLE) {
-      const element = (node as Text).parentElement;
-      if (!element || SKIP.has(element.localName)) continue;
-      if (element.closest('[hidden],[style*="display:none"],[style*="visibility:hidden"]')) continue;
-
-      const raw = (node as Text).textContent ?? "";
-      const cleaned = raw.replace(/\s+/g, " ").trim();
-      if (!cleaned) continue;
-
-      try {
-        const style = getComputedStyle(element);
-        if (style.display === "none" || style.visibility === "hidden") continue;
-      } catch {
-        // Keep the text when styles cannot be read.
-      }
-
-      text += (text ? " " : "") + cleaned;
-    }
-
-    return text.slice(0, MAX_VISIBLE);
-  }
 
   function collectCssRules(): string[] {
     const rules: string[] = [];

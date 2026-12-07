@@ -4,8 +4,8 @@
 export { collectAssetHeads } from "./assets";
 export type { AssetRequest } from "./assets";
 export { collectDomMatches } from "./dom";
-export type { DomSnapshot } from "./dom";
-export { collectWindowGlobals } from "./globals";
+export type { DomRequest, DomSnapshot } from "./dom";
+export { collectMainWorld } from "./main";
+export type { MainWorldSignals } from "./main";
 export { collectPageSignals } from "./page";
 export type { RawPageSignals } from "./page";
-export { collectRuntimeVersions } from "./runtime";
