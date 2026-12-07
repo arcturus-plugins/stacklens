@@ -1,7 +1,8 @@
 {
   "name": "stacklens",
   "private": true,
-  "version": "1.2.0",
+  "packageManager": "pnpm@12.21.0",
+  "version": "3.5.6",
   "type": "module",
   "description": "Website technology stack inspector.",
   "license": "MIT",
@@ -17,6 +18,10 @@
     "test": "node scripts/run-tests.ts",
     "audit": "node scripts/audit-db.ts && node scripts/check-signatures.ts",
     "candidates": "node scripts/find-candidates.ts",
+    "rules:discover": "node scripts/discover-rules.ts",
+    "rules:draft": "node scripts/draft-rules.ts",
+    "rules:signals": "node scripts/analyze-signals.ts",
+    "rules:monthly": "node scripts/analyze-signals.ts && node scripts/discover-rules.ts && node scripts/draft-rules.ts --apply && pnpm exec prettier --write src/signatures/data/discovered.json && pnpm run audit && pnpm test",
     "updates": "node scripts/check-updates.ts",
     "licenses": "node scripts/licenses.ts",
     "format": "prettier --write .",
@@ -30,9 +35,13 @@
     "probe:globals": "node scripts/probe-globals.ts",
     "snapshot:live": "node scripts/snapshot-live.ts",
     "bench": "node scripts/run-bench.ts",
+    "manifest": "node scripts/check-manifest.ts",
+    "check:release": "pnpm build && pnpm build:firefox && pnpm check && pnpm manifest && pnpm bench && pnpm zip && pnpm zip:firefox && pnpm zip:firefox --sources",
     "postinstall": "wxt prepare",
     "audit:merge": "node scripts/merge-audit.ts",
-    "typecheck:scripts": "tsc -p tsconfig.scripts.json"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json",
+    "check": "pnpm typecheck && pnpm typecheck:scripts && pnpm test"
   },
   "dependencies": {
     "lucide-vue-next": "^1.0.0",
