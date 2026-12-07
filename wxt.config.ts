@@ -15,12 +15,22 @@ export default defineConfig({
     permissions: ["scripting", "webRequest", "cookies"],
     author: "ARCTURUS",
     host_permissions: ["http://*/*", "https://*/*"],
+    action: {
+      default_title: "StackLens",
+      default_icon: { 16: "icon/16.png", 32: "icon/32.png", 48: "icon/48.png", 96: "icon/96.png", 128: "icon/128.png" },
+    },
     ...(browser === "firefox"
       ? {
           browser_specific_settings: {
             gecko: {
-              id: "stacklens@local",
-              strict_min_version: "128.0",
+              id: "stacklens@arcturus.dev",
+              // The built-in data-collection consent screen ships in 140; below
+              // that an extension that declares the key would install without one.
+              strict_min_version: "140.0",
+              // Required for every new AMO submission since 2025-11-03. A scan
+              // runs entirely in the browser: page signals are read locally and
+              // nothing is transmitted, so this is "none".
+              data_collection_permissions: { required: ["none"] },
             },
           },
         }
