@@ -11,9 +11,11 @@ export interface RawDetection {
   versionConfidence: number;
   evidence: VersionEvidence[];
   signals: string[];
+  /** Hosts behind the evidence; null means the page's own document. */
+  origins: (string | null)[];
 }
 
-export function matchValue(detections: RawDetection[], technology: Technology, patterns: Pattern[], value: string, valueAsVersion = false, source = "") {
+export function matchValue(detections: RawDetection[], technology: Technology, patterns: Pattern[], value: string, valueAsVersion = false, source = "", origin: string | null = null) {
   let lowered: string | null = null;
 
   for (const pattern of patterns) {
@@ -29,13 +31,17 @@ export function matchValue(detections: RawDetection[], technology: Technology, p
         versionConfidence: version ? pattern.confidence : 0,
         evidence: version ? [{ source, version, confidence: pattern.confidence }] : [],
         signals: source ? [source] : [],
+        origins: [origin],
       });
       continue;
     }
 
-    if (!pattern.regex || !pattern.regex.test(value)) continue;
+    if (!pattern.regex) continue;
 
-    const version = pattern.version === undefined && !pattern.versionTemplate && valueAsVersion ? normalizeVersion(value) : resolveVersion(pattern, value);
+    const match = pattern.regex.exec(value);
+    if (!match) continue;
+
+    const version = pattern.version === undefined && !pattern.versionTemplate && valueAsVersion ? normalizeVersion(value) : resolveVersion(pattern, value, match);
 
     detections.push({
       technology,
@@ -44,6 +50,7 @@ export function matchValue(detections: RawDetection[], technology: Technology, p
       versionConfidence: version ? pattern.confidence : 0,
       evidence: version ? [{ source, version, confidence: pattern.confidence }] : [],
       signals: source ? [source] : [],
+      origins: [origin],
     });
   }
 }
@@ -84,6 +91,7 @@ export function matchDom(detections: RawDetection[], technology: Technology, dom
         versionConfidence: 0,
         evidence: [],
         signals: [`dom:${rule.selector}`],
+        origins: [null],
       });
     }
 

@@ -9,6 +9,7 @@ import { getIndex } from "./build";
 import type { Index } from "./build";
 import { matchDom, matchKeyed, matchValue } from "./matching";
 import type { RawDetection } from "./matching";
+import { hostOf, isOwnHost, siteAssetHosts } from "./origins";
 import { resolveDetections } from "./resolution";
 import type { Database, Detection, PageSignals, Technology } from "./types";
 import { hasValues } from "./values";
@@ -62,6 +63,50 @@ export function analyze(input: PageSignals, database: Database): Detection[] {
 
   const detections: RawDetection[] = [];
 
+  // Ownership: which hosts belong to the site being visited. A technology seen
+  // only in somebody else's file is reported as embedded instead of as the
+  // page's own stack (an Angular app that loads a React widget, for example).
+  //
+  // Resolved once per distinct value, before the technology loop: doing it inline
+  // meant one `new URL` per technology per signal value, which cost 140 ms on a
+  // typical page and 600 ms on a script-URL-heavy one.
+  const pageHost = hostOf(input.url, input.url);
+  const assets = siteAssetHosts([...input.scriptSrc, ...input.styleSrc], input.url);
+  // Two maps, not one: a URL and a host can be the same string (a relative
+  // `cdn.other.com/x.js` next to an XHR to `cdn.other.com`), and a shared key
+  // space would let the URL's answer decide the host's.
+  const hostOrigins = new Map<string, string | null>();
+  const valueOrigins = new Map<string, string | null>();
+
+  const rawOrigin = (host: string): string | null => {
+    if (!host) return null;
+
+    const cached = hostOrigins.get(host);
+    if (cached !== undefined) return cached;
+
+    const origin = isOwnHost(host, pageHost, assets) ? null : host;
+    hostOrigins.set(host, origin);
+    return origin;
+  };
+
+  const originOf = (value: string): string | null => {
+    if (!value) return null;
+
+    const cached = valueOrigins.get(value);
+    if (cached !== undefined) return cached;
+
+    // A relative path is same-origin by definition and parses to the page's own
+    // host, so its result is kept against the raw value in its own map.
+    const origin = rawOrigin(hostOf(value, input.url));
+    valueOrigins.set(value, origin);
+    return origin;
+  };
+
+  const scriptSrcOrigins = input.scriptSrc.map(originOf);
+  const styleSrcOrigins = input.styleSrc.map(originOf);
+  const scriptBodyOrigins = input.scripts.map((_, position) => rawOrigin(input.scriptOrigins?.[position] ?? ""));
+  const xhrOrigins = (input.xhr ?? []).map(rawOrigin);
+
   for (const technology of technologies) {
     if (present.includes("url") && technology.url.length) {
       matchValue(detections, technology, technology.url, input.url, false, "url");
@@ -71,15 +116,15 @@ export function analyze(input: PageSignals, database: Database): Detection[] {
       matchValue(detections, technology, technology.protocol, input.protocol, false, "protocol");
     }
 
-    if (present.includes("scriptSrc") && input.scriptSrc.length) {
-      for (const source of input.scriptSrc) {
-        matchValue(detections, technology, technology.scriptSrc, source, false, "scriptSrc");
+    if (present.includes("scriptSrc") && input.scriptSrc.length && technology.scriptSrc.length) {
+      for (let position = 0; position < input.scriptSrc.length; position += 1) {
+        matchValue(detections, technology, technology.scriptSrc, input.scriptSrc[position] ?? "", false, "scriptSrc", scriptSrcOrigins[position] ?? null);
       }
     }
 
-    if (present.includes("styleSrc") && input.styleSrc.length) {
-      for (const source of input.styleSrc) {
-        matchValue(detections, technology, technology.styleSrc, source, false, "styleSrc");
+    if (present.includes("styleSrc") && input.styleSrc.length && technology.styleSrc.length) {
+      for (let position = 0; position < input.styleSrc.length; position += 1) {
+        matchValue(detections, technology, technology.styleSrc, input.styleSrc[position] ?? "", false, "styleSrc", styleSrcOrigins[position] ?? null);
       }
     }
 
@@ -95,9 +140,9 @@ export function analyze(input: PageSignals, database: Database): Detection[] {
       }
     }
 
-    if (present.includes("scripts") && input.scripts.length) {
-      for (const script of input.scripts) {
-        matchValue(detections, technology, technology.scripts, script, false, "scripts");
+    if (present.includes("scripts") && input.scripts.length && technology.scripts.length) {
+      for (let position = 0; position < input.scripts.length; position += 1) {
+        matchValue(detections, technology, technology.scripts, input.scripts[position] ?? "", false, "scripts", scriptBodyOrigins[position] ?? null);
       }
     }
 
@@ -109,9 +154,10 @@ export function analyze(input: PageSignals, database: Database): Detection[] {
         matchValue(detections, technology, technology.css, rule, false, "css");
       }
     }
-    if (present.includes("xhr")) {
-      for (const hostname of input.xhr ?? []) {
-        matchValue(detections, technology, technology.xhr, hostname, false, "xhr");
+    if (present.includes("xhr") && technology.xhr.length) {
+      const hosts = input.xhr ?? [];
+      for (let position = 0; position < hosts.length; position += 1) {
+        matchValue(detections, technology, technology.xhr, hosts[position] ?? "", false, "xhr", xhrOrigins[position] ?? null);
       }
     }
     if (present.includes("comments")) {
@@ -132,17 +178,26 @@ export function analyze(input: PageSignals, database: Database): Detection[] {
   }
 
   return resolveDetections(detections, index)
-    .map(({ technology, version, confidence, evidence, signals }) => ({
-      name: technology.name,
-      version,
-      confidence,
-      versionEvidence: evidence.slice(0, 8),
-      signals: [...new Set(signals)].slice(0, 8),
-      categories: technology.categories
-        .map((id) => index.categories[id])
-        .filter((category): category is { id: string; name: string; priority: number } => Boolean(category))
-        .sort((a, b) => b.priority - a.priority),
-    }))
+    .map(({ technology, version, confidence, evidence, signals, origins }) => {
+      // Embedded means: nothing on this page itself proves the technology, every
+      // clue came from another site's file.
+      const hosts = [...new Set(origins.filter((origin): origin is string => Boolean(origin)))];
+      const embedded = origins.length > 0 && !origins.includes(null) && hosts.length > 0;
+
+      return {
+        name: technology.name,
+        version,
+        confidence,
+        versionEvidence: evidence.slice(0, 8),
+        signals: [...new Set(signals)].slice(0, 8),
+        origins: hosts,
+        embedded,
+        categories: technology.categories
+          .map((id) => index.categories[id])
+          .filter((category): category is { id: string; name: string; priority: number } => Boolean(category))
+          .sort((a, b) => b.priority - a.priority),
+      };
+    })
     .sort((a, b) => b.confidence - a.confidence || a.name.localeCompare(b.name));
 }
 
@@ -161,15 +216,44 @@ export function collectSelectors(database: Database): string[] {
 
 /** Element properties required by detailed dom rules, deduplicated by selector. */
 export function collectDomProperties(database: Database): Record<string, string[]> {
+  return collectDomKeys(database, "properties");
+}
+
+/** Element attributes read by detailed dom rules, deduplicated by selector. */
+export function collectDomAttributes(database: Database): Record<string, string[]> {
+  return collectDomKeys(database, "attributes");
+}
+
+/** Selectors whose element text any dom rule reads. Usually empty. */
+export function collectDomText(database: Database): string[] {
+  const selectors = new Set<string>();
+
+  for (const technology of database.technologies) {
+    for (const rule of technology.dom ?? []) {
+      if (typeof rule === "string") continue;
+
+      const text = rule.text;
+      if (!text || (Array.isArray(text) && !text.length)) continue;
+
+      selectors.add(rule.selector);
+    }
+  }
+
+  return [...selectors];
+}
+
+function collectDomKeys(database: Database, kind: "attributes" | "properties"): Record<string, string[]> {
   const result: Record<string, Set<string>> = {};
 
   for (const technology of database.technologies) {
     for (const rule of technology.dom ?? []) {
-      if (typeof rule === "string" || !Object.keys(rule.properties ?? {}).length) continue;
+      if (typeof rule === "string") continue;
 
-      const selector = rule.selector;
-      for (const name of Object.keys(rule.properties ?? {})) {
-        (result[selector] ??= new Set()).add(name);
+      const names = Object.keys(rule[kind] ?? {});
+      if (!names.length) continue;
+
+      for (const name of names) {
+        (result[rule.selector] ??= new Set()).add(name);
       }
     }
   }

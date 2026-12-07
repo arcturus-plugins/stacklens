@@ -25,6 +25,12 @@ export function normalizeVersion(version: unknown = ""): string {
   if (parts.some((part) => /^\d{8,}$/.test(part))) return "";
   if (!VERSION_LIKE.test(value)) return "";
 
+  // `0.0.0` is a build placeholder, not a release: Angular's source ships
+  // `VERSION.full = "0.0.0-PLACEHOLDER"` and the release script rewrites it, so
+  // anything built from source (Google's internal builds, snapshots) reports
+  // 0.0.0 for every component. Displaying it is worse than showing no version.
+  if (/^0\.0\.0(?:[-+.]|$)/.test(base)) return "";
+
   // Distribution suffixes such as `-aem`, `-slim` or `-min` describe the
   // build, not the release. Keep only recognised prerelease labels.
   const parsed = VERSION_PARTS.exec(value);
@@ -38,13 +44,15 @@ export function normalizeVersion(version: unknown = ""): string {
 }
 
 // Bound quantifiers so long script bodies cannot trigger runaway matching.
+// Escaped literals (`\/`, `\+`, `\*`) stay untouched: rewriting `\*` into
+// `\{0,250}` would silently turn a literal asterisk into a quantifier.
 function boundQuantifiers(source: string): string {
-  return source
-    .replace(/\//g, "\\/")
-    .replace(/\\\+/g, "__escapedPlus__")
-    .replace(/\+/g, "{1,250}")
-    .replace(/\*/g, "{0,250}")
-    .replace(/__escapedPlus__/g, "\\+");
+  return source.replace(/\\.|[/+*]/g, (token) => {
+    if (token === "/") return "\\/";
+    if (token === "+") return "{1,250}";
+    if (token === "*") return "{0,250}";
+    return token;
+  });
 }
 
 export function parseRule(rule: Rule): Pattern {
@@ -93,11 +101,13 @@ export function parseRule(rule: Rule): Pattern {
   return { regex: null, literal, confidence, version, versionTemplate };
 }
 
-export function resolveVersion(pattern: Pattern, input: string): string {
+export function resolveVersion(pattern: Pattern, input: string, match?: RegExpExecArray | null): string {
   if (!pattern.regex || (pattern.version === undefined && !pattern.versionTemplate)) return "";
 
-  const match = pattern.regex.exec(input);
-  if (!match) return "";
+  // `matchValue` already ran the regex; reuse its result instead of executing
+  // the same expression a second time over the same text.
+  const found = match ?? pattern.regex.exec(input);
+  if (!found) return "";
 
   if (pattern.versionTemplate) {
     let resolved = pattern.versionTemplate;
@@ -105,15 +115,15 @@ export function resolveVersion(pattern: Pattern, input: string): string {
     // `\;version:\1?beta:stable` keeps conditional suffixes readable.
     const ternary = /\\(\d)\?([^:]+):(.*)$/.exec(resolved);
     if (ternary) {
-      const group = match[Number(ternary[1])] ?? "";
+      const group = found[Number(ternary[1])] ?? "";
       resolved = resolved.replace(ternary[0] ?? "", group ? (ternary[2] ?? "") : (ternary[3] ?? ""));
     }
 
-    resolved = resolved.replace(/\\(\d)/g, (_, index: string) => match[Number(index)] ?? "");
+    resolved = resolved.replace(/\\(\d)/g, (_, index: string) => found[Number(index)] ?? "");
     resolved = resolved.replace(/\\[\d]/g, "");
 
     return normalizeVersion(resolved);
   }
 
-  return normalizeVersion(match[pattern.version as number] ?? "");
+  return normalizeVersion(found[pattern.version as number] ?? "");
 }

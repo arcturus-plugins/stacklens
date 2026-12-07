@@ -15,6 +15,10 @@ export interface AuditDetection {
   versionEvidence?: string[];
   /** Which page signals matched, e.g. `js:jQuery.fn.jquery`. */
   signals?: string[];
+  /** Hosts the evidence came from, when it came from another site's files. */
+  origins?: string[];
+  /** True when nothing on the page itself proves the technology. */
+  embedded?: boolean;
 }
 
 export interface AuditSide {

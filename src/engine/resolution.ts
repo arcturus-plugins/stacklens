@@ -65,6 +65,7 @@ function mergeDetections(detections: RawDetection[]): RawDetection[] {
       versionConfidence: best?.confidence ?? current.versionConfidence,
       evidence,
       signals: [...new Set([...current.signals, ...detection.signals])],
+      origins: [...new Set([...current.origins, ...detection.origins])],
     };
   }
 
@@ -110,6 +111,7 @@ function applyImplies(resolved: RawDetection[], index: Index): boolean {
           versionConfidence: 0,
           evidence: [],
           signals: ["implies"],
+          origins: [null],
         });
         added = true;
         changed = true;

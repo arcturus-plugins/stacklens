@@ -177,6 +177,8 @@ export interface PageSignals {
   styleText: string[];
   scriptText: string[];
   scripts: string[];
+  /** Host of the file each `scripts` entry came from; "" for inline blocks. */
+  scriptOrigins?: string[];
   protocol: string;
   js: Record<string, string | number | boolean>;
   runtime: Record<string, string>;
@@ -197,6 +199,10 @@ export interface Detection {
   versionEvidence?: VersionEvidence[];
   /** Which page signals matched, e.g. `js:jQuery.fn.jquery` or `dom:.swiper`. */
   signals?: string[];
+  /** Hosts whose files/requests produced this detection (empty for own-page evidence). */
+  origins?: string[];
+  /** True when every piece of evidence came from another site's resources. */
+  embedded?: boolean;
 }
 
 export interface ScanResult {
