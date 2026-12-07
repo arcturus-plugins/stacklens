@@ -1,14 +1,18 @@
 # Unexplained signals
 
-Generated: 2026-12-07T14:16:21.609Z
+Generated: 2026-12-07T14:26:25.283Z
 Snapshots: tests/fixtures/live-snapshots.json (captured 2026-12-06T12:44:39.531Z)
-Sites: 31 · response headers no rule reads: 155 · cookies no rule reads: 40
+Sites: 31 · response headers no rule reads: 155 · cookies no rule reads: 40 · script paths no rule reads: 32 · build markers no rule reads: 2
 
-A header or a cookie that no rule mentions is where the backend coverage goes missing: an
-origin server, a CDN, a WAF or a cache announces itself there and nothing in the library
-notices. Pick an entry, confirm the value on the site, then write a `headers` or `cookies`
-rule with that value as the pattern. Do not write a rule from the name alone — a header name
-that appears on one host may be that host's own invention.
+A technology reaches a page in one of three shapes, and the library has to name all three:
+a package loaded from a public CDN, build output the site serves itself, and a server or a
+platform that only leaves a trace in the response. The registry can prove the first. The
+second and the third only exist on real pages, which is what this file is for.
+
+A header, a cookie or a script path that no rule mentions is where coverage goes missing.
+Pick an entry, confirm it on the site, then write a `headers`, `cookies`, `scriptSrc` or
+`scripts` rule with that value as the pattern. Do not write a rule from the name alone — a
+header name that appears on one host may be that host's own invention.
 
 ## Response headers
 
@@ -214,3 +218,67 @@ that appears on one host may be that host's own invention.
 | `visitorid` | 1 | www.target.com |
 | `vt` | 1 | www.bestbuy.com |
 | `x` | 1 | slack.com |
+
+## Script paths
+
+70 of 165 script URLs on these sites match no `scriptSrc` rule. A page
+that compiles its own bundle never touches jsDelivr, so a CDN-path rule cannot see it; what it
+leaves is a directory layout (`/_next/static/chunks/`, `/assets/`, `/static/js/`) and a hashed
+filename. Write the rule against the layout, not against a package name — a path that only this
+build tool produces is the same strength of evidence a CDN path gives.
+
+| Directory | Unread URLs | All URLs | Own assets | Example |
+| --- | --- | --- | --- | --- |
+| `/bv1-13-br/` | 15 | 15 | yes | `a.slack-edge.com/bv1-13-br/manifest.a0960cfc24e86a56.marketing.min.js` |
+| `/(root)` | 11 | 14 | yes | `techcrunch.com/_static/??-eJzTLy/QzcxLzilNSS3WzwKiwtLUokoopZebmaeXVayjj0+Rbm5melFiSSpUsX2ubVqaia` |
+| `/digital/@sfdc-www-emu/digital-qualified/` | 8 | 8 | yes | `a.sfdcstatic.com/digital/@sfdc-www-emu/digital-qualified/v1-stable/qualified_identify.js` |
+| `/~assets/bby/_com/` | 2 | 2 | yes | `www.bestbuy.com/~assets/bby/_com/cacheable-gvp-66138ea0147dd17ecdc9dc0ac1b86344.min.js` |
+| `/163/f2e/modules/` | 2 | 2 | yes | `static.ws.126.net/163/f2e/modules/adtracker2022/adtracker2022.be06f843.js` |
+| `/akam/13/` | 2 | 2 | yes | `www.bestbuy.com/akam/13/513c72bb` |
+| `/digital/@sfdc-www/xsf-nav/` | 2 | 2 | yes | `a.sfdcstatic.com/digital/@sfdc-www/xsf-nav/v1-stable/nav/www/prod/en_us/prospect/config.js` |
+| `/~assets/bby/_intl/` | 1 | 2 | yes | `www.bestbuy.com/~assets/bby/_intl/landing_page/js/app.min.js` |
+| `/163/f2e/common/` | 1 | 1 | yes | `static.ws.126.net/163/f2e/common/wza230620/aria.js?appid=a6655141bab6921b58446b4b806b9fbf` |
+| `/163/f2e/commonnav2019/` | 1 | 1 | yes | `static.ws.126.net/163/f2e/commonnav2019/js/commonnav_headjs-8e9e7c8602.js` |
+| `/163/f2e/libs/` | 1 | 1 | yes | `static.ws.126.net/163/f2e/libs/jquery.min.js` |
+| `/163/f2e/www/` | 1 | 1 | yes | `static.ws.126.net/163/f2e/www/index20250101/static/js/main.56dc28fe.js` |
+| `/163/frontend/antnest/` | 1 | 1 | yes | `static.ws.126.net/163/frontend/antnest/NTM-KFGT6I8U-30.js` |
+| `/163/frontend/libs/` | 1 | 1 | yes | `static.ws.126.net/163/frontend/libs/antanalysis.min.js` |
+| `/analytics-dotcom/` | 1 | 1 | no | `assets.bbystatic.com/analytics-dotcom/analyticsInit-f7791796aa580255fd28610903e3089e.js` |
+| `/analytics/` | 1 | 1 | no | `www.dubcdn.com/analytics/script.js` |
+| `/api/` | 1 | 1 | yes | `track.halo.run/api/script.js` |
+| `/assets/0.1.129/js/` | 1 | 1 | yes | `assets.alibabagroup.com/assets/0.1.129/js/index.js` |
+| `/digital/@sfdc-www/open-blade-libs/` | 1 | 1 | yes | `a.sfdcstatic.com/digital/@sfdc-www/open-blade-libs/pr/596/agentic-php/v0.0.18/index.js` |
+| `/keys/whitehouse.gov/` | 1 | 1 | no | `cdn.parsely.com/keys/whitehouse.gov/p.js?ver=3.26.1` |
+| `/mscc/lib/v2/` | 1 | 1 | no | `consentdeliveryfd.azurefd.net/mscc/lib/v2/wcp-consent.js` |
+| `/partner/163965/163966/` | 1 | 1 | no | `public.servenobid.com/partner/163965/163966/wrapup_1.0.0.js?ver=e43b34e7ffccfc0ac09f` |
+| `/PXGWPp4wUS/` | 1 | 1 | no | `client.px-cloud.net/PXGWPp4wUS/main.min.js` |
+| `/retail-mall/lib/` | 1 | 1 | no | `storage.360buyimg.com/retail-mall/lib/emiter.js` |
+| `/scripts/c/` | 1 | 1 | no | `js.monitor.azure.com/scripts/c/ms.analytics-web-4.min.js` |
+| `/ssx/` | 1 | 1 | yes | `assets.targetimg1.com/ssx/ssx.mod.js?async` |
+| `/v1/companies/` | 1 | 1 | no | `reveal.clearbit.com/v1/companies/reveal?variable=reveal&authorization=pk_7144fadb90a8fdd9c89e139` |
+| `/webapps/r2-builds/br/` | 1 | 2 | no | `d3njjcbhbojbot.cloudfront.net/webapps/r2-builds/br/front-page/allStyles.1da19d4854c87960a79e.js` |
+| `/webui/scripts/humansecurity/` | 1 | 1 | yes | `assets.targetimg1.com/webui/scripts/humansecurity/enforcer-jsref.prod.20260709-01.js` |
+| `/webzj_cdn101/` | 1 | 1 | no | `urswebzj.nosdn.127.net/webzj_cdn101/message.js` |
+| `/wel/surveys/wr_survey01/` | 1 | 1 | yes | `ec.europa.eu/wel/surveys/wr_survey01/wr_survey.js` |
+
+The directories below are too generic to carry a rule — a pattern for `/js/` would fire on
+half the web. They are listed only so the count above is not mistaken for a to-do list:
+`/js/` (4).
+
+A directory can stay unread while the technology is already detected through another signal.
+That is not double coverage: the path rule earns its place only when a site exposes nothing
+else — a Slack build under `/bv1-13-br/` or a Salesforce asset under `/digital/@sfdc-www/`
+is often the only evidence a scan can pull from a static file.
+
+## Build markers
+
+Bundler runtimes announce themselves in inline script text, even when every file is
+first-party: `webpackChunk` on a webpack build, `__vite__` on Vite, `_app/immutable` on
+SvelteKit. A marker that appears on several sites and that no rule reads is a cheap, precise
+`scripts` rule.
+
+| Marker | Sites | In the library |
+| --- | --- | --- |
+| `__webpack_require__` | 1 | yes |
+| `turbopack` | 1 | **no** |
+| `__apollo_state__` | 1 | **no** |

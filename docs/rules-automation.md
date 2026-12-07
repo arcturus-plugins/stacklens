@@ -10,7 +10,7 @@ pnpm rules:monthly
 
 四步，任何一步失败都会以非零退出码结束：
 
-1. **查缺口**（`scripts/analyze-signals.ts`）：读 `tests/fixtures/live-snapshots.json` 里真实站点的响应头和 cookie，找出没有任何规则去读的那些，写进 `docs/signal-gaps.md`。后端、CDN、WAF、缓存基本只在这一层露面。
+1. **查缺口**（`scripts/analyze-signals.ts`）：读 `tests/fixtures/live-snapshots.json` 里真实站点的响应头、cookie、脚本 URL 和行内脚本，找出没有任何规则去读的那些，写进 `docs/signal-gaps.md`。后端、CDN、WAF、缓存基本只在这一层露面；前端自己打包的产物也只在这一层露面。
 2. **发现**（`scripts/discover-rules.ts`）：两条通道并行。
    - 浏览器通道：抓 jsDelivr 月榜和 npm 分类检索，剔除库里已有的技术，逐个取 npm manifest 和 jsDelivr 文件列表，确认它有一个真实可加载的浏览器构建。
    - 服务端通道：用 `web-framework`、`server`、`database`、`cache`、`cdn`、`waf`、`hosting`、`smtp`、`graphql-server`、`oauth` 这类关键词检索 npm，按周下载排序，要求有厂商主页。这些包没有 script 标签，**一律不自动入库**，只列进报告的"服务端待取证"表。
@@ -19,11 +19,13 @@ pnpm rules:monthly
 
 产物：
 
-- `docs/signal-gaps.md`：真实站点上没被任何规则读取的响应头与 cookie，带样本值和来源站点。
+- `docs/signal-gaps.md`：真实站点上没被任何规则读取的信号——响应头、cookie、脚本目录、构建标记，带样本值和来源站点。
 - `docs/rule-candidates.json`：本轮完整候选队列，带月 CDN 命中、周下载、许可证、bundle 地址，以及服务端候选的取证建议。
 - `docs/rule-discovery.md`：可读报告，分"已入库 / 待复核 / 服务端待取证"三张表。
 
 ## 两个信号，缺一不可
+
+这两个信号说的都是"公共 CDN 上的包"，只覆盖第一种形态：
 
 | 信号                       | 回答的问题                                 | 用在哪                         |
 | -------------------------- | ------------------------------------------ | ------------------------------ |
@@ -44,18 +46,32 @@ pnpm rules:monthly
 
 不满足的不会丢，而是进报告里的"待复核"，原因是写明的（例如"周下载低于自动入库阈值"）。
 
+## 三种证据形态，只有一种能全自动
+
+一个技术出现在页面上，只有三种形态。认清这一点，才知道哪些能自动写、哪些必须看：
+
+| 形态               | 长什么样                                                                                | 谁在管                                                 |
+| ------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 公共 CDN 上的包    | `cdn.jsdelivr.net/npm/clerk-js@5.1.2/dist/clerk.browser.js`                             | 浏览器通道，自动入库                                   |
+| 站点自己打包的产物 | `a.slack-edge.com/bv1-13-br/manifest.a0960cfc.js`、`/_next/static/chunks/94145.78b6.js` | `signal-gaps.md` 的脚本路径与构建标记两节，人工写      |
+| 服务端留下的痕迹   | `x-amz-cf-pop`、`cf-cache-status`、`akamai-grn`、`x-matched-path`、Redis 的会话 cookie  | `signal-gaps.md` 的响应头/cookie 两节 + 服务端待取证表 |
+
+**为什么第二种不能自动入库。** 一个 `/bv1-13-br/` 只能说明"这里有个构建产物"，说不出是谁的构建；`/assets/index-3f2a1b.js` 更是遍地都是。路径规则要成立，必须这条路径只有那个产品会产出——这是看出来的，不是从 registry 元数据里推出来的。所以脚本路径只进报告，按"目录是否足够独特"分成两栏：`/_next/static/chunks/`、`/digital/@sfdc-www/`、`/~assets/bby/` 这种能写规则；`/js/`、`/(root)` 这种写上去等于给半个互联网打标签，单列出来只是为了让计数不被误读。
+
+构建标记（`webpackChunk`、`__vite__`、`_app/immutable`、`__NEXT_DATA__`）是第三种便宜证据：即使所有文件都是自己托管，打包器也会在行内脚本里留下自己的运行时名字。表里标了"库里有没有"，没有的优先补。
+
 ## 后端和其他分类怎么覆盖
 
-前端技术能被 CDN 路径证明，后端不能：Express、Nginx、Redis、Cloudflare 都不会出现在 `script` 标签里。所以后端走两件事：
+后端不会出现在 `script` 标签里：Express、Nginx、Redis、Cloudflare 都只在响应头和 cookie 里露面。所以后端走两件事：
 
-1. **`docs/signal-gaps.md`**——缺口清单。表里每行是一个真实站点上出现、但没有规则读取的头或 cookie，比如 `x-amz-cf-pop`、`cf-cache-status`、`akamai-grn`、`x-matched-path`。取舍标准是"能不能在站点上再验证一次"，能，才写 `headers` 或 `cookies` 规则；只有名字、没有复现的，不写。
+1. **响应头与 cookie 缺口**——表里每行是一个真实站点上出现、但没有规则读取的头或 cookie。取舍标准是"能不能在站点上再验证一次"，能，才写 `headers` 或 `cookies` 规则；只有名字、没有复现的，不写。
 2. **服务端待取证表**——报告里那张表给出包名、周下载、分类和该探什么信号（响应头、cookie、CNAME、错误页），复核时按这一列去站点上看，看到什么写什么。
 
 两条都不会自动写盘。原因很直接：响应头的语义只能靠看，不能靠推——`x-cache` 在 CloudFront 上是 CloudFront，在别处可能是自建 Nginx 的变量。
 
 ## 生成的规则长什么样
 
-每条自动规则只带 `scriptSrc`，指向这个包在公共 CDN 上的专属路径：
+每条**自动入库**的规则（只可能来自 CDN 通道）只带 `scriptSrc`，指向这个包在公共 CDN 上的专属路径：
 
 ```
 jsdelivr\.net/npm/<包名>@([\d.]+)
