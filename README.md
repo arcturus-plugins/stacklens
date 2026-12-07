@@ -6,7 +6,7 @@ Everything runs locally: the signature database is bundled with the extension, t
 
 ## Features
 
-- Detect technologies from eighteen signal types: URL, transport protocol, response headers, browser cookies, meta tags, script URLs, stylesheet URLs, inline and external script bodies, stylesheet and script banner text, CSSOM rules, visible page text, XHR hostnames, window globals, mounted app instances and DOM shape.
+- Detect technologies from a wide set of signal types: URL, transport protocol, response headers, browser cookies, meta tags, script URLs, stylesheet URLs, inline and external script bodies, stylesheet and script banner text, CSSOM rules, XHR hostnames, window globals, mounted app instances and DOM shape.
 - Report versions extracted from the same signals, e.g. `Vue.js 3.4.29`, `WordPress 7.1`, `jQuery 4.1.0`, `PHP 8.4.28`.
 - Group results by category and show a confidence value when a match is inferred rather than observed.
 - Show a count badge on the toolbar icon for every tab that has been scanned.
@@ -37,18 +37,19 @@ Click the toolbar icon. The active tab is scanned immediately; the refresh butto
 
 1. The background worker keeps the main-frame response headers of each tab, captured through `webRequest.onHeadersReceived` and cached for ten minutes. It also records script URLs and XHR hostnames from completed requests.
 2. On request it reads the full cookie store through the extension API, fetches external script bodies in the background, and injects small functions into the tab with `scripting.executeScript`:
-   - an isolated-world collector for URL, meta tags, page cookies, script and stylesheet URLs, inline scripts, visible text and CSSOM rules,
+   - an isolated-world collector for URL, meta tags, page cookies, script and stylesheet URLs, inline scripts, CSSOM rules and HTML comments,
    - an asset reader that pulls the first 4 KB of up to 14 stylesheets and 18 scripts, so library banners such as `Bootstrap v3.4.1` still yield a version after the build is minified,
-   - a `world: 'MAIN'` reader for window globals (`jQuery.fn.jquery`, `Vue.version`, …) and mounted app instances,
-   - an isolated-world DOM snapshot covering every match of the selectors referenced by the database, including element properties.
-3. The engine evaluates the database against those signals, applies `excludes`, `implies` and `requires` (implication and exclusion run to a fixed point, so an implication cannot resurrect a technology another rule ruled out), resolves versions from capture groups and returns grouped detections with the channels that matched (`signals`). When two rules report a version of the same length, the more confident one wins, so a script banner beats a stylesheet that lags a release behind.
-4. A second pass five seconds later catches asynchronously loaded SDKs, and detections are accumulated per hostname so evidence seen on another page of the same site is kept. A manual refresh clears that accumulation first.
+   - one `world: 'MAIN'` reader that walks every dotted path the database declares (`jQuery.fn.jquery`, `__core-js_shared__.versions.version`, …), descending arrays on the way and naming no technology of its own, plus a small table of element-level probes for mounted app instances,
+   - an isolated-world DOM snapshot covering every match of the selectors referenced by the database, plus the attribute values the database actually reads — the shard carries 190 DOM rules and all but two are selector matches (`[ng-version]`, `style[data-styled-version]`), so text and property traversal only runs when a shard asks for it.
+3. The engine evaluates the database against those signals — `scripts` rules read both the inline blocks and the fetched files, `scriptText` rules read the 4 KB file heads — applies `excludes`, `implies` and `requires` (implication and exclusion run to a fixed point, so an implication cannot resurrect a technology another rule ruled out), resolves versions from capture groups and returns grouped detections with the channels that matched (`signals`). When two rules report a version of the same length, the more confident one wins, so a script banner beats a stylesheet that lags a release behind.
+4. A second pass five seconds later runs only when the first snapshot caught a document that was still loading or scripts that were still arriving; detections are accumulated per hostname so evidence seen on another page of the same site is kept. A manual refresh clears that accumulation first.
+5. Each detection carries the hosts its evidence came from. When nothing on the page itself proves a technology and every clue came from another site's file, the detection is marked `embedded` and the popup labels it — an Angular app loading a React widget off a third-party CDN shows React, but not as its own stack. A host counts as the page's own when it is the page's host, shares its registrable domain, or serves at least three of the page's own assets (bilibili.com ships its bundles from `s1.hdslb.com`).
 
-No content script stays resident, so idle tabs cost nothing.
+No content script stays resident, so idle tabs cost nothing. The database defines no `text` or `robots` rules, so neither the visible-text walk nor the robots.txt request is collected: both probes were removed rather than left to run against an empty rule set.
 
 ## Signature format
 
-Signatures live in `src/signatures/data/*.json` and are split by domain — `frontend`, `frontend2`, `frontend-cn`, `frontend-longtail`, `libs2`, `platforms`, `servers`, `servers2`, `infra2`, `media`, `security`, `apps`, `ops`, `services`, `growth`, `cms-plugins`, `observed-additions`. `src/signatures/index.ts` lists the shards and the order they load in; they are merged once at import, and a name defined twice keeps the first definition.
+Signatures live in `src/signatures/data/*.json` and are split by domain — `frontend`, `frontend2`, `frontend-cn`, `frontend-longtail`, `libs2`, `platforms`, `servers`, `servers2`, `infra2`, `media`, `security`, `apps`, `ops`, `services`, `growth`, `cms-plugins`, `observed-additions`, `discovered`. `src/signatures/index.ts` lists the shards and the order they load in; they are merged once at import, and a name defined twice keeps the first definition. `discovered` loads last and is the only shard the monthly script writes to.
 
 ```json
 {
@@ -73,7 +74,7 @@ Signatures live in `src/signatures/data/*.json` and are split by domain — `fro
 - `requires` hides a technology unless another technology (or one from `requiresCategory`) is also detected.
 - Patterns may carry `\;version:\1` and `\;confidence:80` annotations; version templates also support `\;version:\1?beta:stable`.
 
-The database currently holds 913 technologies across 63 categories, and 342 of them can also report a version. See `docs/technology-catalog.md` and `docs/coverage-report.md`. Adding an entry is enough — there is no build step for the database.
+The database currently holds 936 technologies across 63 categories, 1881 rules, and 376 of them can report a version. Those numbers are generated by `pnpm report`; see `docs/technology-catalog.md` and `docs/coverage-report.md`. Adding an entry is enough — there is no build step for the database.
 
 ## Development
 
@@ -101,17 +102,27 @@ pnpm audit:merge    # stitch several partial runs into one complete run
 pnpm snapshot:live  # freeze page signals into tests/fixtures/live-snapshots.json
 pnpm probe:globals <url...>  # inspect window globals/attributes on real pages (evidence gathering)
 pnpm bench          # in-process engine benchmark on typical and heavy signal sets
+pnpm manifest       # check .output/*/manifest.json against package.json and store rules
+pnpm check:release  # build both browsers, test, gate the benchmark, produce every zip
 ```
 
-Which script to run, when, what it reads and writes, and what it needs installed: [docs/scripts-guide.md](docs/scripts-guide.md). The short version is that only `test`, `audit`, `report` and `tech-icons` belong to the everyday loop; the `audit:*` and `snapshot:*` group is a one-off acceptance pipeline.
+Which script to run, when, what it reads and writes, and what it needs installed: [docs/scripts-guide.md](docs/scripts-guide.md). The short version is that only `test`, `run audit`, `report`, `tech-icons` and `rules:monthly` belong to the everyday loop; the `audit:*` and `snapshot:*` group is a one-off acceptance pipeline.
 
-Signature contributions follow [docs/signature-contribution.md](docs/signature-contribution.md): every new technology carries `sources` and evidence metadata, weak signals need a vendor-specific anchor or a `requires` gate, and duplicate signals are merged into the existing entry instead of creating a second technology. `pnpm candidates` turns a real scan into a queue of unrepresented hosts, globals, headers and cookies; each candidate still needs evidence before it becomes a rule. See [docs/fingerprint-stats.md](docs/fingerprint-stats.md) for coverage and verification counts and [docs/licenses.md](docs/licenses.md) for dependency licences.
+## Releasing
+
+`pnpm check:release` is the whole gate: build Chrome and Firefox, run the test suite plus `manifest`, fail when `typical`, `script urls only` or `dom only` exceed the benchmark ceiling (`BENCH_MAX_MS`, default 150 ms), then write the three zips. CI runs the same steps in `.github/workflows/ci.yml`.
+
+The manifests are part of the contract, not an afterthought. `scripts/check-manifest.ts` fails when the built `version` differs from `package.json` or from the newest `docs/changelog.md` heading, when the permission set changes, or when the Firefox block loses `browser_specific_settings.gecko.data_collection_permissions` — every new AMO submission since 2025-11-03 must declare whether it collects data, and StackLens declares `none` because a scan never leaves the browser. `strict_min_version` is 140 for the same reason: the built-in consent screen only exists from 140.
+
+Store copy, permission justifications and the release checklist live in [docs/store-listing.md](docs/store-listing.md); the privacy policy is [docs/privacy-policy.md](docs/privacy-policy.md).
+
+Signature contributions follow [docs/signature-contribution.md](docs/signature-contribution.md): every new technology carries `sources` and evidence metadata, weak signals need a vendor-specific anchor or a `requires` gate, and duplicate signals are merged into the existing entry instead of creating a second technology. `pnpm candidates` turns a real scan into a queue of unrepresented hosts, globals, headers and cookies; each candidate still needs evidence before it becomes a rule. `pnpm rules:monthly` covers the other direction: it lists the response headers and cookies no rule reads on real sites (`docs/signal-gaps.md`), reads jsDelivr's monthly ranking and npm search — a browser lane that keeps only packages with real CDN traffic and a browser bundle, plus a server lane that queues backends, databases, CDNs and WAFs for a human to write the header, cookie or meta rule — and appends the browser candidates above the promotion bar to the `discovered` shard ([docs/rules-automation.md](docs/rules-automation.md)). See [docs/fingerprint-stats.md](docs/fingerprint-stats.md) for coverage and verification counts and [docs/licenses.md](docs/licenses.md) for dependency licences.
 
 Built with WXT, Vue 3, Tailwind CSS 4 and pnpm. Victor Mono is bundled as a subsetted WOFF2 for the monospace figures.
 
 The popup follows the shadcn/ui zinc palette — white canvas, `#18181B` primary, `#E4E4E7` hairlines, 8 px cards, mono badges — implemented with plain Tailwind utilities (no `cn`, no `cva`) and split into one component per band of the layout. Motion comes from `motion-v`: spring accordions, staggered row entrances and tap feedback on the category tabs.
 
-Each technology row shows the brand mark of the detected product, taken from [simple-icons](https://simpleicons.org) (CC0 1.0). The marks remain trademarks of their owners and are used only to identify the scanned product. 345 of the 913 signatures have a mark; the rest fall back to a neutral monogram tile. The whole icon map (375 kB) is stored gzipped as `public/tech-icons.json.gz` (146 kB) and inflated in the popup with `DecompressionStream`, so no network request is made.
+Each technology row shows the brand mark of the detected product, taken from [simple-icons](https://simpleicons.org) (CC0 1.0). The marks remain trademarks of their owners and are used only to identify the scanned product. 364 of the 948 signatures have a mark; the rest fall back to a neutral monogram tile. The whole icon map (392 kB) is stored gzipped as `public/tech-icons.json.gz` (153 kB) and inflated in the popup with `DecompressionStream`, so no network request is made.
 
 ## Layout
 
@@ -122,7 +133,7 @@ public/icon/                 generated PNG icons (toolbar and popup header)
 public/tech-icons.json.gz    brand marks for the popup, gzipped
 
 src/entrypoints/             the extension shell
-  background.ts                header cache, message handling, badge
+  background.ts                listener wiring and message routing only
   popup/                       popup shell (App.vue) and its components
     components/AppHeader.vue     extension brand icon, host, secure badge, count and rescan
     components/CategoryTabs.vue  auto-scrolling category tabs
@@ -135,12 +146,20 @@ src/entrypoints/             the extension shell
     tech-icons.ts                lazily inflates the brand mark map
 
 src/collector/               page-side collectors, injected per scan
-  page.ts                      URL, meta, cookies, scripts, text, CSS rules, comments
+  page.ts                      URL, meta, cookies, scripts, CSS rules, comments
   dom.ts                       snapshots for every selector the database asks for
-  globals.ts                   window property paths (`jQuery.fn.jquery`)
-  runtime.ts                   versions of mounted framework instances
+  main.ts                      dotted global paths from the database, plus the runtime probe table
   assets.ts                    first 4 KB of stylesheets and scripts
   index.ts                     public surface
+
+src/background/              service-worker pieces behind src/entrypoints/background.ts
+  state.ts                     per-tab caches, TTLs, budgets, bounded maps
+  network.ts                   webRequest listeners for headers, scripts and XHR hosts
+  bodies.ts                    external script bodies under the fetch budgets
+  cookies.ts                   document cookies merged with the extension store
+  detect.ts                    header lookup and per-hostname accumulation
+  badge.ts                     toolbar badge writes
+  scan.ts                      one scan: inject, collect, analyze, merge, rescan decision
 
 src/platform/extension.ts    cross-browser API wrapper (Chrome callbacks, Firefox promises)
 
