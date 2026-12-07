@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      # Shared runners are slower and noisier than a dev machine: the ceiling is
+      # double the local one, still less than half the 648 ms script-URL
+      # regression 3.5.4 shipped.
+      BENCH_MAX_MS: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Format
+        run: pnpm format:check
+
+      - name: Types
+        run: pnpm typecheck && pnpm typecheck:scripts
+
+      - name: Database audit
+        run: pnpm run audit
+
+      - name: Build both browsers
+        run: pnpm build && pnpm build:firefox
+
+      # Reads .output/*/manifest.json, so it must follow the builds.
+      - name: Tests
+        run: pnpm test
+
+      - name: Performance gate
+        run: pnpm bench
+
+      - name: Packages
+        run: pnpm zip && pnpm zip:firefox && pnpm zip:firefox --sources
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stacklens-extension
+          path: .output/*.zip
+          if-no-files-found: error
