@@ -3,10 +3,15 @@
 // handled through a callback and resolved once, whichever style is supported.
 type AnyApi = Record<string, any>;
 
-const api: AnyApi = (globalThis as AnyApi).chrome ?? (globalThis as AnyApi).browser ?? {};
+// Resolved per call, not at import time: tests install a fake `chrome` object
+// before the first scan, and a bundle that read the global once would keep the
+// reference it saw during module initialisation.
+function hostApi(): AnyApi {
+  return (globalThis as AnyApi).chrome ?? (globalThis as AnyApi).browser ?? {};
+}
 
 export function apiNamespace<T = AnyApi>(name: string): T {
-  return api[name] as T;
+  return hostApi()[name] as T;
 }
 
 export function call<T = unknown>(path: string, ...args: unknown[]): Promise<T> {
@@ -16,6 +21,7 @@ export function call<T = unknown>(path: string, ...args: unknown[]): Promise<T> 
     return Promise.reject(new Error(`Invalid extension API path: ${path}`));
   }
 
+  const api = hostApi();
   const target = api[namespace];
 
   if (!target || typeof target[method] !== "function") {
