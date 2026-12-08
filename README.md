@@ -116,6 +116,10 @@ The manifests are part of the contract, not an afterthought. `scripts/check-mani
 
 Store copy, permission justifications and the release checklist live in [docs/store-listing.md](docs/store-listing.md); the privacy policy is [docs/privacy-policy.md](docs/privacy-policy.md).
 
+### Firefox self-distribution (unlisted)
+
+Release and Beta Firefox only install Mozilla-signed add-ons. To distribute StackLens yourself without a public AMO listing, submit the build through AMO's **unlisted** channel: it passes automated validation and is signed automatically, but is never browsable or installable from the store. `pnpm sign:firefox` runs `web-ext sign` against `.output/firefox-mv3`, uploads the sources archive, and writes the signed `.xpi` to `.output/signing/`. AMO API credentials are read from the `WEB_EXT_API_KEY` (JWT issuer) and `WEB_EXT_API_SECRET` (JWT secret) environment variables — create them in the AMO developer hub and never commit them. The first submission registers the gecko id `stacklens@arcturus.dev`; every later unlisted upload must bump the version. No `update_url` is set: staying offline means updates are installed by hand, not fetched from a server.
+
 Signature contributions follow [docs/signature-contribution.md](docs/signature-contribution.md): every new technology carries `sources` and evidence metadata, weak signals need a vendor-specific anchor or a `requires` gate, and duplicate signals are merged into the existing entry instead of creating a second technology. `pnpm candidates` turns a real scan into a queue of unrepresented hosts, globals, headers and cookies; each candidate still needs evidence before it becomes a rule. `pnpm rules:monthly` covers the other direction: it lists the response headers and cookies no rule reads on real sites (`docs/signal-gaps.md`), reads jsDelivr's monthly ranking and npm search — a browser lane that keeps only packages with real CDN traffic and a browser bundle, plus a server lane that queues backends, databases, CDNs and WAFs for a human to write the header, cookie or meta rule — and appends the browser candidates above the promotion bar to the `discovered` shard ([docs/rules-automation.md](docs/rules-automation.md)). See [docs/fingerprint-stats.md](docs/fingerprint-stats.md) for coverage and verification counts and [docs/licenses.md](docs/licenses.md) for dependency licences.
 
 Built with WXT, Vue 3, Tailwind CSS 4 and pnpm. Victor Mono is bundled as a subsetted WOFF2 for the monospace figures.
@@ -149,13 +153,13 @@ src/collector/               page-side collectors, injected per scan
   page.ts                      URL, meta, cookies, scripts, CSS rules, comments
   dom.ts                       snapshots for every selector the database asks for
   main.ts                      dotted global paths from the database, plus the runtime probe table
-  assets.ts                    first 4 KB of stylesheets and scripts
   index.ts                     public surface
 
 src/background/              service-worker pieces behind src/entrypoints/background.ts
   state.ts                     per-tab caches, TTLs, budgets, bounded maps
   network.ts                   webRequest listeners for headers, scripts and XHR hosts
   bodies.ts                    external script bodies under the fetch budgets
+  heads.ts                     first 4 KB of stylesheets and scripts, fetched in the worker
   cookies.ts                   document cookies merged with the extension store
   detect.ts                    header lookup and per-hostname accumulation
   badge.ts                     toolbar badge writes
