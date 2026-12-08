@@ -3,8 +3,9 @@
 // badge, and decide whether a second pass is worth it.
 import { analyze, collectChains, collectDomAttributes, collectDomProperties, collectDomText, collectSelectors, loadDatabase, type ScanError, type ScanResult } from "@/engine";
 import { call, evaluateInTab } from "@/platform/extension";
-import { collectAssetHeads, collectDomMatches, collectMainWorld, collectPageSignals, type RawPageSignals } from "@/collector";
+import { collectDomMatches, collectMainWorld, collectPageSignals, type RawPageSignals } from "@/collector";
 import { fetchScripts } from "./bodies";
+import { fetchHeads } from "./heads";
 import { clearBadge, updateBadge } from "./badge";
 import { mergeCookies, readCookies } from "./cookies";
 import { getHeaders, mergeHostnameDetections } from "./detect";
@@ -76,12 +77,7 @@ export async function scanTab(tabId: number, reuseRecent = false, rescan = false
   const headers = getHeaders(tabId, page.url);
   const [scriptBodies, assetHeads] = await Promise.all([
     time("scripts", fetchScripts(tabId, page.scriptSrc)),
-    time(
-      "assetHeads",
-      evaluateInTab(tabId, collectAssetHeads, {
-        args: [{ styles: page.styleSrc, scripts: page.scriptSrc }],
-      }),
-    ).catch(() => null),
+    time("assetHeads", fetchHeads({ styles: page.styleSrc, scripts: page.scriptSrc })),
   ]);
   const network = networkCache.get(tabId);
   const cookies = mergeCookies(page.cookies, browserCookies);

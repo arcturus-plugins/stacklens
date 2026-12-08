@@ -38,12 +38,14 @@ export const MAX_TOTAL_SCRIPT_CHARS = 800_000;
 export const MAX_TRACKED_URLS = 200;
 
 export const SCRIPT_CACHE_LIMIT = 80;
+export const HEAD_CACHE_LIMIT = 80;
 export const HOSTNAME_CACHE_LIMIT = 300;
 export const RESULT_CACHE_LIMIT = 30;
 
 export const headerCache = new Map<number, HeaderEntry>();
 export const networkCache = new Map<number, NetworkEntry>();
 export const scriptCache = new Map<string, string>();
+export const headCache = new Map<string, string>();
 export const resultCache = new Map<number, CachedResult>();
 export const hostnameCache = new Map<string, { detections: Detection[]; at: number }>();
 export const rescanTimers = new Map<number, ReturnType<typeof setTimeout>>();

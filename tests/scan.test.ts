@@ -51,7 +51,6 @@ function installFakeApi(page: RawPageSignals | null): Fake {
         if (name === "collectPageSignals") return callback([{ result: fake.page }]);
         if (name === "collectMainWorld") return callback([{ result: { globals: {}, runtime: {} } }]);
         if (name === "collectDomMatches") return callback([{ result: {} }]);
-        if (name === "collectAssetHeads") return callback([{ result: { script: [], style: [] } }]);
 
         return callback([{ result: null }]);
       },
@@ -93,7 +92,7 @@ export async function runScanChecks(expect: Expect) {
     expect("scan raises the badge", lastBadgeCount.get(8) === result.detections.length, String(lastBadgeCount.get(8)));
     expect(
       "scan injected every collector",
-      fake.injections.includes("collectPageSignals") && fake.injections.includes("collectMainWorld") && fake.injections.includes("collectDomMatches") && fake.injections.includes("collectAssetHeads"),
+      fake.injections.includes("collectPageSignals") && fake.injections.includes("collectMainWorld") && fake.injections.includes("collectDomMatches"),
       fake.injections.join(","),
     );
     expect("a finished document schedules no second pass", fake.injections.filter((name) => name === "collectPageSignals").length === 1);
